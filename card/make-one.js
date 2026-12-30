@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.7 · 261230 · 2번 상품창 · [총괄-1230-15 ⑧ · 대표 12/30 16:18 「다 하나로 이어져야 되는데」] 사랑흐름 명함에서 불러온 카드에 명함 번호를 심음(LFBizNo) › 명함을 수정하면 보낸 카드의 전화와 주소도 바뀜 · 손으로 바꾸면 안 심음 */
+/* ★ 현재 버전 ▶ card/make-one.js · v5.8 · 261230 · 2번 상품창 · [대표 12/30 17:24 「명함으로 입력하기는 밑으로 내려놔야지 · 너무 어수선해」 · 18:24 「지어보세요. 오케이」] 전화 주소 칸: 상호 · 전화 · 주소 먼저 › 「명함으로 한 번에 채우기」 하나 › 누르면 한 줄에 셋 · 「카드에 버튼 더하기」 */
+/* (이전) card/make-one.js · v5.7 · 261230 · 2번 상품창 · [총괄-1230-15 ⑧ · 대표 12/30 16:18 「다 하나로 이어져야 되는데」] 사랑흐름 명함에서 불러온 카드에 명함 번호를 심음(LFBizNo) › 명함을 수정하면 보낸 카드의 전화와 주소도 바뀜 · 손으로 바꾸면 안 심음 */
 /* (이전) card/make-one.js · v5.6 · 261230 · 2번 상품창 · [운영-1230-03 ①] 저장된 카드의 첫 줄이 「사랑하는 어머니께」면 고치는 칸에도 그대로 보임(전에는 「늘 고마운 어머니께」) · (이전) v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
    (이전) card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
    (이전) card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
@@ -94,7 +95,10 @@
     + '.oS.nx{background:var(--n)!important;border-color:var(--n)!important;position:sticky;bottom:8px;z-index:7}.oS.nx>.oH,.oS.nx>.oH b{color:#fff}.oS.nx>.oH::after{content:"›";font-size:22px;font-weight:800}.oS.nx .oP{display:none}html.lfx-typing .oS.nx{position:static}.oH.oF::after{content:"👆"!important;left:auto;right:16px;bottom:3px;font-size:28px}#one .lfpo,#one .lfd{margin:0}#one .sendp{padding:0}'
     + '.oGr{padding:8px 10px;font-size:14.5px;line-height:1.5;border-width:1.5px;border-radius:10px;gap:8px}#one input[type=text],#one input[type=tel]{min-height:42px;padding:7px 11px;border-width:1.5px;border-radius:10px}'
     + '.oSig{display:grid;grid-template-columns:minmax(0,1fr) 98px;gap:12px}.oSg{display:grid;gap:7px;align-content:space-between}.oSg .oLn{width:100%;padding:0 4px!important;font-size:13.5px!important}#one .pad canvas{height:132px}#one .full .meta .frm .hsig{height:auto;max-height:54px;max-width:60%}'
-    + '#lfBiz .lfb .lfb-lk .c3[data-a=scan]{padding:4px 10px;margin:0 0 8px!important;min-height:40px;border:1.5px solid #1E4A76;border-radius:10px;gap:8px;justify-content:center}#lfBiz .lfb .lfb-lk .c3>span{width:26px;height:26px;font-size:15px}#lfBiz .lfb .lfb-lk .c3 b{font-size:14.5px}#lfBiz .lfb>label{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;margin:0 0 7px}#lfBiz .lfb>label span{margin:0;font-size:14px}'
+    + '#lfBiz .lfb-lk:has([data-a=scan]){display:none!important}#lfBiz .lfb>label input:not(:placeholder-shown){background:#FBF0D6;border-color:#C8902E}#lfBiz:has(.qn,.it)~.oFill,#lfBiz:has(.qn,.it)~#lfBizTie,#lfBiz:has(.qn,.it)~.oMore,#lfBiz:has(.qn,.it)~#att{display:none!important}#one .oFill{min-height:50px;width:100%;border:1.5px solid #1E4A76;border-radius:12px;color:#1E4A76;font-weight:800;font-size:16px}.oMore{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:4px 2px 0;border:0;border-top:1.5px solid #E6E1D6;background:none;color:#43505E;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.oMore i{font-style:normal;font-size:20px}'
+    + '#one #att:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#one #att .attc{display:contents}#one #att .attc[data-k=tel],#one #att .attc[data-k=map],#one #att .attc[data-k=link]:not(.on){display:none}#one #att .h{min-height:46px;justify-content:center;border:1.5px solid #C9C3B7;border-radius:12px;background:#fff;font-size:14.5px;text-align:center;padding:4px 2px;cursor:pointer}#one #att .h>i,#one #att .h .d,#one #att .h .ck{display:none}#one #att .on .h{background:#FBF0D6;border-color:#C8902E}#one #att .attc[data-k=card] .h{order:1}#one #att .attc[data-k=link] .h{order:2}#one #att .in{grid-column:1/-1;order:3;margin:0}'
+    + '.oSht{position:fixed;inset:0;z-index:3900;background:rgba(18,30,46,.55);display:flex;align-items:flex-end;justify-content:center}.oSht>div{position:relative;background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:460px;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}.oSht h3{margin:0 44px 14px 0;font-size:18px;color:#1E2A3A}.oSht .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:22px;color:#43505E;cursor:pointer}.oSht .t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oSht .t button{min-height:98px;border:1.5px solid #C9C3B7;border-radius:14px;background:#fff;color:#1E2A3A;font:inherit;font-weight:700;font-size:15px;line-height:1.3;padding:8px 4px;cursor:pointer;word-break:keep-all}.oSht .t i{display:block;font-style:normal;font-size:27px;line-height:1.4}.oSht p{margin:14px 0 0;font-size:14px;line-height:1.55;color:#4E5866;text-align:center;word-break:keep-all}.oSht a{color:#1E4A76}@media(min-width:761px){.oSht{align-items:center}.oSht>div{border-radius:20px}}'
+    + '#lfBiz .lfb>label{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;margin:0 0 7px}#lfBiz .lfb>label span{margin:0;font-size:14px}'
     + '.oSh{display:block;margin-top:12px}'
     + '.oMl{display:grid;gap:7px;margin-top:8px}.oMc{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:7px;align-items:center;text-align:left;border:1.5px solid #E3DCCB;border-radius:10px;background:#fff;padding:6px 8px}.oMc img{width:40px;height:40px;object-fit:cover;border-radius:7px}.oMc b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oMc a{text-decoration:none}.oMv{font-size:13.5px;font-weight:700;color:#1E4A76;text-align:center;padding:6px}'
     + '#one .lfd{padding:12px 10px}#one .lfd .ok{display:none}#one .lfd h3{margin:0 0 2px;font-size:18px}#one .lfd .sub{margin:0 0 10px;font-size:14px}'
@@ -235,16 +239,30 @@
 
   /* 5. 모바일로 연결하기 — 왜 › 채우기 셋(lf/biz.js) › 더 넣기 */
   var b5 = body('env').appendChild(el('div', 'oXp')), at = $('att'), ph = D.querySelector('.photos2'); at.hidden = true; ph.hidden = false;
-  b5.appendChild(el('p', 'oW', '전화번호와 주소를 넣으면, 받는 분이 카드에서 바로 전화를 걸고 길을 찾아요.'));
+  b5.appendChild(el('p', 'oW', '받는 분이 내가 보낸 카드에서 전화를 걸고 길을 찾을 수 있어요'));
   b5.appendChild($('lfBiz')); $('lfBiz').addEventListener('click', function () { setTimeout(guide, 80); });
-  b5.appendChild(pill('예약 · 카톡 · 명함 더 넣기', function () { at.hidden = !at.hidden; })); b5.appendChild(at);
-  /* 명함 — 단추 하나를 누르면 그 속에서 고름: 사진 찍기 · 이미지 불러오기 · 사랑흐름 명함에서 불러오기(동의 · 읽기는 우리 이야기 부속 그대로) */
-  new MutationObserver(function () {
-    var u = D.querySelector('.upt-sh .ups'), a = u && u.querySelector('[data-a=alb]'); if (!a || u.querySelector('.oMy')) { return; }
-    u.classList.add('oUp'); u.querySelector('h3').textContent = '명함으로 입력하기'; a.textContent = '🖼️ 이미지 불러오기';
-    var c = u.querySelector('[data-a=cam]'); if (c && c.firstChild) { c.firstChild.textContent = '📷 사진 찍기'; }
-    var m = el('button', 'alb oMy', '📇 사랑흐름 명함에서 불러오기'); m.type = 'button'; m.onclick = function () { u.querySelector('[data-a=x]').click(); var o = $('lfBiz').querySelector('[data-a=open]'); if (o) { o.click(); } setTimeout(guide, 80); }; a.parentNode.parentNode.insertBefore(m, a.parentNode.nextSibling);
-  }).observe(D.body, { childList: true, subtree: true });
+  /* v5.8 대표 12/30 17:24 · 18:24 — 직접 적는 칸이 먼저 › 그 아래 버튼 하나 › 누르면 한 줄에 셋 · 읽기는 우리 이야기 부품(card/parts.js v3 · file) */
+  var fill = pill('명함으로 한 번에 채우기', function () { sheet(true); }), more = el('button', 'oMore', '<span>카드에 버튼 더하기</span><i aria-hidden="true">＋</i>'), shF = null;
+  fill.classList.add('oFill'); b5.appendChild(fill); more.type = 'button'; b5.appendChild(more); b5.appendChild(at); more.onclick = function () { at.hidden = !at.hidden; plus(); };
+  function plus() { more.lastChild.textContent = at.hidden ? '＋' : '−'; more.setAttribute('aria-expanded', !at.hidden); }
+  ATT.forEach(function (a) { if (a.k === 'talk') { a.n = '카톡 문의'; } if (a.k === 'card') { a.n = '내 명함'; } });
+  new MutationObserver(function () { var t = $('lfBiz').querySelector('label:has(>[data-k=name])>span'); if (t && t.firstChild && t.firstChild.nodeValue !== '상호') { t.firstChild.nodeValue = '상호'; } }).observe($('lfBiz'), { childList: true, subtree: true });
+  function shut() { if (!shF) { return false; } shF.remove(); shF = null; try { fill.focus({ preventScroll: true }); } catch (e) { } return true; }
+  function sheet() {
+    if (shF) { return; } mountBiz();
+    var w = shF = el('div', 'oSht', '<div role="dialog" aria-modal="true" aria-label="명함으로 한 번에 채우기"><h3>명함으로 한 번에 채우기</h3><button type="button" class="x" aria-label="닫기">✕</button><div class="t"><button type="button" data-f="cam"><i aria-hidden="true">📷</i>사진 찍기</button><button type="button" data-f="pic"><i aria-hidden="true">🖼️</i>사진 고르기</button><button type="button" data-f="my"><i aria-hidden="true">📇</i>내 사랑흐름<br>명함</button></div><p>사진은 글자를 읽는 데만 쓰고 보관하지 않아요. 내 가게 명함만 넣어 주세요. <a href="/trust.html#privacy" target="_blank" rel="noopener">개인정보 안내</a></p><input type="file" accept="image/*" capture="environment" hidden><input type="file" accept="image/*" hidden></div>');
+    var f = w.querySelectorAll('input'); w.onclick = function (e) { if (e.target === w || e.target.closest('.x')) { shut(); return; } var b = e.target.closest('[data-f]'); if (!b) { return; } if (b.dataset.f === 'my') { shut(); var o = $('lfBiz').querySelector('[data-a=open]'); if (!o && window.LFBiz) { LFBiz.mount('lfBiz', bizOpt(nowBiz())); o = $('lfBiz').querySelector('[data-a=open]'); } if (o) { o.click(); var q = $('lfBiz').querySelector('.qn'); if (q) { q.focus(); } } return; } f[b.dataset.f === 'cam' ? 0 : 1].click(); };
+    w.onkeydown = function (e) { if (e.key === 'Escape') { shut(); } };
+    each(f, function (x) { x.onchange = function () { var p = x.files[0]; if (p) { shut(); scan(p); } }; }); D.body.appendChild(w); w.querySelector('[data-f]').focus();
+  }
+  function nowBiz() { var g = LFBiz.get(), m = LFBiz.remembered(); delete g.on; return m && ['name', 'tel', 'addr'].every(function (k) { return (m[k] || '') === g[k]; }) ? m : g; }
+  function scan(p) {
+    if (!(window.UriParts && UriParts.scan)) { toast('지금은 명함을 읽지 못해요. 칸에 직접 적어 주세요'); return; }
+    UriParts.scan({ file: p, agree: 1, src: 'lfbiz', onDone: function (F) {
+      var i = LFBiz.get(), n = i.name; delete i.on; i.name = F.co || i.name; i.owner = F.name || i.owner; i.tel = F.tel || F.mobile || i.tel; i.addr = F.addr || i.addr; i.web = F.web || (i.name === n ? i.web : ''); i.no = ''; i.sn = '';
+      LFBiz.set(true, i); var x = $('lfBiz').querySelector('input[data-k]'); if (x) { x.dispatchEvent(new Event('input', { bubbles: true })); LFBiz.set(true, nowBiz()); }   /* 손으로 적은 것과 같은 길로 기억하고 카드에 넣음 */
+    } });
+  }
   each(at.querySelectorAll('.hint'), function (h) { if (/맨 아래 단추/.test(h.textContent)) { h.hidden = true; } });
   function strip(u) { return String(u || '').replace(/^https?:\/\//i, ''); }
   function biz() {
@@ -309,7 +327,7 @@
     if (busy7) { open('send'); return; }
     var need = ST.cover == null ? 'art' : !wmOk() ? 'who' : !hasSig() ? 'sig' : ''; if (need) { toast(name(need) + '부터 해 주세요'); open(need); if (need === 'sig') { noName(); } return; }
     if (!ST.hw.sig && !sigAsked) { askSig(goSend); return; }
-    var m = attMiss(); if (m) { toast('「' + m + '」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요'); at.hidden = false; open('env'); extra('shop'); return; }
+    var m = attMiss(); if (m) { toast('「' + m + '」 칸을 채워 주세요. 넣지 않으려면 체크를 풀어 주세요'); at.hidden = false; plus(); open('env'); extra('shop'); return; }
     var g = mark7(); if (sent && g === sigOf) { open('send'); return; }
     sigOf = g; sent = false; busy7 = true; done.env = 1; $('sendp').classList.remove('on'); say7('카드를 사랑으로 담고 있어요'); open('send'); $('sendBtn').disabled = false; $('sendBtn').click();
   }
@@ -408,9 +426,10 @@
     done[k] = 1; if (k === 'who') { done.msg = 1; } tick(); if (to === 'send') { goSend(); } else { open(to); }
   }
   each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, S.length - 1)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !hasSig()) { open('sig'); noName(); return; } } open(k); }; });
-  function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); tie(); guide(); keep(); } }); if (m && (m.name || m.tel)) { biz(); all(); } tie(); }
+  function bizOpt(m) { return { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); tie(); guide(); keep(); } }; }
+  function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', bizOpt(m)); if (m && (m.name || m.tel)) { biz(); all(); } tie(); }
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
-  window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
+  window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (shut()) { return true; } if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
   $('mute').onclick = null;
   /* 대표 12/18 10:04 휴대폰 뒤로 가기를 누르면 화면 밖으로 나가 버림 → 앞 줄로(1번에서 누르면 그때 나감) */
   try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { if (LF_WAY.back()) { history.pushState({ lfo: 1 }, '', location.href); } else { history.back(); } }); } catch (eH) { }
