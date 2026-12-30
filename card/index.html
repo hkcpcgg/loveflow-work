@@ -418,7 +418,7 @@ function bizLoad(c, all){
   var no = c && c.pack && /^c-\d{4,6}$/.test(c.pack.biz||'') ? c.pack.biz.toUpperCase() : '';
   var box=$('biz'); if (box.__on) { return; } box.__on=1;
   var has=(all&&all.has)||{};
-  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', cid:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, no); } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 */
+  ['face','cover'].forEach(function(m){ if (has[m]) { api(mk({a:'media', cid:CID, m:m})).then(function(r){ if (r&&r.ok&&r.data) { BZ['my'+m]=r.data; bizPaint(BZ, ''); } }).catch(function(){}); } });   /* v3.8 보내는 분이 올린 얼굴 · 사업장 사진 · 261230 운영-1230-18 ④ 사진만 그림(「제 명함 보기」를 더하지 않음) */
   if (!no) { return; }
   var n='lfbz'+Date.now(), sc=document.createElement('script');
   window[n]=function(d){ try{ delete window[n]; }catch(e){} sc.remove(); if (!d || d.status!=='ok') { return; } bizFresh(d); };   /* 261230 총괄-1230-15 ⑧ 명함 번호로는 전화와 주소만 새로 읽음 · 카드 모습은 보낸 그대로 */
@@ -442,7 +442,7 @@ function bizPaint(d, no){
 }
 function bizFresh(d){
   /* v3.25 열 때 읽기(총괄-1212-21 기본 정보 한 벌 ⑤) — 명함이 원천 · 명함에서 전화 · 주소를 수정하면 이미 보낸 카드의 전화하기 · 내비게이션도 그 값으로 */
-  var tel=String(d.st||d.tel||'').replace(/[^0-9+]/g,''), adr=String(d.addr||'').trim();
+  var tel=String(d.tel||d.st||'').replace(/[^0-9+]/g,''), adr=String(d.addr||'').trim();
   ICO.forEach(function(x){
     if (x.type==='tel' && tel.length>=8) { x.u='tel:'+tel; }
     if (x.type==='map' && adr) { x.u=(window.UriParts&&UriParts.naviUrl)?UriParts.naviUrl(adr):'https://map.kakao.com/link/search/'+encodeURIComponent(adr); x.go=function(e){ e.preventDefault(); askLeave(x.u); }; }
