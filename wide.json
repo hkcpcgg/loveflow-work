@@ -1,0 +1,83 @@
+{
+ "by": "0",
+ "no": "총괄-1230-11",
+ "list": "14bc8358d4355296",
+ "seal": "ab2cc9002861c0e5",
+ "ways": {
+  "길 못 찾음 card/home-v2.html": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: card/home-v2.html",
+   "result": "ok",
+   "saw": "손님 화면으로 잇는 곳 없는 시안 파일 · 열어서 오류 0"
+  },
+  "들어오는 길 card/gift/index.html?go=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "이 꼬리로 열어 같은 글 · 오류 0"
+  },
+  "들어오는 길 card/gift/index.html?open=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "이 꼬리로 열어 같은 글 · 오류 0"
+  },
+  "들어오는 길 card/howto/index.html?embed=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "퍼가기 칸으로 열어 영상과 만들기 단추만 나옴 · 앞과 같음"
+  },
+  "들어오는 길 card/howto/index.html?shape=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "세로 꼴로 열어 새 글이 나옴 · 오류 0"
+  },
+  "안 고친 짝 card/howto.js": {
+   "why": "card/home.html 와 같은 화면(card/home.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "영상 창 부품에 번호나 차례 글이 없어 고칠 것 없음"
+  },
+  "여는 곳 card/gift/index.html": {
+   "why": "이 화면으로 잇는 파일 8개: card/gift/ny/index.html, card/gift/open/index.html, card/gift/open/ny/index.html, card/gift/send.html, lf/gift-pop.js, lf/gift-share.js, lf/intro.js, lf/pack-texts.js",
+   "result": "none",
+   "saw": "주소와 꼬리는 그대로이고 화면 안 글만 바뀜"
+  },
+  "여는 곳 card/home.html": {
+   "why": "이 화면으로 잇는 파일 11개: card/gift/index.html, card/go/index.html, card/index.html, card/make-one.js, card/nanum/index.html, lf/frame.js, lf/gift-pop.js, lf/products.js",
+   "result": "none",
+   "saw": "주소는 그대로이고 화면 안 글만 바뀜"
+  },
+  "여는 곳 card/howto/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: card/howto-embed.js, card/howto.js",
+   "result": "none",
+   "saw": "퍼가기 부품이 부르는 주소 그대로 · 글만 바뀜"
+  },
+  "조건 두 번째로 열 때": {
+   "why": "처음과 다르게 보이거나 비지 않나",
+   "result": "ok",
+   "saw": "같은 창에서 두 번씩 열어 같은 글"
+  },
+  "조건 철이나 행사가 끝난 뒤": {
+   "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
+   "result": "ok",
+   "saw": "1월 20일로 맞춰 열어 선물권은 끝났다는 글로 바뀜 · 카드 홈의 새해 견본은 앞부터 있던 것이라 1월 16일 앞에 따로 바꿀 것"
+  },
+  "조건 카카오톡 안에서 열 때": {
+   "why": "손님 대부분이 이 길로 옴",
+   "result": "ok",
+   "saw": "아홉 주소를 카카오톡 이름으로 열어 오류 0 · 넘침 0"
+  },
+  "화면 card/gift/index.html": {
+   "why": "card/gift/index.html 를 고침",
+   "result": "ok",
+   "saw": "폭 360 카카오톡 이름으로 열어 영상 줄이 「영상을 보고 그대로 따라 만들어 보세요」 · 첫 화면 모습 그대로"
+  },
+  "화면 card/home.html": {
+   "why": "card/home.html 를 고침",
+   "result": "ok",
+   "saw": "폭 360으로 열어 견본과 단추 그대로 · 옛 번호 글 0"
+  },
+  "화면 card/howto/index.html": {
+   "why": "card/howto/index.html 를 고침",
+   "result": "ok",
+   "saw": "머리 두 줄이 새 글 · 영상과 소리 단추 그대로 · 화면을 눈으로 봄"
+  }
+ }
+}
