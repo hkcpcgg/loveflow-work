@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ nori/look.js · v1.1 · 261230 · 가게 모습 (대표 12/30 17:34 「ok」 · 시안 「가게 색 놀이판」 v0.5 · 지적 모음 192 · 193 · 196 · 198번)
+/* ★ 현재 버전 ▶ nori/look.js · v1.2 · 261230 · 가게 모습 (대표 12/30 17:34 「ok」 · 시안 「가게 색 놀이판」 v0.5 · 지적 모음 192 · 193 · 196 · 198번)
    하는 일: 놀이판 첫 화면 · 놀이 시작 화면 · 결과 카드에 가게 사진과 가게 색을 입힘. 무늬 없음 · 사진 한 장 · 큰 버튼 하나 · 놀이는 셋씩, 열 때마다 섞임.
    원칙: 원래 놀이판(nori/index.html)은 안 바꿈. 이 파일이 안 열리거나 주소에 ?look=0 이 있으면 앞 모습 그대로.
    가게 더하기: SHOPS 에 한 줄(상호 · 사진 · 로고 · 색). 없는 가게는 사진 대신 놀이 장면을 크게 보임. 가게가 스스로 고르는 칸은 놀이 서버가 있어야 함(대표 승인 뒤). */
@@ -17,8 +17,8 @@
   for(var i=GAMES.length-1;i>0;i--){ var r=Math.floor(Math.random()*(i+1)), t=GAMES[i]; GAMES[i]=GAMES[r]; GAMES[r]=t; }
   /* 가게 번호로 온 손님: 서버가 상호를 알려 주기 앞에는 아무 가게 이름도 사진도 안 보임(다복이나 앞에 간 가게가 잠깐 나오던 것) · 한 번 알면 이 폰에 기억 */
   var CQ=(/[?&]c=(\d{3,4})(?:&|$)/.exec(location.search)||[])[1]||'', late=false, mem=null; try{ mem=JSON.parse(localStorage.getItem('nl-shop')||'null'); }catch(e){}
-  function known(){ return !CQ||window.NORI_SN!==undefined||!!(mem&&mem.c===CQ&&mem.s); }
-  function name(){ if(CQ){ if(window.NORI_SN===undefined) return mem&&mem.c===CQ?mem.s:''; if(!window.NORI_SN) return ''; } return (d.querySelector('.shopN').textContent||'').trim()||'다복'; }
+  function known(){ return !CQ||window.NORI_C===''||window.NORI_SN!==undefined||!!(mem&&mem.c===CQ&&mem.s); }
+  function name(){ if(CQ&&window.NORI_C!==''){ if(window.NORI_SN===undefined) return mem&&mem.c===CQ?mem.s:''; if(!window.NORI_SN) return ''; } return (d.querySelector('.shopN').textContent||'').trim()||'다복'; }
   function shop(){ var c=window.NORI_C===''?'':CQ; for(var i=0;i<SHOPS.length;i++) if(SHOPS[i].c===c) return SHOPS[i]; return {col:'baekja'}; }
   function vars(c){ return '--nl-bg:'+c.bg+';--nl-pan:'+c.pan+';--nl-ink:'+c.ink+';--nl-main:'+c.main+';--nl-on:'+c.on; }
   function el(t,c,p){ var e=d.createElement(t); if(c) e.className=c; if(p) p.appendChild(e); return e; }
@@ -54,7 +54,7 @@
   function mark(){ var n=Math.round(sw.scrollLeft/(sw.clientWidth||1)); [].forEach.call(dot.children,function(b,i){ b.setAttribute('aria-current',i===n); }); }
   sw.addEventListener('scroll',mark,{passive:true});
   var last=null;
-  function draw(){ if(CQ&&window.NORI_SN){ try{ localStorage.setItem('nl-shop',JSON.stringify({c:CQ,s:name()})); }catch(e){} } var ok=known()||late, n=name(), key=ok+n; if(key===last) return; last=key; var s=shop(); H.setAttribute('style',(H.getAttribute('style')||'').replace(/--nl-[^;]+;?/g,'')+vars(COL[s.col])); H.classList.add('nl');
+  function draw(){ if(CQ&&window.NORI_C!==''&&window.NORI_SN){ try{ localStorage.setItem('nl-shop',JSON.stringify({c:CQ,s:name()})); }catch(e){} } var ok=known()||late, n=name(), key=ok+n; if(key===last) return; last=key; var s=shop(); H.setAttribute('style',(H.getAttribute('style')||'').replace(/--nl-[^;]+;?/g,'')+vars(COL[s.col])); H.classList.add('nl');
     var g=GAMES[0]; pic.style.visibility=ok?'':'hidden'; nm.style.visibility=ok?'':'hidden'; if(ok) pimg.src=s.img||B+g[0]+'.jpg'; var t=n||'그때 그 놀이'; pimg.alt=s.img?n+' 사진':g[1]+' 놀이 장면'; pic.disabled=!!s.img; pic.onclick=s.img?null:function(){ play(g[0]); }; pic.setAttribute('aria-label',s.img?n+' 사진':g[1]+' 하기');
     nm.textContent=''; if(s.logo){ nm.className=''; var l=el('img','nl-logo',nm); l.src=s.logo; l.alt=n; } else { nm.className='nl-name'+(t.length>9?' lg':''); nm.textContent=t; }
     bar.textContent=t; pages(s.img?GAMES:GAMES.slice(1)); }
