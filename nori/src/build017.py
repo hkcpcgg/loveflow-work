@@ -118,7 +118,7 @@ html='''<!DOCTYPE html>
   var ov=document.getElementById('ov'), fr=document.getElementById('ovF'), cur='';
   var RRS='<script>/* 옛 휴대폰: 둥근 네모 그리기가 없으면 대신 그림 (마케-1230-01 ⑨) */(function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(P&&!P.roundRect)P.roundRect=function(x,y,w,h,r){if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}r=Math.max(0,Math.min(+(r&&r.length?r[0]:r)||0,w/2,h/2));this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()}})()<\\/script>';
   function open(k){
-    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; });
+    var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; }).replace(/function shopName\(\)\{/g,function(m){ return m+' try{ var pn=parent.document.querySelector(".shopN").textContent.trim(); if(pn) return pn; }catch(e){}'; });   /* 261230 가게 이름은 놀이판에 뜬 것과 같게 */ if(key==='rd'){ var rn=((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim(); if(rn&&rn!=='다복') doc=doc.split('다복').join(rn); }   /* 동그란 딱지: 상대 이름 · 딱지 뒷면 글 */
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\\/script></body>'); }
     
     if(cur!==k){ fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(doc,k):doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
@@ -133,7 +133,7 @@ html='''<!DOCTYPE html>
       var s=(((document.querySelector('.shopN')||{}).textContent||'').replace(/[^0-9A-Za-z가-힣 ·.-]/g,'').trim())||'다복', cut='</bo'+'dy>';
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
       h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return s+josa(s,p); }).split('다복').join(s);
-      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=19"><\/script>'+cut; });
+      h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=20"><\/script>'+cut; });
       fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(h,k):h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });
@@ -187,7 +187,7 @@ html='''<!DOCTYPE html>
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
-<script src="/nori/look.js?v=1"></script>
+<script src="/nori/look.js?v=2"></script>
 </body>
 </html>
 '''

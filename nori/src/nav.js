@@ -266,12 +266,13 @@ window.noriNav=function(o){
   /* 카드 그림 만들기 (1080×1440) — 폰 안에서만 */
   function rr(x,c,X,Y,W,H,R2){ x.beginPath(); x.moveTo(X+R2,Y); x.arcTo(X+W,Y,X+W,Y+H,R2); x.arcTo(X+W,Y+H,X,Y+H,R2); x.arcTo(X,Y+H,X,Y,R2); x.arcTo(X,Y,X+W,Y,R2); x.closePath(); x.fillStyle=c; x.fill(); }
   function draw(cb){ var r=R, W=1080, H=1440, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'), F='"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    var CB=window.NORI_A?'#2F64E0':'#2457D6', CR=window.NORI_A?'#E04848':'#E1262D', CS=window.NORI_A?'#7A6E55':'#6B5A30', CP=window.NORI_A?'#F6F1E6':'#EFEAE0';
-    x.fillStyle='#FFF8E6'; x.fillRect(0,0,W,H); rr(x,'#fff',40,40,W-80,H-80,40);
-    x.fillStyle='#16181D'; x.font='900 46px '+F; x.textBaseline='alphabetic'; x.textAlign='left'; x.fillText('그때 그 놀이 · '+shop(),84,118);
+    var CB=window.NORI_A?'#2F64E0':'#2457D6', CR=window.NORI_A?'#E04848':'#E1262D', CS=window.NORI_A?'#7A6E55':'#6B5A30', CP=window.NORI_A?'#F6F1E6':'#EFEAE0', LK=window.NORI_LK||null, SM=LK&&!photo&&LK.img&&LK.img.naturalWidth?LK.img:photo, HT='그때 그 놀이 · '+shop(), HS=46;
+    if(LK){ CB=CR=LK.ink; CS=LK.ink; CP=LK.bg; }   /* 261230 저장한 그림도 화면의 결과 카드와 같은 가게 색 · 가게 사진 */
+    x.fillStyle=LK?LK.bg:'#FFF8E6'; x.fillRect(0,0,W,H); rr(x,'#fff',40,40,W-80,H-80,40);
+    x.fillStyle='#16181D'; x.font='900 46px '+F; x.textBaseline='alphabetic'; x.textAlign='left'; while(HS>26&&x.measureText(HT).width>W-168-430){ HS-=2; x.font='900 '+HS+'px '+F; } x.fillText(HT,84,118);
     x.fillStyle=CS; x.font='700 30px '+F; x.textAlign='right'; x.fillText(when(r.t),W-84,116); x.textAlign='left'; x.font='800 32px '+F; x.fillText(r.gname||'',84,166);
     var PX=84,PY=196,PW=W-168,PH=720; x.save(); rr(x,CP,PX,PY,PW,PH,28); x.clip();
-    if(photo){ var iw=photo.naturalWidth, ih=photo.naturalHeight, s2=Math.max(PW/iw,PH/ih), dw=iw*s2, dh=ih*s2; x.drawImage(photo,PX+(PW-dw)/2,PY+(PH-dh)/2,dw,dh); }
+    if(SM){ var iw=SM.naturalWidth, ih=SM.naturalHeight, s2=Math.max(PW/iw,PH/ih), dw=iw*s2, dh=ih*s2; x.drawImage(SM,PX+(PW-dw)/2,PY+(PH-dh)/2,dw,dh); }
     else { x.fillStyle='#A8996F'; x.font='800 40px '+F; x.textAlign='center'; x.fillText('그때 그 놀이 겨루기',W/2,PY+PH/2); }
     x.restore(); x.textAlign='center';
     var y=PY+PH+130;

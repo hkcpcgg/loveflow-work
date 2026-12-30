@@ -115,14 +115,15 @@ function end(){var k=fall.loser,w=1-k;$('endTitle').textContent=k===0?(mode==='c
 /* 다복: 빼고 나서 받침이 가장 넉넉한 토막 · 헐거운 것 먼저 · 가끔 아슬아슬하게 */
 function cpu(){if(over)return;var list=[];for(var i=0;i<lim();i++)for(var k=0;k<3;k++){if(!L[i][k])continue;var v=L[i][k];L[i][k]=0;var m=margins().m;L[i][k]=v;list.push({i:i,k:k,m:m-F[i][k]*.08+Math.random()*.05});}
   list.sort(function(a,b){return b.m-a.m;});var best=list[Math.random()<.85?0:Math.min(list.length-1,1+Math.floor(Math.random()*3))];if(!best){collapse(1);return;}
-  var dir=Math.random()<.5?-1:1,t0=performance.now(),D=1100;drag={i:best.i,k:best.k,o:0};
-  (function st(t){var u=Math.min(1,(t-t0)/D);drag.o=dir*3.2*u*u;if(!drag.sc||t-drag.sc>120){drag.sc=t;scrape();}if(u<1){requestAnimationFrame(st);}else{var o=drag.o;drag=null;after(best.i,best.k,false,1,o);}})(t0);}
+  var dir=Math.random()<.5?-1:1,t0=performance.now(),D=1100,g=drag={i:best.i,k:best.k,o:0,cpu:1};
+  /* 상대가 빼는 동안 화면을 만지면 drag 가 바뀌어 놀이가 멈추던 것 (261230) */
+  (function st(t){if(drag!==g)return;var u=Math.min(1,(t-t0)/D);drag.o=dir*3.2*u*u;if(!drag.sc||t-drag.sc>120){drag.sc=t;scrape();}if(u<1){requestAnimationFrame(st);}else{var o=drag.o;drag=null;after(best.i,best.k,false,1,o);}})(t0);}
 /* 손가락: 토막을 누르면 그 토막의 길이 방향으로 밀어 빼기 · 빈 곳을 옆으로 밀면 탑이 돎 */
 function inPoly(x,y,q){var c=false;for(var i=0,j=q.length-1;i<q.length;j=i++){if(((q[i].Y>y)!==(q[j].Y>y))&&(x<(q[j].X-q[i].X)*(y-q[i].Y)/(q[j].Y-q[i].Y)+q[i].X))c=!c;}return c;}
 function hit(x,y){for(var n=polys.length-1;n>=0;n--){var P_=polys[n];for(var f=0;f<P_.q.length;f++)if(inPoly(x,y,P_.q[f]))return P_;}return null;}
 function pos(e){var r=cv.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
 function axScreen(i){var a=axis(i),c=Math.cos(yaw),s=Math.sin(yaw);return {x:(a.x*c-a.z*s)*S,y:(a.x*s+a.z*c)*S*sP};}
-cv.addEventListener('pointerdown',function(e){if(drag&&drag.back)drag=null;if(over||!$('pIntro').classList.contains('hidden'))return;var p=pos(e),h=busy?null:hit(p.x,p.y);
+cv.addEventListener('pointerdown',function(e){if(drag&&drag.cpu)return;if(drag&&drag.back)drag=null;if(over||!$('pIntro').classList.contains('hidden'))return;var p=pos(e),h=busy?null:hit(p.x,p.y);
   cv.setPointerCapture(e.pointerId);
   if(!h){drag={rot:1,x0:p.x,y0:yaw};return;}
   if(!canPull(h.i)){toast('맨 위 두 층은 뺄 수 없어요');drag={rot:1,x0:p.x,y0:yaw};return;}
