@@ -121,7 +121,7 @@ html='''<!DOCTYPE html>
     var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; });
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\\/script></body>'); }
     
-    if(cur!==k){ fr.srcdoc=doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
+    if(cur!==k){ fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(doc,k):doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
     ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov');   /* v3.33 · 261214 대표 08:43 · 총괄-1214-02 ★4③ : 놀이 창이 열린 동안 아래 띠(홈 · 전체 서비스 · 내 서비스)를 내림 → 「시작!」 · 「다시 하기」가 안 가림 */
     try{ history.pushState({nori:k},''); }catch(e){}
   }
@@ -134,7 +134,7 @@ html='''<!DOCTYPE html>
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
       h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return s+josa(s,p); }).split('다복').join(s);
       h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=19"><\/script>'+cut; });
-      fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
+      fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(h,k):h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });
   function close(){ if(cur.indexOf('p:')===0){ cur=''; fr.srcdoc=''; } ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
@@ -187,6 +187,7 @@ html='''<!DOCTYPE html>
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
+<script src="/nori/look.js?v=1"></script>
 </body>
 </html>
 '''

@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <!-- 색 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->
-<!-- ★ 현재 버전 ▶ nori/index.html · v3.67 · 261229 · 대표 12/29 12:16 「좋아, 올리세요. 재밌어」 : 「다이빙」(/nori/play/dive/) — 산길 자전거 옆 · 놀이 창 안에서 열림 -->
+<!-- ★ 현재 버전 ▶ nori/index.html · v3.68 · 261230 · 대표 12/30 17:34 「ok」(시안 「가게 색 놀이판」 v0.5) : 가게 사진 · 가게 색 첫 화면(/nori/look.js) — 끄기 ?look=0 -->
+<!-- (이전) nori/index.html · v3.67 · 261229 · 대표 12/29 12:16 「좋아, 올리세요. 재밌어」 : 「다이빙」(/nori/play/dive/) — 산길 자전거 옆 · 놀이 창 안에서 열림 -->
 <!-- (이전) nori/index.html · v3.66b · 261230 · 나가 있는 흠 고침(마케-1230-01 ⑤ ⑦ ⑧ ⑨): 결과 카드 글자 겹침 · 나갈까요 창에서 멈춤 · 옛 휴대폰 그림 · 상호 뒤 조사 -->
 <!-- (이전) nori/index.html · v3.66 · 261228 · 대표 17:16 「올려요. 오케이」 : 「산길 자전거」(/nori/play/bike/) — 통나무배 옆 · 놀이 창 안에서 열림 -->
 <!-- (이전) nori/index.html · v3.65 · 261228 · 대표 16:59 버튼 이름과 안내 말 전수조사(누르는 버튼을 이름으로) · v3.64 = 방문 세기 nori/count.js -->
@@ -738,7 +739,7 @@ var SND=(function(){
     var key= k==='rd'?'rd':(k==='pt'||k==='bw'?'pt':((k==='tk'||k==='th'||k==='mb'||k==='dt')?'g4':((k==='rp'||k==='hj'||k==='mj'||k==='br')?'hd':((k==='aw'||k==='yt'||k==='sb'||k==='sg')?'pa':((k==='jg'||k==='gg'||k==='mg')?'jm':(k==='yn'?'yn':(k==='bn'?'bn':(k==='ru'?'ru':(k==='bk'?'bk':(k==='gm'?'gm':(k==='gr'?'gr':(k==='gl'?'gl':(k==='bc'?'bc':(k==='bm'?'bm':(k==='cg'?'cg':(k==='tg'?'tg':(k==='pk'?'pk':(k==='jr'?'jr':(k==='jk'?'jk':(k==='bd'?'bd':'om')))))))))))))))))))), doc=dec(T[key]).replace('<he'+'ad>',function(m){ return m+RRS; });
     var solo={om:'omok',ak:'alkkagi',pt:'putt',bw:'bow',tk:'ttak',th:'tuho',mb:'marble',dt:'dart',rp:'rps',hj:'holjjak',mj:'mjb',br:'bori',aw:'arm',yt:'yeot',sb:'sab',sg:'sug',jg:'jegi',gg:'gong',mg:'mugung',yn:'yut',bn:'bun',ru:'run',bk:'bak',gm:'gomu',gr:'gul',gl:'ball',bc:'brick',cg:'chil',bm:'blk',tg:'pong',pk:'pk',jr:'rope',jk:'jokgu',bd:'badminton'}[k]; if(solo){ doc=doc.replace('</body>','<script>solo("'+solo+'");<\/script></body>'); }
     
-    if(cur!==k){ fr.srcdoc=doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
+    if(cur!==k){ fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(doc,k):doc; cur=k; } else { try{ fr.contentWindow.postMessage('nori-open','*'); }catch(e){} }
     ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov');   /* v3.33 · 261214 대표 08:43 · 총괄-1214-02 ★4③ : 놀이 창이 열린 동안 아래 띠(홈 · 전체 서비스 · 내 서비스)를 내림 → 「시작!」 · 「다시 하기」가 안 가림 */
     try{ history.pushState({nori:k},''); }catch(e){}
   }
@@ -751,7 +752,7 @@ var SND=(function(){
       if(h.indexOf('id="pEnd"')<0||h.indexOf(cut)<0) throw 0;
       h=h.replace(/<script src="\/lf\/frame\.js[^>]*><\/script>/,'').replace(/다복(이나|이와|과|은|이|을)(?![가-힣])/g,function(m,p){ return s+josa(s,p); }).split('다복').join(s);
       h=h.replace(cut,function(){ return '<span class="shopN" hidden>'+s+'</span><script>window.NORI_A=1;window.NORI_PLAY={k:"'+k+'",n:"'+PL[k]+'"};<\/script><script src="/nori/play/card.js?v=19"><\/script>'+cut; });
-      fr.srcdoc=h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
+      fr.srcdoc=window.NORI_LOOK?NORI_LOOK.doc(h,k):h; cur='p:'+k; ov.classList.add('on'); document.body.style.overflow='hidden'; document.documentElement.classList.add('nori-ov'); try{ history.pushState({nori:cur},''); }catch(e){}
     }).catch(function(){ plB=0; location.href=href; }); }
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.g[href^="/nori/play/"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return; var k=a.getAttribute('href').split('/')[3]; if(!PL[k]) return; e.preventDefault(); play(k,a.href); });
   function close(){ if(cur.indexOf('p:')===0){ cur=''; fr.srcdoc=''; } ov.classList.remove('on'); document.body.style.overflow=''; document.documentElement.classList.remove('nori-ov'); }
@@ -1690,5 +1691,6 @@ window.NA=(function(){
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="/lf-foot.js?v=18" defer></script>
+<script src="/nori/look.js?v=1"></script>
 </body>
 </html>

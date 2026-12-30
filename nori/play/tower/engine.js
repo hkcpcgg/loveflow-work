@@ -85,10 +85,13 @@ function tada(win){if(!ac())return;(win?[523,659,784,1047]:[392,349,330,262]).fo
 function paintSnd(){$('snd').textContent=SND?'소리 켬':'소리 끔';}
 $('snd').onclick=function(){SND=!SND;try{localStorage.setItem('nori-tower-snd',SND?'1':'0');}catch(e){}paintSnd();if(SND)knock(520,.2,.12);};paintSnd();
 /* 판 흐름 */
-function ga(n){return n==='나'?'내가':n==='다복'?'다복이':n==='친구'?'친구가':n+'이';}
-function who(k){return mode==='cpu'?(k===0?'나':'다복'):(k===0?'나':'친구');}
+/* 가게 이름: 놀이판이 넣어 준 상호를 씀 · 받침에 맞춰 이/가 (총괄-1230-13 ⑥) */
+function SN(){var e=document.querySelector('.shopN');return (e&&e.textContent.trim())||'다복';}
+function SNi(){var n=SN(),c=n.charCodeAt(n.length-1)-44032;return n+(c>=0&&c<=11171&&c%28===0?'가':'이');}
+function ga(n){return n==='나'?'내가':n===SN()?SNi():n==='친구'?'친구가':n+'이';}
+function who(k){return mode==='cpu'?(k===0?'나':SN()):(k===0?'나':'친구');}
 function ui(){$('bMe').textContent=cnt[0];$('bOp').textContent=cnt[1];$('scMe').classList.toggle('on',turn===0&&!over);$('scOp').classList.toggle('on',turn===1&&!over);
-  $('scMe').firstChild.nodeValue='나 ';$('opN').textContent=mode==='cpu'?'다복':'친구';
+  $('scMe').firstChild.nodeValue='나 ';$('opN').textContent=mode==='cpu'?SN():'친구';
   $('chN').textContent='뺀 토막 '+(cnt[0]+cnt[1])+'개';var m=L.length?margins().m:9,c=$('chR');c.textContent=m>.6?'탑 튼튼':m>.3?'조금 흔들':'와르르 직전';c.className=m>.6?'':m>.3?'warn':'bad';}
 function say(s){$('say').textContent=s;}
 function toast(s){var e=$('toast');e.textContent=s;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},1700);}
@@ -101,13 +104,13 @@ function after(i,k,hard,who_,o){var c=L[i][k],from=ctr(i,k,o||0);L[i][k]=0;var M
   shake=hard?3:1;knock(hard?300:420,.3,.14);setTimeout(function(){knock(560,.25,.1);},480);cnt[who_]++;place(c,from);
   var M2=margins();if(M2.m<0){setTimeout(function(){collapse(who_,M2);},520);return;}
   turn=1-turn;ui();if(!hard&&M2.m<.3)toast('아슬아슬! 친구들이 숨죽여요 😮');else if(hard)toast('휴, 세게 뺐어요! 탑이 흔들려요');next();}
-function next(){if(over)return;if(mode==='cpu'&&turn===1){say('다복 차례 · 살살 빼는 중…');busy=true;setTimeout(cpu,800);}else{busy=false;say(who(turn)+' 차례 · 토막을 살살 밀어 빼요');}}
+function next(){if(over)return;if(mode==='cpu'&&turn===1){say(SN()+' 차례 · 살살 빼는 중…');busy=true;setTimeout(cpu,800);}else{busy=false;say(who(turn)+' 차례 · 토막을 살살 밀어 빼요');}}
 function collapse(k,M){over=true;busy=true;geo();var a=[],dir=(M&&(M.dx+M.dz))>=0?1:-1;var c=Math.cos(yaw),s=Math.sin(yaw);
   for(var i=0;i<L.length;i++)for(var q=0;q<3;q++)if(L[i][q]){var p=ctr(i,q),P2=pr(p.x,p.y,p.z),ax=axis(i),wd=Math.abs((ax.x*c-ax.z*s))*BL*S+S*.9;a.push({sx:P2.X,sy:P2.Y,x:P2.X,y:P2.Y,w:Math.max(S*1.1,wd*.72),h:BH*S,c:L[i][q],lv:i/L.length});}
   var w=a.length?a[0].w:S*2,h=BH*S,per=Math.max(3,Math.floor((W-8)/(S*1.9)));a.sort(function(p,q){return p.lv-q.lv;});
   a.forEach(function(b,n){var r=Math.floor(n/per),cc=n%per;var x=8+(W-16)*(cc+.5)/per+(Math.random()-.5)*S*.8+dir*S*.4*r;b.tx=Math.max(b.w/2,Math.min(W-b.w/2,x));b.ty=H-34-h*(r+.5)+Math.random()*3;b.ta=(Math.random()-.5)*(.15+.4*b.lv)+dir*.12*b.lv;b.d=(1-b.lv)*120+Math.random()*80;b.D=700+b.lv*500;b.up=20+b.lv*40;});
   fall=a;fall.t0=performance.now();fall.loser=k;say('와르르!');crash();}
-function end(){var k=fall.loser,w=1-k;$('endTitle').textContent=k===0?(mode==='cpu'?'다복이 이겼어요':'친구가 이겼어요'):'내가 이겼어요!';
+function end(){var k=fall.loser,w=1-k;$('endTitle').textContent=k===0?(mode==='cpu'?SNi()+' 이겼어요':'친구가 이겼어요'):'내가 이겼어요!';
   $('endSub').innerHTML=ga(who(k))+' 탑을 무너뜨렸어요 · 탑 높이 '+L.length+'층<br>뺀 토막 나 '+cnt[0]+'번 · '+who(1)+' '+cnt[1]+'번';$('pEnd').classList.remove('hidden');ui();tada(mode==='cpu'?k===1:true);}
 /* 다복: 빼고 나서 받침이 가장 넉넉한 토막 · 헐거운 것 먼저 · 가끔 아슬아슬하게 */
 function cpu(){if(over)return;var list=[];for(var i=0;i<lim();i++)for(var k=0;k<3;k++){if(!L[i][k])continue;var v=L[i][k];L[i][k]=0;var m=margins().m;L[i][k]=v;list.push({i:i,k:k,m:m-F[i][k]*.08+Math.random()*.05});}
