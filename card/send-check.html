@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- 사랑흐름 · card/send-check.html · v0.1 · 261230 · 2번 상품창
+     잠깐 쓰는 확인 화면: 카카오톡에 다녀온 뒤 다음 분이 그대로 있는지 실제 휴대폰에서 봄(설계안 v0.2 6장 ④). 다 보면 지움.
+     아무 화면에서도 여기로 잇지 않음 · 서버에 아무것도 보내지 않음 · 기록은 이 휴대폰에만 -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>보내기 확인 · 사랑흐름</title>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" async></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1D2433;font:17px/1.55 "Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:480px;margin:auto;padding:18px 16px 40px;display:grid;gap:14px}
+h1{font-size:23px;line-height:1.35;margin:0;text-align:center}p{margin:0;text-align:center}
+button{font:inherit;font-weight:800;color:inherit;width:100%;min-height:54px;border-radius:13px;border:1.5px solid #B9B3A7;background:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #1E4A76;outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}li{padding:9px 2px;border-bottom:1px solid #E4E0D8;display:flex;justify-content:space-between;gap:10px}li small{color:#4E5866;font-size:14px}.ok small{color:#14593A;font-weight:700}
+#now{background:#FCEBDD;border-radius:18px;padding:18px 14px;display:grid;gap:10px;text-align:center}#now b{font-size:22px}#now .k{background:#FEE500;border-color:#FEE500;color:#191600;min-height:60px;font-size:18px}
+#res{border:1.5px solid #1E4A76;border-radius:14px;padding:14px;display:grid;gap:10px}#res p{white-space:pre-line;text-align:left;font-size:15px;user-select:text;-webkit-user-select:text}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1 id="t"></h1>
+<p id="g">받는 곳은 카카오톡의 「나와의 채팅」으로 골라 주세요.</p>
+<ul id="done"></ul><section id="now"></section><ul id="rest"></ul>
+<section id="res"><p id="log"></p><button id="cp">결과 복사하기</button></section>
+<button id="re">처음부터 다시 하기</button>
+</main>
+<script>
+(function(){
+var KEY='lf_send_check_v1',N=['김민수 대표님','이정희 원장님','박영수 사장님','최은주 실장님','정민석 부장님'],$=function(i){return document.getElementById(i)};
+function blank(){return {w:[],open:0,back:0,kept:0,lost:0,exp:-1,fail:''}}
+var S=blank(),store=true,mem=0;
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.w)S=o}catch(e){store=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){store=false}}
+S.open++;
+function hm(t){var d=new Date(t);return d.getHours()+'시 '+d.getMinutes()+'분 '+d.getSeconds()+'초'}
+var U=navigator.userAgent,DEV=(/iPhone|iPad|iPod/.test(U)?'아이폰':/Android/.test(U)?'안드로이드':'컴퓨터')+' · '+(/KAKAOTALK/i.test(U)?'카카오톡 안':/SamsungBrowser/.test(U)?'삼성 인터넷':/CriOS|Chrome/.test(U)?'크롬':/Safari/.test(U)?'사파리':'그 밖');
+/* 다녀온 뒤: 누를 때 적어 둔 다음 분(S.exp)과 지금 보이는 다음 분이 같은가 */
+function came(how){if(S.exp<0)return;S.back++;if(S.w.length===S.exp){S.kept++}else{S.lost++}if(how==='new')S.fresh=(S.fresh||0)+1;S.exp=-1;save();draw()}
+function draw(){
+ var i=S.w.length;$('t').textContent=i>=N.length?'다섯 분께 모두 보냈습니다':i?'다섯 분 가운데 '+['','한','두','세','네'][i]+' 분께 보냈습니다':'다섯 분께 한 분씩 보내 보세요';$('g').hidden=i>=N.length;
+ $('done').innerHTML=S.w.map(function(x,k){return '<li class="ok"><b>'+N[k]+'께</b><small>'+x.w+' · '+hm(x.t)+'</small></li>'}).join('');
+ $('now').hidden=i>=N.length;
+ $('now').innerHTML=i<N.length?'<b>'+N[i]+'께<br>이대로 보냅니다</b><button class="k" data-w="카카오톡">카카오톡으로 보내기</button><button data-w="문자">문자로 보내기</button>':'';
+ $('rest').innerHTML=N.slice(i+1).map(function(n){return '<li><b>'+n+'께</b><small>남은 분</small></li>'}).join('');
+ $('log').textContent=txt();
+}
+function txt(){return '보내기 확인 결과\n'+DEV+'\n보냄 '+S.w.length+'분 ('+(S.w.map(function(x){return x.w}).join(', ')||'아직 없음')+')\n다녀온 횟수 '+S.back+'번 · 다음 분이 그대로 '+S.kept+'번 · 달라짐 '+S.lost+'번\n돌아왔을 때 화면이 새로 열림 '+(S.fresh||0)+'번 · 화면을 연 횟수 '+S.open+'번'+(store?'':'\n이 휴대폰에서는 기록이 안 남음')+(S.fail?'\n안 열림: '+S.fail:'')}
+function go(w){
+ var i=S.w.length,n=N[i],u='https://www.loveflow.ai.kr/card/sample.html';
+ if(w==='카카오톡'&&!window.Kakao){S.fail='카카오 부품을 아직 못 불러옴';save();draw();return}
+ S.w.push({w:w,t:Date.now()});S.exp=S.w.length;save();draw();   /* 먼저 적고 나서 엶: 화면이 닫혀도 남음 */
+ try{
+  if(w==='카카오톡'){if(!Kakao.isInitialized())Kakao.init('0c7493c2a8668712a43ccb9cf17387c8');
+   Kakao.Share.sendDefault({objectType:'feed',content:{title:n+'께, 마음 카드가 도착했어요',description:'눌러서 카드를 열어 보세요',imageUrl:'https://www.loveflow.ai.kr/card/og.jpg?v=1',link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]})}
+  else location.href=(/iPhone|iPad|iPod/.test(U)?'sms:&body=':'sms:?body=')+encodeURIComponent(n+'께\n마음 카드가 도착했어요.\n'+u);
+ }catch(e){S.w.pop();S.exp=-1;S.fail=w+' '+String(e&&e.message||e).slice(0,80);save();draw()}
+}
+$('now').onclick=function(e){var b=e.target.closest('[data-w]');if(b)go(b.getAttribute('data-w'))};
+$('re').onclick=function(){S=blank();S.open=1;save();draw()};
+$('cp').onclick=function(){var b=$('cp'),t=txt();function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='결과 복사하기'},2000)}
+ function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();if(k)ok();else b.textContent='위 글을 길게 눌러 복사해 주세요'}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,old);else old()};
+var hid=false;
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')hid=true;else if(hid){hid=false;came('same')}});
+window.addEventListener('pageshow',function(e){if(e.persisted){hid=false;came('same')}});
+save();draw();came('new');
+})();
+</script></body></html>
