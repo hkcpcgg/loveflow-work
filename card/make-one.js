@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.8 · 261230 · 2번 상품창 · [대표 12/30 17:24 「명함으로 입력하기는 밑으로 내려놔야지 · 너무 어수선해」 · 18:24 「지어보세요. 오케이」] 전화 주소 칸: 상호 · 전화 · 주소 먼저 › 「명함으로 한 번에 채우기」 하나 › 누르면 한 줄에 셋 · 「카드에 버튼 더하기」 */
+/* ★ 현재 버전 ▶ card/make-one.js · v5.9 · 261230 · 2번 상품창 · [대표 12/30 18:55 「그냥 자연인 이름 써」] 빈 칸의 예시 이름을 보통 이름으로 */
+/* (이전) card/make-one.js · v5.8 · 261230 · 2번 상품창 · [대표 12/30 17:24 「명함으로 입력하기는 밑으로 내려놔야지 · 너무 어수선해」 · 18:24 「지어보세요. 오케이」] 전화 주소 칸: 상호 · 전화 · 주소 먼저 › 「명함으로 한 번에 채우기」 하나 › 누르면 한 줄에 셋 · 「카드에 버튼 더하기」 */
 /* (이전) card/make-one.js · v5.7 · 261230 · 2번 상품창 · [총괄-1230-15 ⑧ · 대표 12/30 16:18 「다 하나로 이어져야 되는데」] 사랑흐름 명함에서 불러온 카드에 명함 번호를 심음(LFBizNo) › 명함을 수정하면 보낸 카드의 전화와 주소도 바뀜 · 손으로 바꾸면 안 심음 */
 /* (이전) card/make-one.js · v5.6 · 261230 · 2번 상품창 · [운영-1230-03 ①] 저장된 카드의 첫 줄이 「사랑하는 어머니께」면 고치는 칸에도 그대로 보임(전에는 「늘 고마운 어머니께」) · (이전) v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
    (이전) card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
@@ -157,7 +158,7 @@
   var b2 = body('who'), wc = el('div', 'oC');
   [0, 1, WHO1.length - 1].map(function (j) { return [WHO1[j], j]; }).forEach(function (wj) { var w = wj[0], i = wj[1]; var b = el('button', '', w[0]); b.type = 'button'; b.onclick = function () { mode('group'); if (i === WHO1.length - 1) { ST.whoI = null; ST.fam = 1; var a0 = $('allName'); a0.value = ''; regre(w[2]); a0.placeholder = '받는 분을 적어 주세요  예) 어머니께 · 민수에게'; done.who = 0; if (!done.msg) { pick(0); } tick(); all(); setTimeout(function () { try { a0.focus({ preventScroll: true }); } catch (eF) { a0.focus(); } }, 60); return; } ST.fam = 0; ST.whoI = i; $('allName').value = w[1]; done.who = 1; regre(w[2]); if (!done.msg) { pick(0); } tick(); all(); };   /* v3.2 가족 · 지인 = 이름은 직접 · 인사말만 가족 · 지인용 */ wc.appendChild(b); });
   b2.appendChild(wc); var an = $('allName'); b2.appendChild(an);
-  an.placeholder = '직접 적기  예) 홍길동 님께';
+  an.placeholder = '직접 적기  예) 김민수 님께';
   /* 적은 그대로 — 끝에 붙인 님께 · 께 · 에게를 살림 · 안 붙이면 「께」 */
   window.gName = function () { return an.value.trim().replace(/\s*(께|에게)$/, ''); };
   function toW() { var t = an.value.trim(); return !t ? '여러분께' : /(께|에게)$/.test(t) ? t : t + '께'; }
@@ -206,7 +207,7 @@
 
   /* 4. 이름과 서명 · 목소리 */
   var b4 = body('sig'), pad = D.querySelector('.pad'), br = el('div', 'oSg'), sg = el('div', 'oSig'), vo = el('div'); vo.hidden = true;
-  var nf = $('from'); nf.placeholder = '보내는 분 이름  예) 홍길동'; nf.setAttribute('aria-label', '보내는 분 이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(nfw); PH.sig = '여기에 손으로 서명'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
+  var nf = $('from'); nf.placeholder = '보내는 분 이름  예) 김민수'; nf.setAttribute('aria-label', '보내는 분 이름'); var nfw = el('div'); nfw.appendChild(nf); b4.appendChild(nfw); PH.sig = '여기에 손으로 서명'; nf.addEventListener('input', function () { auto = ''; card(); rows(); guide(); keep(); });
   function named1() { var t = nf.value.trim(); return t && t !== auto ? t : ''; }
   function hasSig() { return !!nf.value.trim(); }   /* v4.4 이름은 꼭 · 서명은 권함 */
   function noName() { toast('보내는 분 이름을 적어 주세요'); guide(); place('sig'); setTimeout(function () { nf.focus(); }, 420); }
