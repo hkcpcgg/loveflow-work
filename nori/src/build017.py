@@ -188,7 +188,7 @@ html='''<!DOCTYPE html>
 </script>
 <script src="https://www.loveflow.ai.kr/lf/back.js?v=1" defer></script>
 <script src="https://www.loveflow.ai.kr/lf-foot.js" defer></script>
-<script src="/nori/look.js?v=3"></script>
+<script src="/nori/look.js?v=4"></script>
 </body>
 </html>
 '''
