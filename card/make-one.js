@@ -1,4 +1,5 @@
-/* ★ 현재 버전 ▶ card/make-one.js · v5.6 · 261230 · 2번 상품창 · [운영-1230-03 ①] 저장된 카드의 첫 줄이 「사랑하는 어머니께」면 고치는 칸에도 그대로 보임(전에는 「늘 고마운 어머니께」) · (이전) v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
+/* ★ 현재 버전 ▶ card/make-one.js · v5.7 · 261230 · 2번 상품창 · [총괄-1230-15 ⑧ · 대표 12/30 16:18 「다 하나로 이어져야 되는데」] 사랑흐름 명함에서 불러온 카드에 명함 번호를 심음(LFBizNo) › 명함을 수정하면 보낸 카드의 전화와 주소도 바뀜 · 손으로 바꾸면 안 심음 */
+/* (이전) card/make-one.js · v5.6 · 261230 · 2번 상품창 · [운영-1230-03 ①] 저장된 카드의 첫 줄이 「사랑하는 어머니께」면 고치는 칸에도 그대로 보임(전에는 「늘 고마운 어머니께」) · (이전) v5.5 · 261229 · 2번 상품창 · 카드 수정하기도 같은 네 칸으로(총괄-1229-03 ⑭) — make-edit.js 가 부르는 LFOne.edit · 따로 만들던 카드는 안 건드림 · [무손] 새로 만들기 길 v5.4
    (이전) card/make-one.js · v5.4 · 261229 · 2번 상품창 · 「귀여운」 · 「동양풍」에 섞인 성탄 트리 그림을 크리스마스 갈래로 옮기고 귀여운 새해 그림을 넣음 · 「여기에 단추가 생겨요」를 무엇이 나오는지로 고침 · [무손] 그 밖 v5.3
    (이전) card/make-one.js · v5.3 · 261229 · 2번 상품창 · [대표 12/29 12:42 「넣기 · 가게 이런 말 다 빼」] 4번 버튼 셋 = 목소리 · 전화 주소 · 사업장 사진 / [대표 12/29 12:13 「이거를 누르면 다음으로 갑니다라는 안내가 있어야」] 하던 칸 맨 끝에 「다음」 버튼(누르면 무엇이 나오는지 함께) · 다음 칸 제목을 버튼으로 쓰던 것 걷음 · 아직 안 한 칸은 안 보임 · 4번 「확인하고 보내기」 · 「카드 완성하기」
    (이전) card/make-one.js · v5.1 · 261229 · 0번 총괄창 v5.0 을 2번 상품창이 이어받아 v4.7 위에 얹음 · [대표 12/29 10:33 · 10:38 「7단계가 너무 길어 · 있는 엔진을 고쳐」] 일곱 칸 › 네 칸(1. 카드 그림 › 2. 받는 분과 인사말 › 3. 이름과 서명 › 4. 카드 보내기) · 목소리 · 가게 전화와 주소 · 사업장 사진은 4번의 버튼 셋(필요한 분만) · 부품은 그대로 · 칸마다 어디까지 왔는지 셈(lf_make · 칸 이름만)
@@ -254,8 +255,13 @@
     var f = $('from'); if (!f.value.trim() || f.value === auto) { f.value = auto = b.name || ''; }
     if (b.name || b.tel || b.addr) { done.biz = 1; }
   }
+  /* v5.7 명함 번호: 불러온 그대로일 때만 c-1001 꼴 · 손으로 바꿨으면 빈칸 · 가게 칸을 안 열었고 수정도 아니면 null(그대로 둠) */
+  var bz = el('p', 'hint', '명함을 수정하면 보낸 카드의 전화와 주소도 바뀌어요'); bz.id = 'lfBizTie'; bz.hidden = true;
+  function same(o) { return (ST.av.tel || '') === (o.tel || '') && (ST.av.place || '') === (o.addr || ''); }
+  window.LFBizNo = function () { var b = window.LFBiz && $('lfBiz') && $('lfBiz').__m ? LFBiz.get() : null, o = b || window.LFBiz0; if (!o) { return null; } return /^c-\d{4,6}$/i.test(o.no || '') && same(o) ? String(o.no).toLowerCase() : ''; };
+  function tie() { var h = $('lfBiz'); if (h && !bz.parentNode) { h.parentNode.insertBefore(bz, h.nextSibling); } bz.hidden = !LFBizNo(); }
   var da = window.drawAtt; window.drawAtt = function () { da(); card(); rows(); };
-  at.addEventListener('input', function () { card(); rows(); });
+  at.addEventListener('input', function () { card(); rows(); tie(); });
   var ow = window.LFWiz; window.LFWiz = { end: function () { }, wait: function () { }, clear: function () { wipe(); }, go: function () { }, n: 6, mark: function () { all(); } };
 
   /* 6. 봉투 보기 */
@@ -402,7 +408,7 @@
     done[k] = 1; if (k === 'who') { done.msg = 1; } tick(); if (to === 'send') { goSend(); } else { open(to); }
   }
   each(one.querySelectorAll('.oH'), function (h) { h.onclick = function () { var k = h.parentNode.dataset.s; if (k === step) { return; } if (k === nextK()) { leave(step, k); return; } if (k === 'send') { var q = ['art', 'who', 'sig'].filter(function (x) { return !done[x]; })[0]; if (q) { toast(name(q) + '부터 해 주세요'); return; } goSend(); return; } { var ix = 0, me = 0; S.forEach(function (s, i) { if (s[0] === k) { me = i; } if (done[s[0]]) { ix = Math.max(ix, i + 1); } }); if (!done[k] && me > ix) { toast(name(S[Math.min(ix, S.length - 1)][0]) + '부터 해 주세요'); return; } if (k === 'env' && !hasSig()) { open('sig'); noName(); return; } } open(k); }; });
-  function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); guide(); keep(); } }); if (m && (m.name || m.tel)) { biz(); all(); } }
+  function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); tie(); guide(); keep(); } }); if (m && (m.name || m.tel)) { biz(); all(); } tie(); }
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
   window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
   $('mute').onclick = null;
