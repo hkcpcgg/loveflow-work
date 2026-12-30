@@ -186,7 +186,7 @@ function draw(){ if(!X) return; const m=M();
     X.closePath(); X.fill(); X.stroke();
     if(!calm){ X.strokeStyle='rgba(255,255,255,.85)'; X.lineWidth=2.5; X.lineCap='round'; const n=2+Math.round(Math.abs(wind)*3);
       for(let k=0;k<n;k++){ const t=((flagT*(.25+Math.abs(wind)*.35)+k/n)%1), x=dir>0?W*(-.1+t*1.2):W*(1.1-t*1.2), y=sy(YMAX)+(sy(TY+2.6)-sy(YMAX))*(k+.5)/n; X.beginPath(); X.moveTo(x,y); X.lineTo(x+dir*m*.9,y); X.stroke(); X.beginPath(); X.moveTo(x+dir*m*.9,y); X.lineTo(x+dir*m*.65,y-m*.12); X.stroke(); } }
-    X.font='900 '+Math.round(Math.max(14,m*.38))+'px sans-serif'; X.textAlign='right'; X.fillStyle='#8E1F28'; X.fillText(calm?'바람 없음':(dir<0?'← ':'')+(Math.abs(wind)>.55?'바람 세게':'바람 살살')+(dir>0?' →':''),fx-m*.25,fy-ph*.55); }
+    X.font='900 '+Math.round(Math.max(14,m*.38))+'px sans-serif'; X.textAlign='right'; X.fillStyle='#8E1F28'; X.fillText(calm?'바람 없음':(dir<0?'← ':'')+(Math.abs(wind)>.55?'바람 세게':'바람 살살')+(dir>0?' →':''),fx-m*.25,fy-m*.38); }
   // 지난 자리
   marks.forEach(k=>{ X.fillStyle=k.w?'rgba(214,51,63,.55)':'rgba(47,100,224,.55)'; X.beginPath(); X.ellipse(sx(k.x,k.y),sy(k.y),m*.15*dep(k.y),m*.06*dep(k.y),0,0,7); X.fill(); });
   // 강아지
