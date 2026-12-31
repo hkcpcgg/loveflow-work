@@ -29,10 +29,16 @@ const HN=/^(이름|성명|성함|고객명|회원명|받는\s?분|받는\s?사�
 function people(R,pick){R=R.filter(r=>r.some(Boolean));if(!R.length)return {L:[]};let k=-1,n=-1,t=-1,p=-1,f=-1,l=-1;
  for(let i=0;i<Math.min(R.length,15);i++){const at=re=>R[i].findIndex(x=>re.test(x));n=at(HN);f=at(HF);l=at(HL);if(n>=0||f>=0){k=i;t=at(HT);p=at(HP);break}}
  if(k<0){const W=Math.max(...R.map(r=>r.length)),C=[...Array(W).keys()].filter(c=>R.some(r=>r[c]));if(C.length===1)n=C[0];else if(pick){n=pick.n;t=pick.t;if(t<0){const g=C.find(c=>{const v=c===n?[]:R.map(r=>r[c]).filter(Boolean);return v.length&&v.filter(x=>TI.includes(' '+x+' ')||/님$/.test(x)).length*2>=v.length});if(g!==undefined)t=g}}else return {ask:C.map(c=>({c,s:R.map(r=>r[c]).filter(Boolean).slice(0,3)}))}}
- const L=[];R.slice(k+1).forEach(r=>{let m=n>=0?r[n]:'';if(!m&&f>=0){const a=l>=0?r[l]||'':'',b=r[f]||'';m=/[A-Za-z]/.test(a+b)?(b+' '+a).trim():a+b}if(!m)return;const h=t>=0?r[t]||'':'';L.push(one(m+(h&&!m.endsWith(h)?' '+h:''),p>=0?r[p]:''))});return {L}}
-/* 한 분: 글 안의 휴대폰 번호는 떼어 따로 둠 · ok = 받는 화면에서 쓸 수 있는 이름 */
-function one(l,p){p=tel(p||'');l=String(l).replace(/\+?\d[\d\-\s.]{7,}\d/,function(m){var d=tel(m);if(d){p=p||d;return ' '}return m}).replace(/^\s*\d+[.)]\s*/,'').replace(/[\t,]+/g,' ').replace(/\s+/g,' ').trim();var t=l?to(l):'';return {x:l,t:t,p:p,ok:!!t&&okn(t)}}
+ const L=[];R.slice(k+1).forEach(r=>{let m=n>=0?r[n]:'';if(!m&&f>=0){const a=l>=0?r[l]||'':'',b=r[f]||'';m=/[A-Za-z]/.test(a+b)?(b+' '+a).trim():a+b}if(!m)return;const h=t>=0?r[t]||'':'';L.push(join(m,h,p>=0?r[p]:''))});return {L}}
+/* 한 분: 글 안의 휴대폰 번호는 떼어 따로 둠 · n 이름 · h 호칭 · t 봉투에 적힐 말 · ok = 받는 화면에서 쓸 수 있는 이름 */
+function one(l,p){p=tel(p||'');l=String(l).replace(/\+?\d[\d\-\s.]{7,}\d/,function(m){var d=tel(m);if(d){p=p||d;return ' '}return m}).replace(/^\s*\d+[.)]\s*/,'').replace(/[\t,]+/g,' ').replace(/\s+/g,' ').trim();
+ var a=l.split(' '),w=a.length>1?a[a.length-1]:'',t=l?to(l):'',h=w&&(t===l+'님께'||/님$/.test(w))?w:'';return {x:l,n:h?a.slice(0,-1).join(' '):l,h:h,t:t,p:p,ok:!!t&&okn(t)}}
+/* 이름 칸과 호칭 칸을 따로 적은 때(파일 · 수정): 처음 보는 호칭도 붙여 씀(김민수 반장 › 김민수 반장님께) */
+function join(n,h,p){n=String(n||'').replace(/\s+/g,' ').trim();h=String(h||'').replace(/\s+/g,' ').trim();if(!n)return one('',p);if(!h||n.slice(-h.length)===h)return one(n,p);
+ var r=one(n+' '+h,p);if(r.t===r.x+' 님께'&&h!=='님'){r.t=r.x+'님께';r.ok=okn(r.t)}r.n=n;r.h=h;return r}
+/* 정렬: ga = 가나다순 · in = 올린 순서(o) */
+function sort(L,how){L.forEach(function(r,i){if(r.o==null)r.o=i});return L.sort(function(a,b){return how==='ga'?(String(a.n||a.t).localeCompare(String(b.n||b.t),'ko')||a.o-b.o):a.o-b.o})}
 function tel(m){var d=String(m).replace(/\D/g,'').replace(/^82/,'0');if(/^1\d{8,9}$/.test(d))d='0'+d;return /^01\d{8,9}$/.test(d)?d:''}   /* 엑셀이 맨 앞 0 을 지운 번호도 */
 function lines(v){return String(v).split(/\r?\n/).map(function(x){return one(x)}).filter(function(r){return r.x})}
-window.LFList={to:to,okn:okn,one:one,lines:lines,read:read,people:people};
+window.LFList={to:to,okn:okn,one:one,join:join,sort:sort,lines:lines,read:read,people:people};
 })();
