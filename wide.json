@@ -1,348 +1,48 @@
 {
  "by": "0",
- "no": "총괄-1231-28",
- "list": "007f35cf95171671",
- "seal": "6cc7c20ff779da2c",
+ "no": "총괄-1231-31",
+ "list": "af2c3de8da5f68f9",
+ "seal": "55f243ed707e9580",
  "ways": {
-  "들어오는 길 card/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "만든 분께 버튼 넷(내 카드 보기 · 카드 수정하기 · 한 분 한 분께 · 단체 대화방 · 밴드에)이 나옴 · card/?c=abc12345 를 앞 판과 나란히 열어 견줌 · 글 414자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/index.html?n=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "이름을 모르는 주소는 「고마운 분께」로 나오고, 이름 주소는 그분 이름으로 나옴 · 이름은 읽자마자 주소에서 떨어짐 · card/?c=abc12345&n=1 를 앞 판과 나란히 열어 견줌 · 글 412자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/index.html?open=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "봉투 없이 바로 열림 · 만든 분 버튼 넷 · card/?c=abc12345&open=1 를 앞 판과 나란히 열어 견줌 · 글 297자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/index.html?pv=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/?c=abc12345&pv=1 를 앞 판과 나란히 열어 견줌 · 글 414자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/index.html?view=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "카드만 보이고 버튼과 선물 띠가 안 보임(내 카드 보기 안에 들어가는 화면) · card/?c=abc12345&view=1&open=1 를 앞 판과 나란히 열어 견줌 · 글 30자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?art=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?art=pn12 를 앞 판과 나란히 열어 견줌 · 글 670자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?biz=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?biz=1 를 앞 판과 나란히 열어 견줌 · 글 1049자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?cpay=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?cpay=ok 를 앞 판과 나란히 열어 견줌 · 글 732자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?demo=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?demo=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?draft=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?draft=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?edit=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?edit=abc12345 를 앞 판과 나란히 열어 견줌 · 글 663자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?ev=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "오류 한 줄은 앞 판에도 똑같이 나옴 · 가짜 서버 답의 꼴 때문 · card/make.html?ev=gift26 를 앞 판과 나란히 열어 견줌 · 글 731자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?gfail=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?gfail=1 를 앞 판과 나란히 열어 견줌 · 글 703자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?gk=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?gk=test 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?gno=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?gno=1 를 앞 판과 나란히 열어 견줌 · 글 700자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?name=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?name=%EA%B9%80%EB%AF%BC%EC%88%98 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?occ=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?occ=bday 를 앞 판과 나란히 열어 견줌 · 글 670자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?one=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?one=0 를 앞 판과 나란히 열어 견줌 · 글 826자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?orderId=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?orderId=t1&paymentKey=k&amount=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?pay=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "결제하고 돌아온 길 · 앞 판도 같은 완성 글이 나옴(기다린 시간 차이라 6초 뒤 다시 견주어 같음) · card/make.html?edit=abc12345&pay=1 를 앞 판과 나란히 열어 견줌 · 글 1158자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?q=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?q=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?resume=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?resume=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?way=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?way=1 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/make.html?wz=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/make.html?one=0&wz=3 를 앞 판과 나란히 열어 견줌 · 글 826자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/mine.html?kk=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "「한 분 한 분께 보내기 ›」가 더해짐 · 보내다 만 것이 있으면 「이어서 보내기 · 2명 남음」 · card/mine.html?kk=0 를 앞 판과 나란히 열어 견줌 · 글 840자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/mine.html?resume=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "「한 분 한 분께 보내기 ›」가 더해짐 · card/mine.html?resume=1 를 앞 판과 나란히 열어 견줌 · 글 840자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/send.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "명단 넣기 › 한 분씩 보내기 › 다음 분 › 닫았다 다시 열어 이어 보내기까지 눌러 봄 · card/send.html?c=abc12345 를 앞 판과 나란히 열어 견줌 · 글 352자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/send.html?kk=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "카카오톡 안에서도 바깥으로 넘어가지 않고 명단이 그대로 · card/send.html?kk=0&c=abc12345 를 앞 판과 나란히 열어 견줌 · 글 352자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 card/sign.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "card/sign.html?c=abc12345 를 앞 판과 나란히 열어 견줌 · 글 670자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
   "들어오는 길 index.html?xpop=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "새해 창이 뜨고, 닫으면 영상 칸이 보임 · ?xpop=1 를 앞 판과 나란히 열어 견줌 · 글 1747자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "들어오는 길 memoir/book.html?id=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "앞 판과 글이 같음 · memoir/book.html?id=t1 를 앞 판과 나란히 열어 견줌 · 글 575자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "안 고친 짝 card/art.js": {
-   "why": "card/env-sign.js 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "그림 목록이라 이번에 고친 부르는 말 · 견본 이름이 없음(글로 찾아봄) · 고칠 것 없음"
-  },
-  "안 고친 짝 card/howto.js": {
-   "why": "card/make-wiz.js 와 같은 화면(card/home.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "견본 이름과 부르는 말 규칙이 없음 · 만드는 법 화면이 앞 판과 글이 같음"
-  },
-  "안 고친 짝 card/icons.js": {
-   "why": "card/env-sign.js 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "아이콘 목록 · 견본 이름과 받는 분 말 규칙이 없음(글로 찾아봄)"
-  },
-  "안 고친 짝 card/pack.js": {
-   "why": "card/env-sign.js 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "봉투 디자인 목록 · 견본 이름과 받는 분 말 규칙이 없음(글로 찾아봄) · 고칠 것 없음"
+   "saw": "ny-pop.js 만 바뀌고 /?xpop=1 을 여는 xmas-pop.js 와 그 줄은 본판과 한 글자도 같음(코드로 봄)"
   },
   "안 고친 짝 lf-foot.js": {
    "why": "index.html 와 같은 화면(index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "맨 아래 줄만 그림 · 견본 이름이 없음 · 첫 화면 오류 0 · 넘침 0"
-  },
-  "안 고친 짝 memoir/kit.js": {
-   "why": "memoir/book.html 와 같은 화면(memoir/book.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "견본 이름 「홍길동」이 없음(글로 찾아봄) · 고칠 것 없음"
-  },
-  "여는 곳 card/index.html": {
-   "why": "이 화면으로 잇는 파일 31개: c/index.html, c/n/index.html, card/art.js, card/gift/index.html, card/home.html, card/howto/index.html, card/make-edit.js, card/make-one.js",
-   "result": "ok",
-   "saw": "짧은 주소 c/ 와 c/n/ 로 들어가 봄 · 보내기 화면에서 나간 주소로 받는 화면까지 이어짐 · 나머지 잇는 화면은 열리는 것까지만 봄"
-  },
-  "여는 곳 card/make.html": {
-   "why": "이 화면으로 잇는 파일 25개: card/art.js, card/christmas/index.html, card/home.html, card/howto/index.html, card/index.html, card/make-edit.js, card/make-one.js, card/make-wiz.js",
-   "result": "ok",
-   "saw": "첫 화면 새 버튼의 주소(from=main)로 열어 봄 · 네 칸으로 열림 · 카드 홈 · 만드는 법 · 크리스마스 · 선물 화면은 열리는 것까지만 보고 버튼 주소는 안 바뀜"
-  },
-  "여는 곳 card/mine.html": {
-   "why": "이 화면으로 잇는 파일 12개: card/gift/index.html, card/home.html, card/index.html, card/make-one.js, card/make-wiz.js, card/make.html, card/send.html, card/sign.html",
-   "result": "ok",
-   "saw": "카드 홈과 보내기 화면이 여는 주소로 열어 봄 · 이어 보내기가 보임 · 오류 0"
-  },
-  "여는 곳 card/sample.html": {
-   "why": "이 화면으로 잇는 파일 8개: card/home.html, card/howto/index.html, card/make.html, lf/ny-pop.js, lf/pay-one.js, lf/promo.js, lf/xmas-pop.js, use/pack/index.html",
-   "result": "ok",
-   "saw": "카드 홈 · 만드는 법 · 묶음 화면이 앞 판과 글이 같음 · 견본 화면을 바로 열어 봄 · 이름 색이 빨강에서 짙은 갈색으로"
-  },
-  "여는 곳 card/send.html": {
-   "why": "이 화면으로 잇는 파일 3개: card/index.html, card/make-one.js, card/mine.html",
-   "result": "ok",
-   "saw": "받은 카드 · 만들기 완성 · 내 카드 셋에서 모두 들어가짐 · 열쇠 없는 휴대폰에서는 「먼저 골라 주세요」로 막힘"
+   "saw": "새해 창 이름(ny-pop · nypop · lfxpMini)을 lf-foot.js 가 부르는 곳 0 · 고칠 것 없음"
   },
   "여는 곳 index.html": {
    "why": "이 화면으로 잇는 파일 16개: apply.html, enter.html, find/index.html, gate.html, hanmadi/index.html, home-new.html, journey/index.html, journey/result.html",
    "result": "ok",
-   "saw": "신청 · 찾기 화면이 앞 판과 글이 같음 · 그 화면에서 첫 화면으로 누르는 것까지는 안 해 봄 · 주소는 안 바뀜"
-  },
-  "여는 곳 memoir/book.html": {
-   "why": "이 화면으로 잇는 파일 13개: kit/qr.html, lf-foot.js, lf/enter.js, lf/pass.js, memoir/ask.html, memoir/friends.html, memoir/home.html, memoir/index.html",
-   "result": "ok",
-   "saw": "자서전 홈이 앞 판과 글이 같음 · 견본 책은 바로 열어 봄"
-  },
-  "우리 이야기 lf/intro.js": {
-   "why": "card/make-wiz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "ok",
-   "saw": "lf/intro.js 는 안 바뀜 · 고친 것은 make-wiz.js 의 예시 이름 한 곳뿐이라 uriyagi.kr 이 부르는 글이 그대로임을 코드로 봄 · 실제 uriyagi.kr 화면은 안 열어 봄"
+   "saw": "주소와 화면은 그대로이고 창 하나만 바뀜. 창을 닫으면 앞과 같은 첫 화면 › 잇는 파일은 고칠 것 없음"
   },
   "조건 두 번째로 열 때": {
    "why": "처음과 다르게 보이거나 비지 않나",
    "result": "ok",
-   "saw": "보내기 화면을 닫았다 다시 열면 보낸 분 다음부터 이어짐 · 받은 카드를 새로 고쳐도 그분 이름 · 첫 화면은 두 번째에도 오류 0"
+   "saw": "「오늘 하루 보지 않기」를 누르고 다시 열면 창 0 · 그냥 닫으면 맨 위 띠가 남고 띠를 누르면 다복 만드는 법이 열림"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
    "result": "ok",
-   "saw": "시계를 1월 16일로 돌려 열어 봄 · 첫 화면 영상 칸이 안 보임"
+   "saw": "시계를 돌려 봄: 1월 15일 23시 50분 창 1 · 1월 16일 0시 10분 창 0"
   },
   "조건 카카오톡 안에서 열 때": {
    "why": "손님 대부분이 이 길로 옴",
    "result": "ok",
-   "saw": "표의 모든 화면을 카카오톡 이름으로도 열어 봄 · 오류가 늘어난 곳 0 · 명단과 이름 주소가 그대로 됨"
-  },
-  "함께 고친 짝 card/env-sign.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "봉투의 받는 분 끝 ~ ^^ 를 떼는 규칙이 받은 카드 · 내 카드 · 서명 화면과 같은 글자임"
-  },
-  "함께 고친 짝 card/list.js": {
-   "why": "같은 화면(card/index.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "부르는 말 규칙이 받는 화면의 이름 규칙과 같음 · 보내기 화면과 완성 버튼이 이것 하나를 씀"
-  },
-  "함께 고친 짝 card/make-edit.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "수정으로 들어온 화면을 열어 봄 · 끝 글자를 떼는 규칙이 만들기와 같음"
-  },
-  "함께 고친 짝 card/make-one.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "만들기를 처음부터 완성까지 진짜 카드 서버 코드로 눌러 봄(2_send) · 완성 버튼 넷이 받은 카드 화면과 같은 부품"
-  },
-  "함께 고친 짝 card/make-wiz.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "예시 이름만 바뀜 · 옛 여섯 칸(one=0)과 사업용(biz=1)이 앞 판과 글이 같음"
-  },
-  "함께 고친 짝 card/ways.js": {
-   "why": "같은 화면(card/index.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "만들기 완성 자리와 받은 카드 화면이 같은 버튼 한 벌 · 내 카드 보기의 봉투와 카드가 모두 나옴"
-  },
-  "화면 card/env-all.html": {
-   "why": "card/env-all.html 를 고침",
-   "result": "ok",
-   "saw": "card/env-all.html 를 앞 판과 나란히 열어 견줌 · 글 75자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/home.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "card/home.html 를 앞 판과 나란히 열어 견줌 · 글 757자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/index.html": {
-   "why": "card/env-sign.js 를 씀",
-   "result": "ok",
-   "saw": "받은 카드를 봉투부터 열어 봄(보통 · 카카오톡 안) · 그분 이름으로 나오고 만들 때 이름은 안 나옴 · 새로 고침해도 같음 · 오류 0 · 넘침 0"
-  },
-  "화면 card/make.html": {
-   "why": "card/env-sign.js 를 씀",
-   "result": "ok",
-   "saw": "card/make.html 를 앞 판과 나란히 열어 견줌 · 글 667자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/mine.html": {
-   "why": "card/mine.html 를 고침",
-   "result": "ok",
-   "saw": "card/mine.html 를 앞 판과 나란히 열어 견줌 · 글 840자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/sample.html": {
-   "why": "card/sample.html 를 고침",
-   "result": "ok",
-   "saw": "card/sample.html 를 앞 판과 나란히 열어 견줌 · 글 782자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/send.html": {
-   "why": "card/list-form.xlsx 를 씀",
-   "result": "ok",
-   "saw": "card/send.html 를 앞 판과 나란히 열어 견줌 · 글 329자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "화면 card/sign.html": {
-   "why": "card/sign.html 를 고침",
-   "result": "ok",
-   "saw": "card/sign.html 를 앞 판과 나란히 열어 견줌 · 글 658자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
+   "saw": "412 폭 가짜 카카오톡: 앞과 같은 「휴대폰 기본 앱에서 열기」 안내가 먼저 뜨고 「카카오톡에서 계속 보기」 뒤에 창이 보임 · 영상 소리와 함께 재생 · 오류 0. 진짜 카카오톡은 안 해 봄"
   },
   "화면 index.html": {
-   "why": "card/video/ny-name.jpg 를 씀",
+   "why": "index.html 를 고침",
    "result": "ok",
-   "saw": "새해 영상 칸이 「사랑흐름 서비스」 위에 나옴 · 폭 360 · 390 · 1200 · 눌러서 재생됨 · 첫 화면 를 앞 판과 나란히 열어 견줌 · 글 1056자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
+   "saw": "폭 320 · 390 · 412 · 780(눕힘) · 1366 에서 열고 누름: 창이 뜸 · 영상 재생(소리 켜짐) · 뒤로 가기는 창만 닫힘 · 가로 넘침 0 · 오류 0 · 만들기 버튼은 카드 만들기로 감. 눕힘은 위아래 8~15px 잘리나 닫기 됨"
   },
-  "화면 lf/intro-demo/nori.html": {
-   "why": "card/make-wiz.js 를 씀",
+  "화면 rec/lab/383.html": {
+   "why": "lf/screens.json 를 씀",
    "result": "ok",
-   "saw": "lf/intro-demo/nori.html 를 앞 판과 나란히 열어 견줌 · 글 706자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 memoir/book.html": {
-   "why": "memoir/book.html 를 고침",
-   "result": "ok",
-   "saw": "견본 이름만 「김민수」로 바뀜 · memoir/book.html 를 앞 판과 나란히 열어 견줌 · 글 2143자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 열림"
-  },
-  "화면 nori/about/index.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "nori/about/ 를 앞 판과 나란히 열어 견줌 · 글 737자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 nori/lab/about/index.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "nori/lab/about/ 를 앞 판과 나란히 열어 견줌 · 글 749자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
-  },
-  "화면 poster/home.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "poster/home.html 를 앞 판과 나란히 열어 견줌 · 글 677자 · 넘침 0 · 오류 0 · 앞 판과 글이 같음 · 카카오톡 안에서도 열림"
+   "saw": "화면 목록 파일의 글(판 번호 · 날짜 · 두 줄)만 바뀜. 이 화면은 그 파일 이름을 안 부름(코드로 봄)"
   }
  }
 }
