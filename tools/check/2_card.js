@@ -159,6 +159,14 @@ async function names() {   /* 2번에서 넣은 명단이 완성한 카드로 �
   chk(r && r['받는 분'] === '고객님께', '121 서버에는 명단의 이름이 안 감(받는 분 = 고객님께)', r && r['받는 분']); chk(L[id] && L[id].L.length === 3 && !L['new'], '122 명단이 그 카드로 옮겨짐', JSON.stringify(Object.keys(L)));
   const b = p.locator('button:has-text("명단 3명에게 보내기")'); chk(await b.count() === 1, '123 완성 화면에 「명단 3명에게 보내기」'); await b.click(); await p.waitForTimeout(5000); await shot(p, '명단보내기'); const t = await body(p); chk(/김민수 대표님께/.test(t) && /3명 가운데 1번째/.test(t), '124 누르면 바로 3명 가운데 1번째', t.replace(/\s+/g, ' ').slice(0, 200)); await c.close();
 }
+async function giftback() {   /* 선물로 만든 것은 다른 창에서 이어도 무료(우리-1231-16 ① ②) */
+  const c = await phone(), p = await open(c, '/newyear/index.html?ev=gift26&from=friend', 2500); await p.locator('.tm').first().click(); await p.waitForTimeout(500); await p.locator('.mk:visible').first().click(); await p.waitForTimeout(4500);
+  await p.fill('#allName', '어머니께'); await p.waitForTimeout(300); await H(p, 'sig'); await p.fill('#from', '김영호'); await p.waitForTimeout(1200); await p.close();
+  const q = await open(c, '/newyear/index.html', 2500), h = await q.locator('#myR').getAttribute('href'); chk(await q.isVisible('#myR') && /ev=gift26/.test(h), '130 만들던 선물 카드 이어서 만들기 = 선물 길', h);
+  await q.click('#myR'); await q.waitForTimeout(4500); await H(q, 'env'); await q.waitForTimeout(800); await H(q, 'send'); await q.waitForSelector('#lfevGo', { timeout: 20000 }).catch(() => { }); chk(await q.locator('#lfevGo').count() === 1 && !/29,900/.test(await q.innerText('#oR [data-s=send]')), '131 끝 상자에 결제가 안 나옴'); await q.close();
+  const m = await open(c, '/card/mine.html?kk=0', 4500); const a = m.locator('a:has-text("확인하고 보내기")'); chk(await a.count() === 1 && /ev=gift26/.test(await a.getAttribute('href')), '132 내 카드 › 확인하고 보내기 = 선물 길', await a.count() ? await a.getAttribute('href') : '없음'); if (await a.count()) { await a.click(); await m.waitForTimeout(8000); const t = await body(m); chk(!/29,900/.test(t), '133 그 화면에 결제가 안 나옴', t.replace(/\s+/g, ' ').slice(0, 200)); } await c.close();
+  const d = await phone(), r = await open(d, '/newyear/index.html', 2500); await r.locator('.tm').first().click(); await r.waitForTimeout(500); chk(!/ev=gift26/.test(await r.locator('.mk').first().getAttribute('href')), '134 그냥 온 분은 전처럼 결제 길'); await d.close();
+}
 async function buttons() {   /* 만들기 화면의 나머지 단추 */
   const c = await phone(), p = await open(c, '/card/make.html', 4500); const V = f => p.evaluate(f);
   for (const t of ['동양풍', '귀여운', '새해', '크리스마스']) { await p.click('#oR .oC button:has-text("' + t + '")'); await p.waitForTimeout(500); if (!(await V(() => document.querySelectorAll('#oA button').length))) { chk(false, '90 갈래 「' + t + '」'); } } const wide = await V(() => [...document.querySelectorAll('#oA img')].length); chk(wide > 30, '90 갈래 넷 › 그림이 바뀜(크리스마스 ' + wide + '장)');
@@ -199,7 +207,7 @@ async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상�
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
   const c = await part('만들기', making); if (C1) { await part('받기', recv); if (c) { await part('다시 열기', () => again(c)); } await part('남', others); }
-  await part('새해', newyear); await part('겨울 그림', winter); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('명단', names); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
+  await part('새해', newyear); await part('겨울 그림', winter); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('명단', names); await part('선물 이어짐', giftback); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
   await br.close(); console.log('== ' + BASE + (AT ? ' · 시계 ' + AT : '') + ' · 서버 ' + g.run('CARD_VER') + '판 견본'); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); if (BLOCK.size) { console.log('· 막은 다른 서버 부름: ' + [...BLOCK].join(' , ')); }
   fitSay(); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
 })();

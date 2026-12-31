@@ -916,7 +916,7 @@ $('mute').onclick=function(){ST.mute=!ST.mute;$('mute').textContent=ST.mute?'소
 
 /* ── 보내기: 이름마다 한 장 · 카톡 · 문자 · 이메일 · 주소 복사 ── */
 var SENT=[];
-function keep(c,k){try{var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}');o[c]=k;localStorage.setItem('lfCardKeys',JSON.stringify(o))}catch(e){}}
+function keep(c,k){try{var o=JSON.parse(localStorage.getItem('lfCardKeys')||'{}');o[c]=k;localStorage.setItem('lfCardKeys',JSON.stringify(o))}catch(e){}try{if(window.LFRoute&&!LFRoute.sale()&&LFRoute.door()==='gift26'){var g=JSON.parse(localStorage.getItem('lfGiftCards')||'{}');g[c]=1;localStorage.setItem('lfGiftCards',JSON.stringify(g))}}catch(e){}}   /* 선물 길에서 만든 카드에만 표시(우리-1231-16 ②) */
 function cardOut(R){var m=moodOf(),fr=($('from').value||'').trim(),a=coverArt();
  return {mood:occOn()?ST.occ:m.k==='free'?ST.mf:m.k==='xmas'&&nyFree()&&nyArt()?'newyear':m.k,to:R.to,tone:RCP().biz?'고객':RCP().hon?'공손':'편하게',way:ST.shape,art:a?a.k:'photo',greeting:msgFor(R),date:$('dt').value||'',from:fr?fr+' 드림':'',buttons:buttonsOut(R),video:vidUrl(),pack:packOut()||null}}
 function saveOne(R,prev){var body={a:'save',card:cardOut(R),hands:{to:one()?(ST.hw.to||''):'',end:ST.hw.line||'',me:ST.hw.sig||''},media:{photo:ST.cover==='photo'?MX.photo:'',voice:MX.voice||'',face:MX.face||'',cover:MX.cover||''}};   /* v4.5 얼굴 · 사업장 사진 */
@@ -1048,7 +1048,7 @@ dots();
 <script src="/lf/photo-pick.js?v=2"></script><script>LFPhotoPick.wrap(document.getElementById('fileP'));</script>
 <script src="/lf/biz.js?v=9"></script>
 <script>/* 261215 대표 14:31 ~ 15:53 · ?one=1 = 한 화면 만들기(make-one.js) · 결제 창을 다녀와도 같은 화면(이 창에서만 기억) · 수정(edit) · 사업용(biz)은 지금 화면 그대로 */
-(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!(q.get('edit')&&q.get('pay'))&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 네 칸(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=67':'make-wiz.js?v=50')+'"><\/script>')})();</script>
+(function(){var q=new URLSearchParams(location.search),o=q.get('one');try{if(o==='1'){sessionStorage.setItem('lfOne','1')}if(o==='0'){sessionStorage.removeItem('lfOne')}if(!o&&/lfpay|paymentKey|orderId|cpay=/.test(location.search)&&sessionStorage.getItem('lfOne')){o='1'}}catch(e){}window.LF_ONE=o!=='0'&&!(q.get('edit')&&q.get('pay'))&&!q.get('biz');   /* 261219 총괄-1219-33 어느 문으로 오든 새 네 칸(옛 6단계 make-wiz 는 ?one=0 으로만 · 지우지 않음) */document.write('<script src="'+(window.LF_ONE?'make-one.js?v=68':'make-wiz.js?v=50')+'"><\/script>')})();</script>
 <script src="make-edit.js?v=13"></script>
 <script src="/lf/route.js?v=4"></script><script src="/lf/event.js?v=15"></script>
 <script>

@@ -494,7 +494,7 @@
   function seen(k) { var n = { art: '1 그림', who: '3 받는 분', sig: '5 보내는 분', env: '6 다 됐어요' }[k]; if (!n || SEEN[n] || DEMO) { return; } SEEN[n] = 1; try { if (window.gtag) { gtag('event', 'lf_make', { step: n, way: 'four' }); } } catch (e) { } }
   function leave(k, to) {
     if (k === 'art' && ST.cover == null) { toast('카드 그림을 먼저 골라 주세요'); place('art'); return; }
-    if (k === 'who' && !wmOk()) { toast('받는 분을 적어 주세요'); guide(); place('who'); return; }
+    if (k === 'who' && !wmOk()) { toast(newL().length ? '어떤 분들인지 선택하세요' : '받는 분을 선택하세요'); guide(); place('who'); return; }
     if (k === 'sig') { saveHW(); if (!hasSig()) { noName(); return; } if (!ST.hw.sig && !sigAsked) { askSig(function () { leave(k, to); }); return; } }
     done[k] = 1; if (k === 'who') { done.msg = 1; } tick(); if (to === 'send') { goSend(); } else { open(to); }
   }
@@ -509,7 +509,7 @@
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
-  function snapD() { return { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; }
+  function snapD() { return { gift: window.LFRoute && !LFRoute.sale() && LFRoute.door() === 'gift26' ? 1 : 0, at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; }
   function keep() { if (NO || sent || ED) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = snapD(); idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
   function wipe() { NO = true; clearTimeout(KT); if (ED) { return; } if (!sent && !(window.SENT && SENT.length)) { try { var a9 = box(); delete a9['new']; localStorage.setItem('lfSend', JSON.stringify(a9)); } catch (e9) { } }   /* v5.5 수정하는 동안 따로 만들던 카드를 지우지 않음 */ idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
   /* 새해 그림 화면에서 고른 내 사진(이 창 안에서만 건너옴) */
