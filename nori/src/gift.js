@@ -230,7 +230,7 @@ window.GIFT=(function(){
     if(last&&!g.rec){ g.last={id:last.id,game:last.game,gname:last.gname,opp:last.opp,lv:last.lv,win:!!last.win,detail:last.detail}; save(GK,g); }
     if(!g.last){ myBox(); return; }
     close();
-    NORI_GRAPE.open({shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
+    NORI_GRAPE.open({demo:!C&&!grapeSet(GR.p,GR.go[0]+GR.go[1]+GR.go[2]),   /* 261231 마케-1231-26 ④ 견본 선물을 보고 진짜 리뷰를 쓰지 않게 */ shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
       onDone:function(d){ var x=gLoad(); g.done=d; if(x.d===g.d) save(GK,g); },
       onGift:function(d){ var t='g'+d.length, n=GR.go[0]+GR.go[1]+GR.go[2], pz=d.length===n?GR.p[2]:GR.p[d.length-1];
         function send(r,undo,first){ sent[r.id]=JSON.stringify(r); run('put',[r],function(x){ if(!x||!x.ok){ undo(); toast2('선물을 적지 못했어요. 다시 눌러 주세요'); return; } book(r,x);

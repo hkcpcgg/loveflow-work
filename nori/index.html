@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <!-- 색 c2 · 261202 · 바깥 틀만 · 놀이판 안 그림 색 그대로 -->
-<!-- ★ 현재 버전 ▶ nori/index.html · v3.70 · 261231 · 대표 16:30 : 견본 놀이판의 선물 보기를 식혜 · 다음 방문 쿠폰 · 떡볶이로 | (v3.69) 대표 12/31 10:27 「이사님 권고대로 진행하시면 되겠습니다」(그때-1231-05 ⑨ ~ ⑪) : 놀이를 마치면 선물 하나 · 끊긴 쿠폰 · 가게마다 하루 한 번 · 쿠폰 기한 · 선물 안 정한 가게 · 없는 가게 번호 · 이야기방 주소 칸 · 결과 카드 가게 이름 (서버 v15 와 짝 · 옛 서버에서도 돎) -->
+<!-- ★ 현재 버전 ▶ nori/index.html · v3.71 · 261231 · 견본 놀이판의 리뷰 쓰기는 진짜 리뷰 창을 안 엶(마케-1231-26) | (v3.70) 대표 16:30 : 견본 놀이판의 선물 보기를 식혜 · 다음 방문 쿠폰 · 떡볶이로 | (v3.69) 대표 12/31 10:27 「이사님 권고대로 진행하시면 되겠습니다」(그때-1231-05 ⑨ ~ ⑪) : 놀이를 마치면 선물 하나 · 끊긴 쿠폰 · 가게마다 하루 한 번 · 쿠폰 기한 · 선물 안 정한 가게 · 없는 가게 번호 · 이야기방 주소 칸 · 결과 카드 가게 이름 (서버 v15 와 짝 · 옛 서버에서도 돎) -->
 <!-- (이전) nori/index.html · v3.68 · 261230 · 대표 12/30 17:34 「ok」(시안 「가게 색 놀이판」 v0.5) : 가게 사진 · 가게 색 첫 화면(/nori/look.js) — 끄기 ?look=0 -->
 <!-- (이전) nori/index.html · v3.67 · 261229 · 대표 12/29 12:16 「좋아, 올리세요. 재밌어」 : 「다이빙」(/nori/play/dive/) — 산길 자전거 옆 · 놀이 창 안에서 열림 -->
 <!-- (이전) nori/index.html · v3.66b · 261230 · 나가 있는 흠 고침(마케-1230-01 ⑤ ⑦ ⑧ ⑨): 결과 카드 글자 겹침 · 나갈까요 창에서 멈춤 · 옛 휴대폰 그림 · 상호 뒤 조사 -->
@@ -903,7 +903,7 @@ window.NORI_GRAPE=(function(){
     box('사진과 글을 공유해요',[h,t,sw,g]); }
   /* ③ 리뷰: 중간 화면 없이 가게 리뷰로 바로 */
   function rv(u){ var m=/^https:\/\/(?:map|m\.place|pcmap\.place|place)\.naver\.com\//.test(u)&&/\/(?:place|restaurant|cafe|hairshop|accommodation)\/(\d{5,})/.exec(u); return m?'https://m.place.naver.com/place/'+m[1]+'/review/visitor':u; }
-  function review(){ O.ev('review'); var a=el('a'); a.href=rv(O.g.rv); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); away(2); }
+  function review(){ if(O.demo){ toast('견본이라 리뷰 쓰는 곳은 열지 않아요'); go(2); return; } O.ev('review'); var a=el('a'); a.href=rv(O.g.rv); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); away(2); }
   /* 이름 적기 — 선물 받기 바로 앞 한 번 */
   function ask(name,cb){ var a=el('input','gp-i'),s=el('input','gp-i'); a.maxLength=10; a.value=name||''; a.placeholder='이름이나 별명'; a.setAttribute('aria-label','이름이나 별명'); s.maxLength=6; s.placeholder='자리 (안 적어도 돼요)'; s.setAttribute('aria-label','자리'); var b=btn('gp-big gold','선물 받기',function(){ var n=a.value.trim(); if(!n){ a.focus(); a.style.borderColor='#E1262D'; return; } b.disabled=true; cb(n,s.value.trim(),function(){ b.disabled=false; }); }); box('누구에게 드릴까요?',[a,s,b]); }
   function open(o){ mount(); O=o; run++; busy=0; pend=null; done=(o.done||[]).filter(function(i){ return o.g.go[i]; }); if(o.photo&&!photo){ fetch(o.photo).then(function(r){ return r.blob(); }).then(function(b){ small(b,function(u,g){ if(u&&!photo){ photo=u; pf=g; } }); }).catch(function(){}); }
@@ -1146,7 +1146,7 @@ window.GIFT=(function(){
     if(last&&!g.rec){ g.last={id:last.id,game:last.game,gname:last.gname,opp:last.opp,lv:last.lv,win:!!last.win,detail:last.detail}; save(GK,g); }
     if(!g.last){ myBox(); return; }
     close();
-    NORI_GRAPE.open({shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
+    NORI_GRAPE.open({demo:!C&&!grapeSet(GR.p,GR.go[0]+GR.go[1]+GR.go[2]),   /* 261231 마케-1231-26 ④ 견본 선물을 보고 진짜 리뷰를 쓰지 않게 */ shop:shop(),game:g.last.gname,g:gVal(),done:g.done,room:window.NORI_ROOM,url:gURL(),photo:gPhoto(),ev:ev,storyOk:storyOk,
       onDone:function(d){ var x=gLoad(); g.done=d; if(x.d===g.d) save(GK,g); },
       onGift:function(d){ var t='g'+d.length, n=GR.go[0]+GR.go[1]+GR.go[2], pz=d.length===n?GR.p[2]:GR.p[d.length-1];
         function send(r,undo,first){ sent[r.id]=JSON.stringify(r); run('put',[r],function(x){ if(!x||!x.ok){ undo(); toast2('선물을 적지 못했어요. 다시 눌러 주세요'); return; } book(r,x);
