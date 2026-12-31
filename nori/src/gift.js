@@ -339,7 +339,7 @@ window.GIFT=(function(){
     function kakaoIn(ask){ var mk=MK(); if(!mk){ if(ask) location.href=MINE_IN(); return; }
       run('kakaoIn',[mk],function(r){ if(r&&r.ok){ enter(r.kt); return; } if(!ask) return; var n=$('kkN'); if(!n) return;
         if(r&&r.msg==='kakao'){ location.href=MINE_IN(); return; }
-        n.textContent='이 카카오는 아직 이 사업장에 이어져 있지 않아요. 관리자 번호로 한 번 들어가 「사업장」 칸에서 「내 카카오에 잇기」를 눌러 주세요.'; },function(){}); }
+        n.textContent='이 카카오는 아직 이 사업장에 이어져 있지 않아요. 관리자 번호로 한 번 들어가 「상품별 관리」의 「내 카카오에 잇기」를 눌러 주세요.'; },function(){}); }
     if(CL&&window.NORI_KK&&MK()) kakaoIn(false);
     function enter(p){ run('list',[p],function(r){ if(r&&r.ok){ apin=p; MASTER=null; if(!C){ run('shopsDl',[p],function(d){ if(d&&d.ok){ MASTER=d; var t=gs.querySelector('.tabs2'); if(t&&!t.querySelector('[data-t=shops]')){ admin(gs.querySelector('.tabs2 [aria-selected=true]').getAttribute('data-t')); } } },function(){}); } REC=r.recs; REC.forEach(function(x){ sent[x.id]=JSON.stringify(x); }); try{ localStorage.setItem('nori-recs',JSON.stringify(REC)); }catch(e){} admin('rec'); } else if(String(p).indexOf('k.')!==0){ $('aP').value=''; $('aP').placeholder='번호가 달라요'; $('aP').style.borderColor='#E1262D'; } }); }
     gs.querySelector('[data-c=in]').addEventListener('click',function(){ var p=$('aP').value.trim();
