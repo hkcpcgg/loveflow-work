@@ -146,6 +146,16 @@ async function move() {
   const c = await phone(); const s = await open(c, '/card/move.html', 2500); await s.evaluate(([i, k]) => localStorage.setItem('lfCardKeys', JSON.stringify({ [i]: k })), [C1, K1]); await s.reload(); await s.waitForTimeout(2500); await shot(s, '옮기기'); await s.click('#putBtn'); await s.waitForTimeout(1500); const no = ((await body(s)).match(/\b(\d{3}\s?\d{3})\b/) || [])[1]; chk(!!no, '70 옮기기 번호 받음(진짜 서버 코드)', (await body(s)).slice(0, 200));
   const c2 = await phone(), n = await open(c2, '/card/move.html', 2500); const ip = n.locator('#mIn'); await ip.fill(String(no || '').replace(/\s/g, '')); await n.click('#mGo'); await n.waitForTimeout(2000); chk((await keys(n))[C1] === K1, '71 새 휴대폰에 카드 옮겨짐'); await c.close(); await c2.close();
 }
+async function names() {   /* 2번에서 넣은 명단이 완성한 카드로 이어지나(대표 12/31 17:07 · 17:14) */
+  const c = await phone(), p = await open(c, '/card/make.html?ev=gift26&art=pn13', 4500); await p.click('.oMn'); const f = p.frameLocator('.oFs iframe');
+  await f.locator('[data-a=up]').click(); await f.locator('textarea').fill('김민수 대표\n이정희 원장\n최은주'); await f.locator('.fm .big').click(); await p.waitForTimeout(400); await f.locator('[data-a=put]').click(); await p.waitForTimeout(400); await f.locator('[data-a=ok]').click(); await p.waitForTimeout(800);
+  const S = []; for (let i = 0; i < 3; i++) { S.push(await p.evaluate(() => [document.querySelector('#oNm b').textContent, document.querySelector('#full p').textContent.split('\n')[0]])); await p.locator('#oNm button').last().click(); await p.waitForTimeout(350); }
+  chk(new Set(S.map(x => x[0])).size === 3 && S.every(x => x[1].includes(x[0])), '120 명단 세 명을 넘기면 인사말의 이름이 함께 바뀜', JSON.stringify(S));
+  await H(p, 'sig'); await p.fill('#from', '김영호'); await H(p, 'env'); await p.waitForTimeout(800); await H(p, 'send'); await p.waitForSelector('#lfevGo', { timeout: 20000 }).catch(() => { }); if (await p.locator('#lfevGo').count()) { await p.click('#lfevGo'); } await p.waitForTimeout(3500); await shot(p, '명단완성');
+  const id = Object.keys(await keys(p))[0], r = row(id), L = await p.evaluate(() => JSON.parse(localStorage.getItem('lfSend') || '{}'));
+  chk(r && r['받는 분'] === '고객님께', '121 서버에는 명단의 이름이 안 감(받는 분 = 고객님께)', r && r['받는 분']); chk(L[id] && L[id].L.length === 3 && !L['new'], '122 명단이 그 카드로 옮겨짐', JSON.stringify(Object.keys(L)));
+  const b = p.locator('button:has-text("명단 3명에게 보내기")'); chk(await b.count() === 1, '123 완성 화면에 「명단 3명에게 보내기」'); await b.click(); await p.waitForTimeout(5000); await shot(p, '명단보내기'); const t = await body(p); chk(/김민수 대표님께/.test(t) && /3명/.test(t), '124 보내기 화면에 명단이 이미 들어 있음', t.replace(/\s+/g, ' ').slice(0, 200)); await c.close();
+}
 async function buttons() {   /* 만들기 화면의 나머지 단추 */
   const c = await phone(), p = await open(c, '/card/make.html', 4500); const V = f => p.evaluate(f);
   for (const t of ['동양풍', '귀여운', '새해', '크리스마스']) { await p.click('#oR .oC button:has-text("' + t + '")'); await p.waitForTimeout(500); if (!(await V(() => document.querySelectorAll('#oA button').length))) { chk(false, '90 갈래 「' + t + '」'); } } const wide = await V(() => [...document.querySelectorAll('#oA img')].length); chk(wide > 30, '90 갈래 넷 › 그림이 바뀜(크리스마스 ' + wide + '장)');
@@ -186,7 +196,7 @@ async function paid() {   /* v1.1 그냥 온 분 · 판매 주소 = 결제 상�
 (async () => {
   br = await chromium.launch({ proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined, args: ['--autoplay-policy=no-user-gesture-required'] });
   const c = await part('만들기', making); if (C1) { await part('받기', recv); if (c) { await part('다시 열기', () => again(c)); } await part('남', others); }
-  await part('새해', newyear); await part('겨울 그림', winter); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
+  await part('새해', newyear); await part('겨울 그림', winter); await part('내 사진', photo); if (C1) { await part('옮기기', move); } await part('단추', buttons); await part('명단', names); await part('결제 안 붙음', payfail); await part('그냥 온 분', paid); await part('다 참', full);
   await br.close(); console.log('== ' + BASE + (AT ? ' · 시계 ' + AT : '') + ' · 서버 ' + g.run('CARD_VER') + '판 견본'); BAD.forEach(x => console.log('✗ ' + x)); OK.forEach(x => console.log('○ ' + x)); SEE.forEach(x => console.log('· ' + x)); if (BLOCK.size) { console.log('· 막은 다른 서버 부름: ' + [...BLOCK].join(' , ')); }
   fitSay(); console.log('된다 ' + OK.length + ' · 안 된다 ' + BAD.length); if (arg('json', '')) { fs.writeFileSync(arg('json'), JSON.stringify({ base: BASE, ok: OK, bad: BAD, see: SEE, hit: HIT }, null, 1)); } process.exit(BAD.length ? 1 : 0);
 })();
