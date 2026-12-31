@@ -35,7 +35,7 @@ window.bossV=function(arr,L){ if(L!==1||!BOSS.cur) return arr[L]; var x=BOSS.cur
   function opp(){ if(RN) return RN; if(window.__naTwo) return '친구'; var s=d.querySelector('.shopN'); return (s&&s.textContent.trim()?s.textContent.trim():'다복')+' 사장님'; }
   function init(){ if(st) return st;
     var css=d.createElement('style');   /* 270101 사람 이름은 빨간 글씨로 쓰지 않음(지적 125 · 222) */
-    css.textContent='.hd.b small,.mark.b,.bub.b,.vs .b,.vs .p.b span{color:#1D2433!important}.nside{position:fixed;top:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:32px;z-index:20;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;pointer-events:none;font-family:"Noto Sans KR",system-ui,sans-serif;transition:background .2s,color .2s}'
+    css.textContent='.hd.b small,.mark.b,.bub.b,.vs .b,.vs .p.b span,.jgtot .b b,.ynres.b b,.pkdots .b b,.sbc.dn.b,.kgh.op span,.ynrow>span.now.b,.bnsc .b.now,.word.lose{color:#1D2433!important}.say em{color:#1D2433!important;background:linear-gradient(transparent 62%,#FFE08A 62%)}.nside{position:fixed;top:10px;bottom:calc(66px + env(safe-area-inset-bottom,0px));width:32px;z-index:20;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;pointer-events:none;font-family:"Noto Sans KR",system-ui,sans-serif;transition:background .2s,color .2s}'
      +'.nside.l{left:2px;background:#E4EBFB;color:#2457D6}.nside.r{right:2px;background:#FBE4E5;color:#1D2433}'
      +'.nside.l.on{background:#2457D6;color:#fff}.nside.r.on{background:#E1262D;color:#fff}'
      +'.nside .nm{writing-mode:vertical-rl;font-weight:800;font-size:11px;letter-spacing:.06em;max-height:34%;overflow:hidden;white-space:nowrap}'

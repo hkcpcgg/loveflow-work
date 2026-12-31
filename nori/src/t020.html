@@ -57,7 +57,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .vs div.a em{margin-left:auto}.vs div.b em{margin-right:auto}
 .brd{width:100%;display:block;border-radius:12px;box-shadow:0 6px 14px rgba(60,40,10,.25);touch-action:none;user-select:none;-webkit-user-select:none}
 .say{min-height:50px;text-align:center;background:#fff;border-radius:14px;padding:9px 10px;font-size:14.5px;line-height:1.45;box-shadow:inset 0 0 0 1.5px var(--line)}
-.say b{color:var(--red)}
+.say b{color:#1D2433}
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;border-radius:16px;font-weight:800;border:0;font-family:var(--body);cursor:pointer;width:100%}
 .gift{min-height:54px;background:var(--red);color:#fff;font-size:17px;box-shadow:0 3px 0 rgba(120,10,15,.3)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -495,15 +495,15 @@ window.BOW=(function(){
     var nm=names(mode()), n=Math.max(5,shot[0],shot[1]), h='<span class="h">시</span>';
     $('bCard').style.setProperty('--n',n);
     for(var i=0;i<n;i++){ h+='<span class="h">'+(i+1)+'</span>'; } h+='<span class="h">중</span>';
-    for(var p=0;p<2;p++){ h+='<span class="nm" style="color:'+(p?'#E1262D':'#2457D6')+'">● '+esc(nm[p])+'</span>'; var c=0;
+    for(var p=0;p<2;p++){ h+='<span class="nm" style="color:'+(p?'#1D2433':'#2457D6')+'"><i style="font-style:normal;color:'+(p?'#E1262D':'#2457D6')+'">●</i> '+esc(nm[p])+'</span>'; var c=0;
       for(i=0;i<n;i++){ var v=hits[p][i]; if(v){ c++; } h+='<span class="'+(i===shot[p]&&p===who&&!over?'now':'')+'">'+(v===undefined?'':(v?'●':'·'))+'</span>'; }
       h+='<span class="tot">'+c+'</span>'; }
     $('bCard').innerHTML=h;
   }
   function turnMsg(){
     var nm=names(mode()); vs();
-    if(who===1&&mode()!=='two'){ say.innerHTML='<b style="color:#E1262D">'+esc(nm[1])+'</b> 차례 · '+(shot[1]+1)+'시째를 쏴요'; setTimeout(cpu,1300); }
-    else { say.innerHTML='<b style="color:'+(who?'#E1262D':'#2457D6')+'">'+esc(nm[who]==='나'?'내 차례':nm[who]+' 차례')+'</b> · '+(shot[who]+1)+'시째 · 누른 채 <b>아래로 당기면</b> 시위가 당겨져요. 당긴 채 <b>왼쪽으로 당기면 오른쪽</b>, <b>오른쪽으로 당기면 왼쪽</b>을 겨눠요. 만작에서 <b>놓으면</b> 쏴요'; }
+    if(who===1&&mode()!=='two'){ say.innerHTML='<b style="color:#1D2433">'+esc(nm[1])+'</b> 차례 · '+(shot[1]+1)+'시째를 쏴요'; setTimeout(cpu,1300); }
+    else { say.innerHTML='<b style="color:'+(who?'#1D2433':'#2457D6')+'">'+esc(nm[who]==='나'?'내 차례':nm[who]+' 차례')+'</b> · '+(shot[who]+1)+'시째 · 누른 채 <b>아래로 당기면</b> 시위가 당겨져요. 당긴 채 <b>왼쪽으로 당기면 오른쪽</b>, <b>오른쪽으로 당기면 왼쪽</b>을 겨눠요. 만작에서 <b>놓으면</b> 쏴요'; }
   }
   function sway(t,amp){ return {x:amp*(Math.sin(t*1.7)+.5*Math.sin(t*3.1+1)), y:amp*.7*(Math.sin(t*2.3+.5)+.4*Math.sin(t*4.3))}; }
   /* 손대지 않으면 가만히 있음. 너무 오래 버틸 때(2.4초 넘게)만 팔이 떨려 살짝 흔들림 */

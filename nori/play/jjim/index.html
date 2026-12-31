@@ -184,7 +184,7 @@ function personAt(x,y,c,h,g,sk,up,k){ const m=M()*dep(y); person(sx(x,y),sy(y)-m
 /* 아이 한 명: 모자(편 색) · 이름표 · 저마다 다른 몸짓 */
 function kidAt(K,x,y,up,k,tag){ const kk=(k||1)*(K.k||.85), d=dep(y), m=M()*d*kk, X0=sx(x,y), Y0=sy(y)-m*.75; person(X0,Y0,K.c,K.h,K.g,up,d*kk,K.sk);
   if(K.cap){ X.fillStyle=K.cap; X.beginPath(); X.arc(X0,Y0-m*1.17,m*.22,Math.PI,0); X.fill(); X.fillRect(X0,Y0-m*1.2,m*.36,m*.07); }
-  if(tag!==false){ const t=tag||K.n; X.font='800 '+Math.round(Math.max(9,m*.3))+'px sans-serif'; X.textAlign='center'; const tw=X.measureText(t).width+6; X.fillStyle='rgba(255,255,255,.82)'; X.beginPath(); X.roundRect(X0-tw/2,Y0-m*1.78,tw,Math.max(12,m*.38),5); X.fill(); X.fillStyle=K.cap||K.c; X.fillText(t,X0,Y0-m*1.78+Math.max(9,m*.3)); } }
+  if(tag!==false){ const t=tag||K.n; X.font='800 '+Math.round(Math.max(9,m*.3))+'px sans-serif'; X.textAlign='center'; const tw=X.measureText(t).width+6; X.fillStyle='rgba(255,255,255,.82)'; X.beginPath(); X.roundRect(X0-tw/2,Y0-m*1.78,tw,Math.max(12,m*.38),5); X.fill(); X.fillStyle='#1D2433'; X.fillText(t,X0,Y0-m*1.78+Math.max(9,m*.3)); } }
 function fieldTeam(){ return who===0?1:0; }
 function batKid(){ return KIDS[who][batters%5]; }
 

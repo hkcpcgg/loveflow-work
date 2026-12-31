@@ -21,7 +21,7 @@ function vs(){ var h='';
 function say(h){ $('say').innerHTML=h; }
 function start(){ S.who=0; S.sc=[0,0]; S.n=[0,0]; S.over=false; S.busy=false; S.sud=false; S.max=S.g.max; $('done').classList.remove('on'); S.g.start(); vs(); turn(); }
 function turn(){ vs(); S.g.ready&&S.g.ready();
-  if(cpuTurn()){ say('<b style="color:#E1262D">'+esc(nm(1))+'</b> 차례 · '+(S.n[1]+1)+'번째'); S.busy=true; setTimeout(function(){ S.g.cpu(LVN[S.mode]||0); },900); }
+  if(cpuTurn()){ say('<b style="color:#1D2433">'+esc(nm(1))+'</b> 차례 · '+(S.n[1]+1)+'번째'); S.busy=true; setTimeout(function(){ S.g.cpu(LVN[S.mode]||0); },900); }
   else { say('<b style="color:'+COL[S.who]+'">'+esc(tl(S.who))+'</b> · '+(S.n[S.who]+1)+'번째 · '+S.g.how); S.busy=false; } fire(); }
 /* 한 번 끝났을 때: 점수 더하고 다음 사람 */
 function report(pts,msg){ S.sc[S.who]+=pts; S.n[S.who]++; vs(); S.pop={t:performance.now(),pts:pts,p:S.who}; if(pts>0){ var em=document.querySelectorAll('#vs em')[S.who]; if(em){ em.classList.remove('up'); void em.offsetWidth; em.classList.add('up'); } } if(msg){ say(msg); } S.busy=true;
