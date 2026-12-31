@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/send.html · v3 · 261231 · 2번 상품창 · 보내기를 부품 card/sender.js 로 떼고 여기는 마음 카드 값만 줌 · (이전) v2 · [대표 12/31 10:19 ~ 10:37 「ok」 · 시안 v1.3 · 11:57] 이름 · 호칭 수정 · 같은 이름은 한 분씩 보고 모두 넣음 · 가나다순과 올린 순서 · 글로 적는 칸이 먼저, 파일은 그다음 · 10명씩 1회 · 2회로 끊음 · 보낸 분 초록과 「여기까지」 줄 · 단체 · 모임 명단 올리기(엑셀) · 보내는 화면에 그분 봉투 · (이전) v1.1 · [대표 12/30 23:27 「이대로 진행하면 될 것 같아」 · 시안 v0.9]
+<!-- ★ 현재 버전 ▶ card/send.html · v3.1 · 261231 · 봉투가 없는 옛 카드도 카카오톡으로 보내기(총괄-1231-26 ③) · (이전) v3 · 261231 · 2번 상품창 · 보내기를 부품 card/sender.js 로 떼고 여기는 마음 카드 값만 줌 · (이전) v2 · [대표 12/31 10:19 ~ 10:37 「ok」 · 시안 v1.3 · 11:57] 이름 · 호칭 수정 · 같은 이름은 한 분씩 보고 모두 넣음 · 가나다순과 올린 순서 · 글로 적는 칸이 먼저, 파일은 그다음 · 10명씩 1회 · 2회로 끊음 · 보낸 분 초록과 「여기까지」 줄 · 단체 · 모임 명단 올리기(엑셀) · 보내는 화면에 그분 봉투 · (이전) v1.1 · [대표 12/30 23:27 「이대로 진행하면 될 것 같아」 · 시안 v0.9]
      완성한 마음 카드 하나를 받는 분 이름만 바꿔 한 분씩 보냄 · 받는 분 › 보내기 › (10명이 넘으면 10명마다 끊기) › 보낸 결과
      카드는 하나 · 주소 끝 &n= 에 이름(card/index.html 이 읽음) · 서버 안 고침 · 명단과 결과는 이 휴대폰에만(localStorage lfSend) · 우리 서버에 안 보냄
      카카오톡 · 문자 · 링크 버튼을 누른 것까지를 「보냈습니다」로 적음(대표 12/30 14:46) · 도착은 알 수 없음
@@ -22,7 +22,7 @@
 <script src="/lf/config.js?v=5"></script>
 <script src="/card/art.js?v=13"></script><script src="/card/pack.js?v=11"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/send.js?v=5"></script><script src="/card/list.js?v=2"></script><script src="/card/sender.js?v=1"></script>
+<script src="/lf/send.js?v=5"></script><script src="/card/list.js?v=2"></script><script src="/card/sender.js?v=2"></script>
 <script>
 /* 마음 카드가 부품(card/sender.js)에 주는 값 */
 (function(){
@@ -40,6 +40,7 @@ fetch(API+'?a=get&cid='+encodeURIComponent(C)+'&k='+encodeURIComponent(K[C])+'&p
   hello:function(){return LFSend.hello(c.from,c.greeting)},
   pic:function(){var a=(window.ART||[]).filter(function(x){return x.k===c.art})[0]||{},s=PH||a.img||a.th;if(s)return '<img src="'+esc(s)+'" alt="보낼 카드">';try{return a.k&&window.art?'<div class="sv" style="background:'+esc(a.bg)+'">'+art(a.k,a.a)+'</div>':''}catch(e){return ''}},
   feed:function(r,u){if(!(window.Kakao&&Kakao.Share))return false;try{if(!Kakao.isInitialized())Kakao.init(LF_CONFIG.kakaoJs);Kakao.Share.sendDefault({objectType:'feed',content:{title:r.t+', 마음 카드가 도착했어요',description:from?from+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:OG,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]});return true}catch(e){return false}}});
+ if(!(c.pack&&typeof c.pack==='object')&&!window.Kakao){var ks=document.createElement('script');ks.id='lfsK';ks.src='https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';document.head.appendChild(ks)}   /* 봉투가 없는 옛 카드: 누르면 바로 열리게 카카오 부품을 미리 부름 */
  if(d.has&&d.has.photo)fetch(API+'?a=media&cid='+encodeURIComponent(C)+'&k='+encodeURIComponent(K[C])+'&m=photo').then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.data){PH=r.data;var m=document.querySelector('#w .im img');if(m)m.src=PH}}).catch(function(){});
 }).catch(function(){stop('인터넷이 느려 카드를 불러오지 못했어요','javascript:location.reload()','다시 불러오기 ›')});
 })();
