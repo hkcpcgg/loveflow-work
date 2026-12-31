@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ card/send.html · v1.1 · 261231 · 2번 상품창 · 가족을 부르는 말(운영-1231-03 ②) · [대표 12/30 23:27 「이대로 진행하면 될 것 같아」 · 시안 v0.9]
-     완성한 마음 카드 하나를 받는 분 이름만 바꿔 한 분씩 보냄 · 받는 분 › 보내기 › (30명이 넘으면 10명마다 쉬기) › 보낸 결과
+<!-- ★ 현재 버전 ▶ card/send.html · v2 · 261231 · 2번 상품창 · [대표 12/31 10:19 ~ 10:37 「ok」 · 시안 v1.2] 10명씩 1회 · 2회로 끊음 · 보낸 분 초록과 「여기까지」 줄 · 단체 · 모임 명단 올리기(엑셀) · 보내는 화면에 그분 봉투 · (이전) v1.1 · [대표 12/30 23:27 「이대로 진행하면 될 것 같아」 · 시안 v0.9]
+     완성한 마음 카드 하나를 받는 분 이름만 바꿔 한 분씩 보냄 · 받는 분 › 보내기 › (10명이 넘으면 10명마다 끊기) › 보낸 결과
      카드는 하나 · 주소 끝 &n= 에 이름(card/index.html 이 읽음) · 서버 안 고침 · 명단과 결과는 이 휴대폰에만(localStorage lfSend) · 우리 서버에 안 보냄
      카카오톡 · 문자 · 링크 버튼을 누른 것까지를 「보냈습니다」로 적음(대표 12/30 14:46) · 도착은 알 수 없음
      봉투 그림과 카카오톡은 공통 부품 CardEnv · 문자 첫마디는 LFSend.hello · 명단이 위, 넣는 칸이 아래(대표 12/30 23:22) · 숫자 뒤는 「명」(23:07) -->
@@ -23,13 +23,22 @@
 .sub{flex:none;width:100%;min-height:52px;border:1.5px solid #D9D3C7;border-radius:16px;background:#fff;font-weight:700!important;font-size:17px!important;padding:0 4px;color:#2E3A46;text-decoration:none;display:flex;align-items:center;justify-content:center}.two{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.two .sub{font-size:16px!important}.two.o{grid-template-columns:1fr}
 .lk{flex:none;border:0;background:none;color:#1E4A76!important;font-weight:700!important;font-size:17px!important;min-height:44px;text-decoration:underline;text-underline-offset:5px}
 .li{flex:1;min-height:0;overflow:auto;width:100%;text-align:left}.rw{display:flex;justify-content:space-between;align-items:center;min-height:48px;border-bottom:1.5px solid #ECE4D8;font-weight:700;font-size:18px;gap:8px}.rw span{overflow-wrap:anywhere}.rw.nw{background:#FBF1E6}#w .rw button{flex:none;border:0;background:none;color:#4A525C;min-width:52px;min-height:46px;font-size:15px;text-align:right}.gr{font-size:16px;color:#1E4A76;font-weight:800;padding:12px 0 2px}
-.add{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px;width:100%;border-top:1.5px solid #D9D3C7;padding-top:12px;margin:0}.add input{background:#fff;height:54px;border:1.5px solid #A39C90;border-radius:14px;padding:0 14px;font-size:18px!important;width:100%}.add button{border:0;border-radius:14px;background:#FBF1E6;font-weight:800!important;font-size:17px!important;color:#1E4A76!important}
+.add{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:8px;width:100%;border-top:1.5px solid #D9D3C7;padding-top:12px;margin:0}.add input{background:#fff;height:54px;border:1.5px solid #A39C90;border-radius:14px;padding:0 14px;font-size:18px!important;width:100%}.add button{border:0;border-radius:14px;background:#FBF1E6;font-weight:800!important;font-size:17px!important;color:#1E4A76!important}
 .fm{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:12px;margin:0}.fm textarea{flex:1;min-height:120px;width:100%;border:1.5px solid #A39C90;border-radius:14px;background:#fff;padding:14px;font-size:18px!important;line-height:1.7;resize:none}
 .num{flex:none;font-size:19px;font-weight:700}.num b{font-size:32px;line-height:1.2;color:#1E4A76}.bar{flex:none;width:100%;height:12px;border-radius:6px;background:#E8E2D6;overflow:hidden}.bar i{display:block;height:100%;background:#1E4A76;transition:width .35s}
 .im{flex:1 1 192px;min-height:70px;max-height:230px;display:flex;justify-content:center;align-items:center}.im img{max-height:100%;max-width:100%;border-radius:12px;box-shadow:0 6px 18px rgba(60,40,20,.2)}
 .sv{height:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(60,40,20,.2);display:flex;align-items:center}.sv svg{width:100%;height:auto;display:block}
 .nm{flex:none;font-family:"Gowun Batang",serif;font-weight:700;font-size:28px;line-height:1.3;overflow-wrap:anywhere}.nm.in{animation:in .4s ease}@keyframes in{from{transform:translateX(50px);opacity:0}}@media(prefers-reduced-motion:reduce){.nm.in{animation:none}.bar i{transition:none}}
 .t1{font-size:25px;font-weight:800;line-height:1.35}
+#w{overflow:auto}.ten{flex:none;font-size:15px;color:#4A525C;margin-top:-8px!important}.pv{flex:none;font-size:14px;color:#4A525C}
+.li{padding:0 8px;width:calc(100% + 16px);margin:0 -8px}#w .gh{display:grid;grid-template-columns:38px 46px minmax(0,1fr) 20px;align-items:center;width:100%;min-height:50px;border:0;border-bottom:1.5px solid #ECE4D8;background:none;text-align:left;font-size:17px;padding:0}.gh b{color:#1E4A76}.gh span{font-weight:700}.gh em{font-style:normal;color:#4A525C;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gh i{font-style:normal;color:#4A525C;text-align:right}.gh u{text-decoration:none;color:#14593A;font-weight:700}
+#w .gh.on,#w .gh.ok,.rw.ok{margin:0 -8px;padding:0 8px;width:calc(100% + 16px)}#w .gh.on{background:#FBF1E6}#w .gh.ok,.rw.ok{background:#E3EFE7;color:#14593A;border-bottom-color:#fff}.gh.ok b,.gh.ok em{color:#14593A}.gh.ok em{font-weight:700}#w .rw.ok button{color:#14593A;font-size:14px}
+#w .here{display:flex;align-items:center;gap:8px;color:#14593A;font-weight:800;font-size:15px;min-height:38px}.here:before,.here:after{content:"";flex:1;border-top:2px solid #14593A}
+#w .cnt{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;border:0;background:none;padding:0;font-size:17px;font-weight:800}.cnt span{min-height:46px;border-radius:12px;display:grid;place-items:center}.cs{background:#E3EFE7;color:#14593A}.cr{background:#fff;color:#1E4A76;box-shadow:inset 0 0 0 1.5px #D9D3C7}
+.dot{flex:none;display:flex;gap:5px;width:100%}.dot i{flex:1;height:12px;border-radius:6px;background:#E8E2D6}.dot .on{background:#14593A}.dot .now{background:#1E4A76}#w .envh{width:100%;max-width:min(300px,34vh);flex:none;margin:0 auto}
+.rd{flex:0 1 auto;min-height:104px;overflow:auto;width:100%}.rd div{display:grid;grid-template-columns:1fr 1fr 1fr;min-height:50px;align-items:center;border-bottom:1.5px solid #ECE4D8;font-size:18px}.rd em{font-style:normal;font-weight:700;color:#4A525C}.rd .ok{background:#E3EFE7;color:#14593A;border-bottom-color:#fff}.rd .ok em{color:#14593A}.rd .nx{box-shadow:inset 0 0 0 2px #1E4A76;border-radius:10px;border:0;color:#1E4A76;font-weight:800}.rd .nx em{color:#1E4A76}
+.up{width:100%;display:grid;gap:18px;text-align:left}.up h3{margin:0 0 8px;font-size:18px}.fx{width:100%;border-collapse:collapse;background:#fff}.fx th,.fx td{border:1.5px solid #D9D3C7;text-align:center;padding:7px 4px;width:50%;font-size:16px}.fx th{background:#FBF1E6;color:#1E4A76}.fx .no{color:#4A525C;font-size:14px}.fl{display:grid;place-items:center;position:relative;cursor:pointer}.fl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.fl:focus-within{outline:3px solid #E3BE74;outline-offset:2px}
+.fxs{flex:none;width:100%;border-top:1.5px solid #D9D3C7;padding-top:10px;text-align:left;font-weight:700}.fxs small{display:block;font-weight:500;font-size:14px;color:#4A525C}#w .fxs button{border:0;border-radius:12px;background:#FBF1E6;color:#1E4A76;font-weight:800;font-size:16px;min-height:48px;padding:0 14px}.fxn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:6px 0 8px}#w .fxn input{height:48px;border:1.5px solid #A39C90;border-radius:12px;padding:0 12px;font-size:17px;background:#fff;width:100%}.fxs .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #say{position:fixed;left:50%;transform:translateX(-50%);top:64px;width:max-content;max-width:88vw;background:#1E2A3A;color:#fff;border-radius:14px;padding:11px 16px;text-align:center;font-weight:700;z-index:9999}#say[hidden]{display:none}
 body .lfx-tab,body #lfhBand{display:none!important}html.lfx body,body{padding-bottom:0!important}   /* 만들기 화면과 같게 */
 </style>
@@ -40,49 +49,50 @@ body .lfx-tab,body #lfhBand{display:none!important}html.lfx body,body{padding-bo
 <script src="/lf/config.js?v=5"></script>
 <script src="/card/art.js?v=13"></script><script src="/card/pack.js?v=11"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/send.js?v=5"></script>
+<script src="/lf/send.js?v=5"></script><script src="/card/list.js?v=1"></script>
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycby0RS9OH3NeQI3uuG7HemoGfcNOA_LK0cdpGfvrreP-FaS3837qQ5O4R194R42PYzC7/exec',LF='https://www.loveflow.ai.kr',OG=LF+'/card/og.jpg?v=1',KEY='lfSend',W=document.getElementById('w'),SY=document.getElementById('say');
-var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA),MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(UA),C=(new URLSearchParams(location.search).get('c')||'').trim(),CARD=null,HAND={},PH='',pg=2,cov='',nw=0,an=0,busy=0,LAST=0,tt=0,bad='';
+var UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA),MOB=/Android|iPhone|iPad|iPod|Mobile/i.test(UA),C=(new URLSearchParams(location.search).get('c')||'').trim(),CARD=null,HAND={},PH='',pg=2,cov='',nw=0,an=0,busy=0,LAST=0,tt=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function say(t){SY.textContent=t;SY.hidden=false;clearTimeout(tt);tt=setTimeout(function(){SY.hidden=true},2600)}
 /* ── 명단 · 이 휴대폰에만 ── */
 function all(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
 var L=[],kept=true;
 function save(){try{var o=all();o[C]={at:Date.now(),L:L};localStorage.setItem(KEY,JSON.stringify(o))}catch(e){if(kept){kept=false;say('이 휴대폰에 명단을 저장하지 못했어요. 이 화면을 닫지 마세요')}}}
-/* ── 받는 분 말: 김민수 대표 › 김민수 대표님께 · 어머니 › 어머니께 · 딸 민지 › 딸 민지에게 ──
-   v1.1 운영-1231-03 ② 「엄마」가 「엄마 님께」로 나오던 것: 가족을 부르는 말에는 「님」을 안 붙임 · 손위는 「께」, 손아래와 부부 · 친구는 「에게」 · ③ 끝의 ~ ^^ ! 는 빼고 봄 */
-var TI=' 대표이사 대표 사장 원장 부회장 회장 총무 이사 상무 전무 부장 차장 과장 팀장 실장 국장 소장 교수 선생 박사 변호사 회계사 고문 위원장 위원 간사 감사 대리 주임 점장 셰프 여사 의원 총장 목사 신부 장모 장인 ',
- PX='(큰|작은|막내|첫째|둘째|셋째|넷째|외|친|시|새|사촌|외사촌|증조|외증조|우리|울)*',
- FA=new RegExp('^'+PX+'(어머니|어머님|어무이|엄니|엄마|아버지|아부지|아빠|부모|할머니|할매|할아버지|할배|장인어른|이모|이모부|고모|고모부|삼촌|숙모|외숙모|당숙|백부|백모|숙부|언니|오빠|누나|누이|형|형부|매형|형수|처형|아주머니|아주버니|아저씨|사돈|어르신|당신)$'),
- KID=new RegExp('^'+PX+'(딸|따님|아들|아드님|자녀|손자|손녀|손주|동생|남동생|여동생|조카|며느리|사위|처제|처남|매제|제부|제수|올케|시누이|아가|아이|남편|아내|신랑|여보|자기|와이프|친구|단짝|가족|식구|동료)$'),
- MANY=/^(우리|내)?(딸|아들|자녀|손자|손녀|손주|동생|조카|친구|가족|식구|동료|아이|애|제자|학생|후배)들$/, GRP=/(님|어르신|회원|고객|손님|직원|선배|이웃|주민|동문|부모|교사)들$/;
-function to(x){x=x.replace(/\s+/g,' ').trim().replace(/[\s~!^]+$/,'').replace(/(께|에게)[^가-힣A-Za-z0-9)]+$/,'$1');if(!x||/(께|에게|귀하)$/.test(x))return x;
- var a=x.split(' '),w=a[a.length-1];
- if(/(여러분|분들|님)$/.test(x)||FA.test(w)||GRP.test(w))return x+'께';
- if(TI.indexOf(' '+w+' ')>=0)return x+'님께';
- if(KID.test(w)||MANY.test(w)||(a.length>1&&KID.test(a[a.length-2])&&/^[가-힣]{1,4}$/.test(w)))return x+'에게';
- return x+' 님께'}
-function okn(t){return t.length<=24&&/^[가-힣A-Za-z0-9 .·(),&\-]+(께|에게|귀하)$/.test(t)}   /* 받는 화면 card/index.html 의 규칙과 같음 · 다르면 이름이 안 나옴 */
-function row(l){var p='';l=l.replace(/\+?\d[\d\-\s.]{7,}\d/,function(m){var d=m.replace(/\D/g,'').replace(/^82/,'0');if(/^01\d{8,9}$/.test(d)){p=d;return ' '}return m}).replace(/^\s*\d+[.)]\s*/,'').replace(/[\t,]+/g,' ').trim();return l?{t:to(l),p:p,w:'',at:0,s:l}:null}
-function put(v){var n=0,dup=0,no=[];v.split(/\r?\n/).forEach(function(l){var r=row(l);if(!r)return;if(!okn(r.t)){no.push(l.trim());return}if(L.some(function(q){return q.t===r.t&&(q.p||'')===r.p})){dup++;return}delete r.s;L.push(r);n++});return {n:n,dup:dup,no:no}}
+/* 받는 분 말과 명단 파일 읽기 = card/list.js 한 자리 */
+var to=LFList.to,okn=LFList.okn,U=10,op=-1,UPL=null,PAR={paste:'up',check:'up',ask:'up'},DONE=0;
+function same(a,b){return a.t===b.t&&(!a.p||!b.p||a.p===b.p)}   /* 번호가 둘 다 있고 다르면 다른 분 */
+/* 올린 명단을 셋으로: 쓸 수 있는 이름 · 수정할 이름 · 같은 이름 */
+function sort(){var o={ok:[],bad:[],dup:[]};UPL.L.forEach(function(r,i){r.i=i;if(!r.ok)o.bad.push(r);else if(L.concat(o.ok).some(function(q){return same(q,r)})){o.dup.push(r);if(UPL.all)o.ok.push(r)}else o.ok.push(r)});return o}
 function url(r){return LF+'/card/?c='+encodeURIComponent(C)+'&n='+btoa(unescape(encodeURIComponent(r.t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function from(){return String(CARD.from||'').replace(/\s*드림$/,'').trim()}
 function cur(){for(var i=0;i<L.length;i++)if(!L[i].w)return i;return -1}
 function nsent(){return L.filter(function(r){return r.w}).length}
 function pic(){var a=(window.ART||[]).filter(function(x){return x.k===CARD.art})[0]||{},s=PH||a.img||a.th,v='';if(!s&&a.k&&window.art)try{v='<div class="sv" style="background:'+esc(a.bg)+'">'+art(a.k,a.a)+'</div>'}catch(e){}return '<div class="im">'+(s?'<img src="'+esc(s)+'" alt="보낼 카드">':v)+'</div>'}
-/* ── 그리기 ── */
+/* ── 그리기 · 10명이 넘으면 10명씩 1회 · 2회로 끊음 · 보낸 분 = 초록과 ✓ · 남은 분 = 흰 바탕(대표 12/31 10:22 · 10:37) ── */
+function cut(A){var g=[];for(var i=0;i<A.length;i+=U)g.push(A.slice(i,i+U));return g}
+function sentOf(A){return A.filter(function(r){return r.w}).length}
+function line1(A){var c=-1;A.some(function(r,i){if(!r.w){c=i;return true}});return c>0&&A.slice(c).every(function(r){return !r.w})?c:-1}   /* 차례대로 보냈을 때만 「여기까지」 줄 */
+function here(c){return '<p class="here"><span>여기까지 '+c+'명 보냈습니다</span></p>'}
+function rows(A,from,n,del){var c=line1(A);return A.slice(from,from+n).map(function(r,k){var i=from+k;return (i===c?here(c):'')+'<div class="rw'+(r.w?' ok':'')+'"><span>'+(r.w?'✓ ':'')+esc(r.t)+'</span>'+(r.w?'<button type="button" data-undo="'+i+'">'+esc(r.w)+' · 되돌리기</button>':del?'<button type="button" data-del="'+i+'" aria-label="'+esc(r.t)+' 삭제">삭제</button>':'')+'</div>'}).join('')}
+function groups(A,del){if(A.length<=U)return rows(A,0,A.length,del);var c=line1(A);return cut(A).map(function(x,k){var s=sentOf(x),on=k===op,ok=s===x.length;
+ return (c===k*U&&!on?here(c):'')+'<button type="button" class="gh'+(on?' on':'')+(ok?' ok':'')+'" data-g="'+k+'" aria-expanded="'+on+'"><b>'+(k+1)+'회</b><span>'+x.length+'명</span><em>'+(ok?'✓ 보냄':s?'<u>✓ '+s+'명 보냄</u> · '+(x.length-s)+'명 남음':on?'':esc(x[0].t.replace(/(께|에게)$/,''))+(x.length>1?' 외 '+(x.length-1)+'명':''))+'</em><i>'+(on?'⌃':'⌄')+'</i></button>'+(on?rows(A,k*U,x.length,del):'')}).join('')}
+function two(s,m){return '<span class="cs">✓ 보낸 분 '+s+'명</span><span class="cr">남은 분 '+m+'명</span>'}
+var TEN='<p class="ten">한 번에 10명씩 보내시면 좋아요</p>';
 function draw(){
- var n=L.length,s=nsent(),i=cur(),h='',nm={2:'받는 분',3:'보내기',4:'보내기',5:'보낸 결과'}[pg],old=W.querySelector('.add input'),typed=old?old.value:'',lt=W.querySelector('.li'),st=lt?lt.scrollTop:0;
- if(cov==='paste'){nm='한꺼번에 넣기';h='<form class="fm" data-f="paste"><p class="q">'+(bad?'아래 이름은 넣지 못했어요<br>글자를 확인해 주세요':'적어 둔 이름을 복사해서<br>여기에 붙여 넣어 주세요')+'</p><textarea aria-label="받는 분 이름" placeholder="김민수 대표&#10;이정희 원장&#10;박영수 사장">'+esc(bad)+'</textarea><button class="big">보낼 명단에 넣기</button></form>'}
- else if(cov==='list'){nm='명단';h='<div class="li">'+(s?'<p class="gr">보낸 분 '+s+'명</p>':'')+L.map(function(r,k){return r.w?'<div class="rw"><span>'+esc(r.t)+'</span><button type="button" data-undo="'+k+'">'+esc(r.w)+' · 되돌리기</button></div>':''}).join('')+(n-s?'<p class="gr">남은 분 '+(n-s)+'명</p>':'')+L.map(function(r){return r.w?'':'<div class="rw"><span>'+esc(r.t)+'</span></div>'}).join('')+'</div>'}
- else if(pg===2)h='<p class="q">보낼 명단'+(n?' <b>'+n+'명</b>':'')+'</p>'+(n?'<div class="li">'+L.map(function(r,k){return '<div class="rw'+(k>=n-nw?' nw':'')+'"><span>'+esc(r.t)+'</span>'+(r.w?'<button type="button" disabled>보냄</button>':'<button type="button" data-del="'+k+'" aria-label="'+esc(r.t)+' 삭제">삭제</button>')+'</div>'}).join('')+'</div>':'<p class="em">아래에서 이름을 넣으면<br>여기에 차례로 쌓입니다</p>')+'<form class="add" data-f="add"><input aria-label="받는 분 이름" placeholder="예) 김민수 대표" autocomplete="off" enterkeyhint="done" value="'+esc(typed)+'"><button>명단에 넣기</button></form><button type="button" class="sub" data-a="paste">적어 둔 이름 한꺼번에 넣기</button>'+(i>=0?'<button type="button" class="big" data-a="go">다음 ›<small>이 '+(n-s)+'명에게 한 분씩 보내기</small></button>':'');
- else if(pg===3&&i>=0)h='<p class="num">'+n+'명 가운데 <b>'+(s+1)+'</b>번째</p><div class="bar"><i style="width:'+s/n*100+'%"></i></div>'+pic()+'<p class="nm'+(an?' in':'')+'">'+esc(L[i].t)+'</p><button type="button" class="big kk" data-w="카카오톡">카카오톡으로 보내기</button><div class="two'+(MOB?'':' o')+'">'+(MOB?'<button type="button" class="sub" data-w="문자">문자로 보내기</button>':'')+'<button type="button" class="sub" data-w="링크">링크 복사</button></div><button type="button" class="lk" data-a="list">보낸 분 '+s+'명 · 남은 분 '+(n-s)+'명</button>';
- else if(pg===4)h='<div class="sp"></div><p class="t1">'+s+'명에게 보냈습니다</p><div class="bar"><i style="width:'+s/n*100+'%"></i></div><p class="num">남은 분 '+(n-s)+'명</p><div class="sp"></div><button type="button" class="big" data-a="go">이어서 보내기</button><a class="sub" href="/card/mine.html?kk=0">나중에 이어서 하기</a>';
+ var n=L.length,s=nsent(),i=cur(),h='',nm={2:'받는 분',3:'보내기',4:'보내기',5:'보낸 결과'}[pg],old=W.querySelector('.add input'),typed=old?old.value:'',lt=W.querySelector('.li'),st=lt?lt.scrollTop:0,G=cut(L),k=i<0?G.length-1:Math.floor(i/U),x=G[k]||[],gs=sentOf(x);
+ if(cov==='up'){nm='단체 · 모임 명단 올리기';h='<div class="up"><section><h3>1. 이름과 호칭</h3><table class="fx"><thead><tr><th>이름</th><th>호칭</th></tr></thead><tbody><tr><td>김민수</td><td>대표</td></tr><tr><td>이정희</td><td>원장</td></tr><tr><td>최은주</td><td class="no">없으면 비워 두세요</td></tr></tbody></table></section><section><h3>2. 엑셀 양식</h3><a class="sub" href="/card/list-form.xlsx" download="사랑흐름_받는분_명단양식.xlsx">양식 다운로드</a></section><section><h3>3. 명단 파일을 올리세요</h3><label class="big fl">파일 선택<input type="file" accept=".xlsx,.csv,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"></label></section></div><div class="sp"></div><button type="button" class="lk" data-a="paste">복사해서 붙여 넣기 ›</button><p class="pv">명단은 이 휴대폰에만 저장됩니다</p>'}
+ else if(cov==='paste'){nm='복사해서 붙여 넣기';h='<form class="fm" data-f="paste"><p class="q">이름과 호칭을 한 줄에 한 분씩<br>붙여 넣어 주세요</p><textarea aria-label="받는 분 이름" placeholder="김민수 대표&#10;이정희 원장&#10;박영수 사장"></textarea><button class="big">다음 ›<small>올린 명단 확인</small></button></form>'}
+ else if(cov==='ask'){nm='명단 파일';h='<p class="q">어느 칸이 이름인가요?</p>'+UPL.ask.map(function(c){return '<button type="button" class="sub" data-col="'+c.c+'">'+c.s.map(esc).join(' · ')+'</button>'}).join('')}
+ else if(cov==='check'){nm='올린 명단 확인';var g=sort(),m=g.ok.length;h='<p class="q">올린 명단 · 모두 <b>'+m+'명</b></p>'+(m>U?TEN:'')+'<div class="li">'+groups(g.ok,0)+'</div>'+(g.bad.length||g.dup.length?'<div class="fxs">'+g.bad.slice(0,1).map(function(r){return '<p>'+(r.t.length>24?'너무 긴 이름':'쓸 수 없는 글자가 있는 이름')+' '+g.bad.length+'명</p><form class="fxn" data-f="fix" data-i="'+r.i+'"><input aria-label="이름 수정" value="'+esc(r.x)+'"><button>수정</button></form>'}).join('')+(g.dup.length?'<div class="row"><p>같은 이름 '+g.dup.length+'명<small>'+esc(g.dup[0].t)+(g.dup.length>1?' 외 '+(g.dup.length-1)+'명':'')+'</small></p><button type="button" data-a="dup">'+(UPL.all?'한 번만 넣기':'모두 넣기')+'</button></div>':'')+'</div>':'')+'<button type="button" class="big" data-a="put"'+(m?'':' disabled')+'>보낼 명단에 넣기<small>'+m+'명</small></button>'}
+ else if(cov==='list'){nm='보낼 명단';h='<p class="cnt">'+two(s,n-s)+'</p><div class="li">'+groups(L,0)+'</div>'}
+ else if(pg===2)h='<p class="q">보낼 명단'+(n?' · 모두 <b>'+n+'명</b>':'')+'</p>'+(n>U?TEN:'')+(n?'<div class="li">'+groups(L,1)+'</div>':'<p class="em">아래에서 이름을 넣으면<br>여기에 차례로 쌓입니다</p>')+'<form class="add" data-f="add"><input aria-label="받는 분 이름" placeholder="예) 김민수 대표" autocomplete="off" enterkeyhint="done" value="'+esc(typed)+'"><button>보낼 명단에 넣기</button></form><button type="button" class="sub" data-a="up">단체 · 모임 명단 올리기</button>'+(i>=0?'<button type="button" class="big" data-a="go">다음 ›<small>'+(n>U?(k+1)+'회 ':'')+(x.length-gs)+'명에게 한 분씩 보내기</small></button>':'');
+ else if(pg===3&&i>=0)h='<p class="num">'+(n>U?(k+1)+'회 · ':'')+x.length+'명 가운데 <b>'+(gs+1)+'</b>번째</p><div class="dot" aria-hidden="true">'+x.map(function(r,q){return '<i class="'+(r.w?'on':k*U+q===i?'now':'')+'"></i>'}).join('')+'</div>'+(hasPack()&&CardEnv.inline?'<div class="envh"></div>':pic())+'<p class="nm'+(an?' in':'')+'">'+esc(L[i].t)+'</p><button type="button" class="big kk" data-w="카카오톡">카카오톡으로 보내기</button><div class="two'+(MOB?'':' o')+'">'+(MOB?'<button type="button" class="sub" data-w="문자">문자로 보내기</button>':'')+'<button type="button" class="sub" data-w="링크">링크 복사</button></div><button type="button" class="cnt" data-a="list" aria-label="보낼 명단 보기">'+two(s,n-s)+'</button>';
+ else if(pg===4)h='<div class="sp"></div><p class="t1">'+(DONE+1)+'회 '+(G[DONE]||[]).length+'명에게<br>보냈습니다</p><div class="rd">'+G.map(function(y,q){var z=sentOf(y)===y.length;return '<div class="'+(z?'ok':q===k?'nx':'')+'"><b>'+(q+1)+'회</b><span>'+y.length+'명</span><em>'+(z?'✓ 보냄':q===k?'다음':'남음')+'</em></div>'}).join('')+'</div><p class="cnt">'+two(s,n-s)+'</p><div class="sp"></div><button type="button" class="big" data-a="go">'+(k+1)+'회 '+(x.length-gs)+'명 이어서 보내기</button><a class="sub" href="/card/mine.html?kk=0">나중에 이어서 하기</a>';
  else h=pic()+'<p class="t1">'+s+'명에게<br>마음을 전했습니다</p><div class="sp"></div><button type="button" class="big" data-a="list">보낸 명단 보기</button>';
  SY.hidden=true;W.innerHTML=h;an=0;document.body.setAttribute('data-lf-title',nm);if(window.LFX_crumb)LFX_crumb('마음 카드',nm);
- var l=W.querySelector('.li');if(l)l.scrollTop=nw?l.scrollHeight:st;nw=0;fit();if(pg===3&&!cov&&i>=0)prep(L[i]);
+ var l=W.querySelector('.li');if(l)l.scrollTop=nw?l.scrollHeight:st;nw=0;fit();if(pg===3&&!cov&&i>=0){var e=W.querySelector('.envh');if(e)CardEnv.inline(e,envc(L[i]),{still:1});prep(L[i])}
 }
 function fit(){var t=document.querySelector('.lfx-top'),b=document.querySelector('.lfx-bot,.lfx-tab,.lfx-nav'),r=W.getBoundingClientRect().top+scrollY,bh=0;document.querySelectorAll('body > *').forEach(function(e){if(e===W||e===SY)return;var c=getComputedStyle(e);if(c.position==='fixed'&&c.bottom==='0px'&&c.display!=='none'&&e.offsetHeight<120)bh=Math.max(bh,e.offsetHeight)});W.style.setProperty('--h',(innerHeight-r-bh)+'px');var o=document.documentElement.scrollHeight-innerHeight;if(o>0&&o<80)W.style.setProperty('--h',(innerHeight-r-bh-o)+'px')}
 /* ── 보내기 ── */
@@ -93,7 +103,7 @@ function kakao(r,no){var u=url(r);
  if(hasPack()){CardEnv.kakao(envc(r),u,no,OG);return}
  if(window.Kakao&&Kakao.Share){try{if(!Kakao.isInitialized())Kakao.init(LF_CONFIG.kakaoJs);Kakao.Share.sendDefault({objectType:'feed',content:{title:r.t+', 마음 카드가 도착했어요',description:from()?from()+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:OG,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]});return}catch(e){}}
  no()}
-function mark(i,w){L[i].w=w;L[i].at=Date.now();save();var s=nsent(),n=L.length;an=1;pg=cur()<0?5:n>30&&s%10===0?4:3;draw()}
+function mark(i,w){L[i].w=w;L[i].at=Date.now();save();var k=Math.floor(i/U),x=L.slice(k*U,k*U+U);an=1;DONE=k;pg=cur()<0?5:L.length>U&&sentOf(x)===x.length?4:3;draw()}
 function undo(i,m){L[i].w='';L[i].at=0;save();if(pg>3)pg=3;draw();if(m)say(m)}
 var FIXED=function(){try{return String(CardEnv.kakao).indexOf('KBQ')>=0}catch(e){return false}};   /* 봉투 부품이 다음 분을 5초 막지 않는 판(우리-1230-18 ⑦)인가 */
 function send(w){var i=cur();if(busy||i<0)return;var r=L[i],now=Date.now();
@@ -107,20 +117,29 @@ function send(w){var i=cur();if(busy||i<0)return;var r=L[i],now=Date.now();
 function copy(t,cb){function old(){var a=document.createElement('textarea'),k=false;a.value=t;a.style.position='fixed';document.body.appendChild(a);a.select();try{k=document.execCommand('copy')}catch(e){}a.remove();cb(k)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){cb(true)},old);else old()}
 /* ── 누르기 ── */
 function deep(){if(!(history.state&&history.state.d))history.pushState({d:1},'')}
-function up(){if(cov){cov='';bad=''}else if(pg>2)pg=2;draw()}
+var mute=0;
+function up(){if(mute){mute=0;return}if(cov)cov=PAR[cov]||'';else if(pg>2)pg=2;op=-1;draw();if(cov||pg>2)deep()}
 function back(){if(!cov&&pg===2)return false;if(history.state&&history.state.d){history.back()}else up();return true}
 window.addEventListener('popstate',up);
 window.LF_WAY={back:back,home:function(){location.href='/card/home.html';return true},fwd:function(){return false}};
 W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
  if(d.w)return send(d.w);
+ if(d.g){var g=+d.g;op=op===g?-1:g;draw();var a=W.querySelector('.gh[data-g="'+g+'"]'),l=a&&a.parentNode;if(l)l.scrollTop=a.offsetTop-l.offsetTop;return}
+ if(d.col)return take(LFList.people(UPL.R,{n:+d.col,t:-1}));
  if(d.del){L.splice(+d.del,1);save();return draw()}
  if(d.undo)return undo(+d.undo,L[+d.undo].t+' 되돌렸습니다');
- if(d.a==='go'){pg=3;cov='';deep();draw()}else if(d.a==='paste'||d.a==='list'){cov=d.a;bad='';deep();draw()}});
+ if(d.a==='dup'){UPL.all=!UPL.all;return draw()}
+ if(d.a==='put'){var N=sort().ok;N.forEach(function(r){L.push({t:r.t,p:r.p||'',w:'',at:0})});save();UPL=null;cov='';pg=2;op=-1;draw();say(N.length+'명을 넣었습니다');if(history.state&&history.state.d){mute=1;history.back()}return}
+ if(d.a==='go'){pg=3;cov='';deep();draw()}else if(d.a==='up'||d.a==='paste'||d.a==='list'){cov=d.a;op=d.a==='list'&&cur()>=0?Math.floor(cur()/U):-1;deep();draw()}});
+/* 올린 명단 › 확인 화면 */
+function take(q){op=-1;if(q.ask){UPL.ask=q.ask;cov='ask';return draw()}if(!q.L.length){cov='up';draw();return say('파일에서 이름을 찾지 못했습니다')}UPL.L=q.L;cov='check';draw()}
+W.addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;LFList.read(f).then(function(R){UPL={R:R,L:[],all:0};take(LFList.people(R))}).catch(function(x){draw();say(x&&x.message==='xls'?'예전 엑셀 파일입니다. 엑셀에서 「xlsx」로 저장해 올려 주세요':x&&x.message==='old'?'이 휴대폰에서는 엑셀 파일을 읽지 못합니다. 복사해서 붙여 넣어 주세요':'읽을 수 없는 파일입니다. 엑셀 양식에 적어 올려 주세요')})});
 W.addEventListener('submit',function(e){e.preventDefault();var f=e.target,x=f.querySelector('input,textarea'),v=x.value;if(!v.trim()){say('이름을 적어 주세요');x.focus();return}
- var R=put(v);save();nw=R.n;
- if(f.dataset.f==='add'){if(R.no.length){say(v.trim().length>20?'이름이 너무 길어요':'이름에 쓸 수 없는 글자가 있어요');x.focus();return}x.value='';draw();if(R.dup)say('이미 명단에 있습니다');var q=W.querySelector('.add input');if(q)q.focus();return}
- if(R.no.length){bad=R.no.join('\n');draw();say(R.n?R.n+'명은 넣었고 '+R.no.length+'명은 못 넣었어요':'이름을 넣지 못했어요');return}
- cov='';bad='';var m=nw;if(history.state&&history.state.d){nw=0;window.addEventListener('popstate',function(){nw=m;draw()},{once:true});history.back()}else draw();if(R.dup)say('이미 있는 '+R.dup+'명은 다시 넣지 않았어요')});
+ if(f.dataset.f==='paste'){UPL={L:LFList.lines(v),all:0};cov='check';op=-1;return draw()}
+ var q=LFList.one(v);if(!q.ok){say(q.t.length>24?'이름이 너무 길어요':'이름에 쓸 수 없는 글자가 있어요');x.focus();return}
+ if(f.dataset.f==='fix'){UPL.L[+f.dataset.i]=q;return draw()}
+ if(L.some(function(r){return same(r,q)})){say('이미 명단에 있습니다');return}
+ L.push({t:q.t,p:q.p,w:'',at:0});save();x.value='';op=L.length>U?Math.floor((L.length-1)/U):-1;nw=1;draw();x=W.querySelector('.add input');if(x)x.focus()});
 window.addEventListener('resize',fit);setTimeout(fit,600);setTimeout(fit,2000);
 /* ── 카드 불러오기 · 만든 분의 휴대폰에서만(열어 본 횟수를 세지 않는 pv=1) ── */
 function stop(t,h,b){W.innerHTML='<div class="sp"></div><p class="q">'+t+'</p><div class="sp"></div><a class="sub" href="'+h+'">'+b+'</a>';fit()}
