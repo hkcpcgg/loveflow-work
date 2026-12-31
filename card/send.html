@@ -22,7 +22,7 @@
 <script src="/lf/config.js?v=5"></script>
 <script src="/card/art.js?v=13"></script><script src="/card/pack.js?v=11"></script>
 <script src="https://uriyagi.kr/card/env.js?v=3.19"></script>
-<script src="/lf/send.js?v=5"></script><script src="/card/list.js?v=2"></script><script src="/card/sender.js?v=4"></script>
+<script src="/lf/send.js?v=5"></script><script src="/card/list.js?v=2"></script><script src="/card/sender.js?v=5"></script>
 <script>
 /* 마음 카드가 부품(card/sender.js)에 주는 값 */
 (function(){
@@ -35,7 +35,7 @@ fetch(API+'?a=get&cid='+encodeURIComponent(C)+'&k='+encodeURIComponent(K[C])+'&p
  if(!d||!d.ok||!d.card||!d.mine){stop('카드를 찾지 못했어요','/card/mine.html?kk=0','내 카드 보기 ›');return}
  if(d.unpaid){stop('카드를 먼저 완성해 주세요','/card/make.html?edit='+encodeURIComponent(C)+'&pay=1','카드 완성하기 ›');return}
  var c=d.card,h=d.hands||{},from=String(c.from||'').replace(/\s*드림$/,'').trim(),many=!c.to||/(여러분|분들|들|고객님|회원님|손님|분)(께|에게)?$/.test(c.to);
- S=LFSender.start({title:'마음 카드',id:C,store:'lfSend',home:'/card/home.html',later:'/card/mine.html?kk=0',og:OG,first:many?[]:[c.to],   /* 만들 때 적은 받는 분을 다시 적지 않게 */
+ S=LFSender.start({go:/[?&]go=1/.test(location.search),title:'마음 카드',id:C,store:'lfSend',home:'/card/home.html',later:'/card/mine.html?kk=0',og:OG,first:many?[]:[c.to],   /* 만들 때 적은 받는 분을 다시 적지 않게 */
   link:function(r){return LF+'/card/?c='+encodeURIComponent(C)+'&n='+LFSender.b64(r.t)},
   env:c.pack&&typeof c.pack==='object'?function(r){return {what:'카드',rcv:r.t,nn:!c.from,sig:h.me||'',name:from||'사랑흐름',paid:true,pk:c.pack}}:null,
   hello:function(){return LFSend.hello(c.from,c.greeting)},

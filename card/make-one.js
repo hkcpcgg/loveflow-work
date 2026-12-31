@@ -182,7 +182,7 @@
   var mn = el('button', 'oMn'), or2 = el('p', 'oOr', '여러 분이면 이름을 모두 넣으세요'); mn.type = 'button'; mn.onclick = function () { listUp(); }; b2.appendChild(or2); b2.appendChild(mn);
   function box() { try { return JSON.parse(localStorage.getItem('lfSend') || '{}') || {}; } catch (e) { return {}; } }
   function newL() { if (ED) { return []; } var o = box()['new']; return o && Array.isArray(o.L) ? o.L : []; }
-  function lists() { var L = newL(), n = L.length; mn.hidden = or2.hidden = !!ED; mn.classList.toggle('sel', n > 0); an.hidden = orp.hidden = n > 0;
+  function lists() { var L = newL(), n = L.length; if (n && ST.whoI != null) { try { var a8 = box(); if (a8['new'].who !== ST.whoI) { a8['new'].who = ST.whoI; localStorage.setItem('lfSend', JSON.stringify(a8)); } } catch (e8) { } }   /* 다시 열어도 고른 받는 분이 남게(③) */ mn.hidden = or2.hidden = !!ED; mn.classList.toggle('sel', n > 0); an.hidden = orp.hidden = n > 0;
     var h = n ? '<b>✓ 받는 분 명단 ' + n + '명</b><small>' + esc(L[0].t) + (n > 1 ? ' 외 ' + (n - 1) + '명' : '') + '</small><i>명단 수정 ›</i>' : '<b>명단 올리기</b><small>한 분 한 분께 이름을 넣어 드려요</small><i>열기 ›</i>'; if (mn.__h !== h) { mn.__h = h; mn.innerHTML = h; } }
   var lsF = null;
   function listUp() { if (lsF) { return; } try { D.activeElement.blur(); } catch (e) { }
@@ -190,7 +190,7 @@
     window.LFListUI = { name: function (t) { if (lsF) { lsF.querySelector('.hd span').textContent = t; } }, done: listEnd };
     lsF.querySelector('.hd button').onclick = function () { var w = null; try { w = f.contentWindow.LF_WAY; } catch (e) { } if (!(w && w.back())) { listEnd(); } }; }
   function listEnd() { if (!lsF) { return false; } lsF.remove(); lsF = null; vi = 0; D.documentElement.style.overflow = ''; var n = newL().length;
-    if (n) { if (!an.value.trim() || ST.one1) { wc.children[0].onclick(); } done.who = 1; } else if (ST.whoI == null && !an.value.trim()) { done.who = 0; } all(); place('who'); return true; }
+    if (n) { var w9 = ST.fam ? 2 : ST.whoI === 0 || ST.whoI === 1 ? ST.whoI : -1; if (w9 >= 0) { wc.children[w9].onclick(); } else if (an.value.trim()) { an.value = '여러분'; done.who = 1; } else { done.who = 0; toast('이제 받는 분을 선택하세요'); } }   /* 고른 것은 그대로 · 안 골랐으면 손님이 고름(총괄-1231-43 ②) */ else if (ST.whoI == null && !an.value.trim()) { done.who = 0; } all(); HUSH = false; guide(); place('who'); return true; }
   function listGo(c) { var a = box(), o = a['new']; if (!o || !o.L || !o.L.length || DEMO) { return; } if (!(a[c] && a[c].L && a[c].L.length)) { a[c] = o; } delete a['new']; try { localStorage.setItem('lfSend', JSON.stringify(a)); } catch (e) { } }
   /* 대표 12/31 17:14 「옆으로 쭉쭉 넘기면 이름이 다 제대로 들어갔구나를 확인」 — 미리 보기를 한 분씩 넘겨 봄(‹ › · 손가락으로 옆으로) */
   var vi = 0;
@@ -341,7 +341,7 @@
   b6.appendChild(el('p', 'oLb', '더 넣고 싶은 것만 고르세요')); b6.appendChild(xb); XS.forEach(function (x) { x[3].hidden = true; b6.appendChild(x[3]); });
   var go6 = el('button', 'oN oNx', '<b>카드 완성하기 ›</b><small>완성한 뒤에 보낼 수 있어요</small>'); go6.type = 'button'; go6.onclick = function () { if ($('recOn').classList.contains('on')) { toast('녹음하는 중이에요. 「녹음 마치기」를 먼저 눌러 주세요'); extra('voice'); return; } leave('env', 'send'); }; b6.appendChild(go6);
   /* v5.2 하던 칸을 마치면 누르는 버튼 하나 — 누르면 무엇이 나오는지 버튼에 함께 적음 · 마치기 앞에는 흐리게 */
-  var NX = {}, NT = { who: '받는 분과 인사말 쓰기', sig: '이름과 서명 쓰기', env: '봉투와 카드 확인하기', send: '봉투와 카드 확인하기' }, NW = { art: '카드 그림을 먼저 골라 주세요', who: '받는 분을 먼저 적어 주세요', sig: '보내는 분 이름을 먼저 적어 주세요' };
+  var NX = {}, NT = { who: '받는 분과 인사말 쓰기', sig: '이름과 서명 쓰기', env: '봉투와 카드 확인하기', send: '봉투와 카드 확인하기' }, NW = { art: '카드 그림을 먼저 골라 주세요', who: '받는 분을 먼저 선택하세요', sig: '보내는 분 이름을 먼저 적어 주세요' };
   ['art', 'who', 'sig'].forEach(function (k) { var b = el('button', 'oN oNx', '<b>다음 ›</b><small></small>'); b.type = 'button'; b.onclick = function () { var n = nextK(); leave(k, n === 'send' ? 'env' : n); }; NX[k] = b; body(k).appendChild(b); });
   function nexts() { var b = NX[step]; if (!b) { return; } var g = ready(); b.classList.toggle('wait', !g); b.lastChild.textContent = g ? NT[nextK()] : NW[step]; }
   function extra(k) { xOn = k; if (k === 'shop') { mountBiz(); drawAtt(); } if (k === 'pic') { photoBoxes(); } if (k) { opened = true; } all(); if (k) { setTimeout(function () { $('oV').scrollTop = $('oV').scrollHeight; var x = XS.filter(function (z) { return z[0] === k; })[0][3]; x.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 80); } }
@@ -356,7 +356,7 @@
     setTimeout(function () { e.classList.remove('op'); if (step === 'env') { opened = true; done.env = 1; } all(); see('card'); $('full').classList.remove('pop'); void $('full').offsetWidth; $('full').classList.add('pop'); $('oV').scrollTop = 0; setTimeout(function () { $('oV').scrollTo({ top: $('oV').scrollHeight, behavior: 'smooth' }); }, 1700); }, 1200);
   }
   $('oE').onclick = function () { if (step === 'send') { open('env'); return; } if (step === 'env') { snd(); toast('받는 분이 이 봉투를 열면 이 소리와 함께 카드가 나와요'); } };   /* 대표 12/18 10:04 봉투 보기는 봉투만 · 여는 것은 받는 분 */
-  function evOnly() { try { var e = window.LFRoute && LFRoute.ev('card'); return e ? (e.only || '') : 'xmas'; } catch (e2) { return 'xmas'; } }   /* v3.9 지금 열린 마음 카드 행사의 갈래 */
+  function evOnly() { try { var e = window.LFRoute && LFRoute.ev('card'); return e ? (e.only || '') : ''; } catch (e2) { return ''; } }   /* 열린 행사가 없을 때 「선물권은 크리스마스 그림만 돼요」가 뜨던 것(대표 12/31 17:44 화면) */   /* v3.9 지금 열린 마음 카드 행사의 갈래 */
   function gift7() { var o = null; try { o = JSON.parse(localStorage.getItem('lf_event') || 'null'); } catch (e) { } return !!(window.LFGift && LFGift.on() && (Q.get('ev') === 'gift26' || (o && o.ev === 'gift26'))); }
   function free7() { try { return !!(window.LFRoute && LFRoute.decide('card', nyArt() ? 'ny' : 'xmas').free); } catch (e) { return false; } }   /* v3.0 총괄-1219-40 D-15 12/25까지 크리스마스 무조건 무료 · 몇 번이든 — 판정은 공통 부품(lf/route.js) · 「이미 쓰셨어요」 · 무료 길의 금액 말 걷음(대표 17:19) */
   function tell() { var g = $('oG'); if (ED) { g.hidden = true; return; }   /* v5.5 이미 만든 카드 — 무료 · 값 말 없음 */ if (nyArt() && !free7()) { g.hidden = true; g.textContent = ''; return; }   /* v3.6 D-14 · routes 원칙 1 — 값은 7번 맨 끝 상자에서만(위 띠 · 그림 고르는 자리 · 6번에서 값 걷음) */ if (!free7()) { g.hidden = true; return; } g.hidden = false; g.textContent = '🎁 선물권으로 만들어요 · 무료'; } var NYN = ''; tell();
@@ -397,7 +397,7 @@
     listGo(SENT[0].c); var LN = left0(SENT[0].c);
     LFWays.mount(w, { n: LN, cid: SENT[0].c, to: R0, env: function () { return ST.pack ? envC() : null; }, edit: function () { open(ED ? '' : 'art'); },
       many: function () { cnt('many'); var ny0 = nyLook(), u0 = LF + (ny0 ? '/c/n/?' : '/c/?') + SENT[0].c;   /* v3.7 대표 16:01 OK ①② 새해 카드는 새해 미리 보기 문 */   /* v2.9 짧은 주소(마케-1219-17) */ if (/KAKAOTALK/i.test(navigator.userAgent) && LFSend.feed) { LFSend.feed({ title: '💌 마음 카드가 도착했어요', desc: T, img: LF + (ny0 ? '/card/open/og-ny.jpg?v=1' : '/card/open/og.jpg?v=1'), url: u0, b: '카드 보기' }); return; } LFSend.many(T, u0, '카드 보기'); }   /* v2.8 대표 15:43 · 15:49 — 단체로 보낼 때 그림이 따라감(카톡 안 = 그림 카드 · 그 밖 = 링크 미리 보기 그림 card/open/og.jpg) */,
-      each: function () { if (DEMO) { return; } location.href = '/card/send.html?kk=0&c=' + encodeURIComponent(SENT[0].c); },
+      each: function () { if (DEMO) { return; } location.href = '/card/send.html?kk=0' + (LN ? '&go=1' : '') + '&c=' + encodeURIComponent(SENT[0].c); },
       one: function () { cnt('one'); if (!DEMO) { LFWays.sent(SENT[0].c, R0); } if (window.CardEnv && ST.pack && !DEMO) { CardEnv.kakao(envC(), U, function () { LFSend.copy(T + '\n' + U); }, LF + '/card/og.jpg?v=1'); } else { kb.click(); } } });
     try { if (window.CardEnv && CardEnv.kakaoPrep && ST.pack && !DEMO) { CardEnv.kakaoPrep(envC()); } } catch (eP) { }   /* v3.5 총괄-1219-50 카톡 봉투 그림을 미리 올려 「한 명에게 보내기」가 누르자마자 열림 */
     d.appendChild(w); var lb = el('div', 'oMl'); lb.hidden = true; var mb = pill('내가 만든 카드 모두 보기 ›', function () { lb.hidden = !lb.hidden; if (!lb.hidden && !lb.firstChild) { cards(lb); } if (!lb.hidden) { setTimeout(function () { mb.scrollIntoView({ block: innerWidth > 760 ? 'nearest' : 'center', behavior: 'smooth' }); }, 250); } }); mb.style.width = '100%'; mb.style.marginTop = '12px'; d.appendChild(mb); d.appendChild(lb);
@@ -446,11 +446,11 @@
 
   /* ── 오른쪽 그리기 ── */
   function rows() {
-    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: an.value.trim() ? RCP().to : '', sig: named1() || (ST.hw.sig ? '서명 넣음' : ''), env: '', send: '' };
+    var V = { art: ST.cover === 'photo' ? '내 사진' : (ST.cover != null ? ART[ST.cover].n : ''), who: !an.value.trim() ? '' : newL().length ? '명단 ' + newL().length + '명' : RCP().to, sig: named1() || (ST.hw.sig ? '서명 넣음' : ''), env: '', send: '' };
     done.sig = hasSig() ? 1 : 0; pad.classList.toggle('sel', !!ST.hw.sig);
     each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s, on = k === step; r.classList.toggle('on', on); r.classList.toggle('ok', !on && !!done[k] && !!V[k]); r.querySelector('.oB').hidden = !on; var h = r.querySelector('.oH'); h.setAttribute('aria-expanded', on); h.children[1].textContent = on ? '지금 여기' : (done[k] ? V[k] : ''); h.children[2].style.visibility = (k === 'send' ? sent : done[k]) ? '' : 'hidden'; });
     $('oNow').textContent = name(step); each(one.querySelectorAll('.oSeg i'), function (e, i) { var sk = S[i][0]; e.className = sk === step || (sk === 'env' && step === 'send') ? 'c' : done[sk] ? 'd' : ''; });
-    each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === i); });
+    each(wc.children, function (b, i) { b.classList.toggle('sel', ST.whoI === (i === 2 ? WHO1.length - 1 : i)); });
     again.hidden = !opened; each(one.querySelectorAll('.oS'), function (r) { var k = r.dataset.s; r.hidden = !(k === step || (done[k] && k !== 'send' && (k !== 'env' || (ED && !step)))); }); if (ED) { $('oOld').hidden = !!step; } nexts(); look.hidden = opened; extras();
     $('oE').classList.toggle('ch', step === 'env');
     $('oE').querySelector('.oh').textContent = '';
@@ -508,7 +508,7 @@
     if (ST.cover == null) { ST.cover = GRP[NYF ? artG : 0][1][0]; if (NYF) { try { autoShape(); } catch (eN) { } } }   /* v3.7 ⑤ 12/26부터 첫 그림도 새해 그림 */
     try { autoShape(); } catch (eA) { }   /* v2.6 ?art= 로 새해 그림을 들고 오면 인사말도 새해 말로(전에는 크리스마스 말이 남음) */
     var oc0 = Q.get('occ'); if (oc0 && OCC[oc0]) { ST.occ = oc0; try { autoShape(); nyPack(); } catch (eO) { } }   /* v4.4 */
-    window.cur = 2; mode('group'); pick(0); open(a && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
+    window.cur = 2; mode('group'); pick(0); var n8 = box()['new'], i8 = n8 && newL().length ? { 0: 0, 1: 1, 5: 2 }[n8.who] : null; if (i8 != null) { wc.children[i8].onclick(); } open(a && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
   }
   /* v5.5 카드 수정하기 — make-edit.js 가 저장된 카드를 채운 뒤 부름 · 받는 분 · 인사말 · 서명 · 봉투 · 사진은 저장한 그대로 */
   window.LFOne = {
@@ -528,8 +528,8 @@
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
         if (PD0) { start(); return; }   /* v4.3 결제가 먼저 끝나 보내기 단추가 이미 준비됨 */
-        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy)) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
-        try { draftApply(o); mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
+        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy && KX[Q.get('art')] !== o.ST.cover)) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
+        try { draftApply(o); var d0 = new Date(); if (/^\d{4}년 \d+월 \d+일$/.test($('dt').value)) { $('dt').value = d0.getFullYear() + '년 ' + (d0.getMonth() + 1) + '월 ' + d0.getDate() + '일'; } mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : ({ send: 'env', biz: 'env', msg: 'who' }[o.step] || o.step || 'art'));   /* v5.0 일곱 칸 때 만들던 카드도 이어짐 */
         if (!busy && Q.get('ev') === 'gift26') { ask(); }
         else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }

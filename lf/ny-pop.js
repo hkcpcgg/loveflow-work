@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.2 · 261231 · 2번 상품창 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
+/* ★ 현재 버전 ▶ lf/ny-pop.js · v1.3 · 261231 · 2번 상품창 · 영상 창의 「새해 카드 만들기」가 테마 고르는 화면으로(밖에 내는 링크와 같은 화면 · 대표 17:44) · 무료 길은 안 바꿈 · (이전) v1.2 · 처음 뜨는 작은 창을 새해 인사 영상으로(누르면 그 자리에서 재생) · 다복 만드는 법은 닫은 뒤 맨 위 띠에서 그대로 열림 · [무손] 그 밖 v1.1 전부
    (이전) v1.1 · 261229 · 차례 번호를 뺌(만들기가 네 칸으로 바뀌어도 맞게 · 상품-1229-04 ⑬) · 0번 총괄창 · 메인에 걸기(마케-1228-23 · 26 · 운영-1228-18 ②) · 시안에서 바꾼 것 셋: 봉투 부품 번호 3.19 · 띠 꼬리표 popband · 휴대폰 뒤로 가기는 창만 닫음 · 메인은 결제 길(길 표 10줄)
    (이전) 시안 v0.1 · 261228 · 6번 마케창 · [대표 12/28 18:29 「크리스마스에 메인에 걸었던 것 · 거기서 부품 떼다가」] lf/xmas-pop.js v0.9 의 틀과 부품 그대로 · 새해 옷(청사초롱 밤 · 떡국 그림 · 비단 구름 봉투 · 붉은 양 우표) · 다복 새해 카드 만드는 차례 일곱 · 전화 거는 장면 뺌 · 예약하기 · 무료 · 선물 글자 없음 · 1월 16일 0시에 꺼짐 · ?nypop=1 시험 */
 (function () {
@@ -273,7 +273,7 @@
     m.className = 'v';
     m.innerHTML = '<div class="hd"><span>사랑흐름 새해 인사</span><button type="button" aria-label="닫기">✕</button></div>'
       + '<button type="button" class="bd" aria-label="새해 인사 영상 보기 30초"><img src="/card/video/ny-name.jpg?v=1" alt="소중한 한 분 한 분께 새해 인사를 보내세요"><i>▶ 영상 보기 30초</i></button>'
-      + '<a class="mk" href="' + MAKE.replace('pop', 'popvideo') + '">새해 카드 만들기 ›</a>'
+      + '<a class="mk" href="/newyear/?from=popvideo">새해 카드 만들기 ›</a>'
       + '<div class="ft"><button type="button" class="td">오늘 하루 보지 않기</button><button type="button" class="cl">닫기</button></div>';
     var dm = document.createElement('div'); dm.id = 'lfxpDim'; document.body.appendChild(dm);
     document.body.appendChild(m);

@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/sender.js · v1.3 · 261231 · 2번 상품창 · only 를 주면 명단만 넣는 화면(카드 만들기 2번에서 엶 · 대표 12/31 17:07) · (이전) v1.2 · 다른 사이트에서 불러도 명단 양식 주소가 맞음(우리-1231-08 ④) · (이전) v1.1 · 문자와 링크로 보내는 분은 봉투 그림을 미리 안 올림(총괄-1231-26 ④) · (이전) v1 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
+/* ★ 현재 버전 ▶ card/sender.js · v1.3 · 261231 · 2번 상품창 · go 를 주면 첫 분부터 바로 · only 를 주면 명단만 넣는 화면(카드 만들기 2번에서 엶 · 대표 12/31 17:07) · (이전) v1.2 · 다른 사이트에서 불러도 명단 양식 주소가 맞음(우리-1231-08 ④) · (이전) v1.1 · 문자와 링크로 보내는 분은 봉투 그림을 미리 안 올림(총괄-1231-26 ④) · (이전) v1 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
    명단(적기 · 붙여 넣기 · 엑셀) › 이름 · 호칭 수정 · 같은 이름 · 가나다순 › 10명씩 한 분씩 보내기 › 보낸 분과 남은 분
    명단 · 번호 · 결과는 이 휴대폰에만(localStorage) · 우리 서버에 안 보냄 · 카카오톡과 문자는 보내는 분이 한 분씩 누름(한꺼번에 보내는 것이 아님) · 도착은 알 수 없음
    앞에 부를 것: /card/list.js(받는 분 말 · 명단 읽기) · uriyagi card/env.js(봉투) · /lf/send.js(문자 첫마디를 쓸 때)
@@ -127,7 +127,7 @@ window.addEventListener('resize',fit);setTimeout(fit,600);setTimeout(fit,2000);
 /* 시작: 적어 둔 명단이 있으면 그 자리부터 */
 var o0=all()[O.id];L=o0&&Array.isArray(o0.L)?o0.L.map(full):[];if(o0&&o0.s)HOW=o0.s;
 if(!L.length)(O.first||[]).forEach(function(t){t=to(String(t));if(okn(t))L.push(full({t:t,p:'',w:'',at:0}))});
-if(!O.only&&nsent()&&cur()>=0)pg=3;draw();
+if(!O.only&&(nsent()||O.go)&&cur()>=0)pg=3;draw();
 return {draw:draw}}
 /* 시작하지 못할 때 한 화면(카드를 못 찾음 등) */
 function stop(t,h,b){ready();document.getElementById('w').innerHTML='<div class="sp"></div><p class="q">'+t+'</p><div class="sp"></div><a class="sub" href="'+h+'">'+b+'</a>'}
