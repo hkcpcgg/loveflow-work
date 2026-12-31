@@ -502,13 +502,15 @@
   var KT = 0, NO = false;
   function keep() { if (NO || sent || ED) { return; } clearTimeout(KT); KT = setTimeout(function () { if (!done.art) { return; } var o = { at: Date.now(), ST: ST, LIST: LIST, MX: MX, msg: $('msg').value, from: $('from').value, dt: $('dt').value, all: an.value, done: done, step: step, gk: gk, gi: gi, auto: auto }; idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); } catch (e) { } } }); }, 500); }
   function wipe() { NO = true; clearTimeout(KT); if (ED) { return; } if (!sent && !(window.SENT && SENT.length)) { try { var a9 = box(); delete a9['new']; localStorage.setItem('lfSend', JSON.stringify(a9)); } catch (e9) { } }   /* v5.5 수정하는 동안 따로 만들던 카드를 지우지 않음 */ idb(function (db) { if (db) { try { db.transaction('d', 'readwrite').objectStore('d')['delete']('one'); } catch (e) { } } }); }
+  /* 새해 그림 화면에서 고른 내 사진(이 창 안에서만 건너옴) */
+  var myP = ''; try { if (Q.get('my')) { myP = sessionStorage.getItem('lfMyPhoto') || ''; sessionStorage.removeItem('lfMyPhoto'); } } catch (eM) { }
   function start() {
     if (sent || (window.SENT && SENT.length && $('sendp').classList.contains('on'))) { sent = true; done.env = 1; window.cur = 2; mode('group'); open('send'); try { share(); } catch (eS) { } return; }   /* v4.1 결제를 마치고 돌아온 분 — 보내기 단추가 이미 준비됐으면 1번으로 되돌리지 않음(뜨는 차례에 따라 1번으로 가 버리던 것) */
     var a = Q.get('art'); if (a && KX[a] != null) { ST.cover = KX[a]; done.art = 1; artIn = true; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); }
     if (ST.cover == null) { ST.cover = GRP[NYF ? artG : 0][1][0]; if (NYF) { try { autoShape(); } catch (eN) { } } }   /* v3.7 ⑤ 12/26부터 첫 그림도 새해 그림 */
     try { autoShape(); } catch (eA) { }   /* v2.6 ?art= 로 새해 그림을 들고 오면 인사말도 새해 말로(전에는 크리스마스 말이 남음) */
     var oc0 = Q.get('occ'); if (oc0 && OCC[oc0]) { ST.occ = oc0; try { autoShape(); nyPack(); } catch (eO) { } }   /* v4.4 */
-    window.cur = 2; mode('group'); pick(0); var n8 = box()['new'], i8 = n8 && newL().length ? { 0: 0, 1: 1, 5: 2 }[n8.who] : null; if (i8 != null) { wc.children[i8].onclick(); } open(a && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
+    window.cur = 2; mode('group'); pick(0); var n8 = box()['new'], i8 = n8 && newL().length ? { 0: 0, 1: 1, 5: 2 }[n8.who] : null; if (i8 != null) { wc.children[i8].onclick(); } if (myP) { MX.photo = myP; ST.cover = 'photo'; done.art = 1; try { tick(); paintCover(); } catch (eP) { } } open((a || myP) && done.art ? 'who' : 'art'); window.scrollTo(0, 0);
   }
   /* v5.5 카드 수정하기 — make-edit.js 가 저장된 카드를 채운 뒤 부름 · 받는 분 · 인사말 · 서명 · 봉투 · 사진은 저장한 그대로 */
   window.LFOne = {
@@ -528,11 +530,11 @@
       if (!db) { start(); return; }
       try { var q = db.transaction('d').objectStore('d').get('one'); q.onerror = start; q.onsuccess = function () {
         if (PD0) { start(); return; }   /* v4.3 결제가 먼저 끝나 보내기 단추가 이미 준비됨 */
-        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || (Q.get('art') && !busy && KX[Q.get('art')] !== o.ST.cover)) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
+        var o = q.result; if (!o || !o.ST || Date.now() - o.at > 14 * 864e5 || ((Q.get('art') || myP) && !busy && (myP || KX[Q.get('art')] !== o.ST.cover))) { start(); var nx = false; try { nx = sessionStorage.getItem('lfAskNo') === '1'; sessionStorage.removeItem('lfAskNo'); } catch (eN) { } if (!busy && !nx && Q.get('ev') === 'gift26' && mine0()) { ask(1); } return; }   /* v3.1 「새로 만들어 보내기」를 누르고 새로 열리면 한 번 더 묻지 않음 */
         try { draftApply(o); var d0 = new Date(); if (/^\d{4}년 \d+월 \d+일$/.test($('dt').value)) { $('dt').value = d0.getFullYear() + '년 ' + (d0.getMonth() + 1) + '월 ' + d0.getDate() + '일'; } mode('group'); done = o.done || {}; gk = o.gk || gk; gi = o.gi || 0; auto = o.auto || ''; GRP.forEach(function (g, i) { if (g[1].indexOf(ST.cover) >= 0) { artG = i; } }); } catch (e) { start(); return; }
         window.cur = 2; open(busy || sent ? (sent ? 'send' : 'env') : ({ send: 'env', biz: 'env', msg: 'who' }[o.step] || o.step || 'art'));   /* v5.0 일곱 칸 때 만들던 카드도 이어짐 */
         if (!busy && Q.get('ev') === 'gift26') { ask(); }
-        else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
+        else if (!busy) { var w = el('div', 'oOld', '<span>만들던 카드를 이어서 만들어요</span>'), n = el('button', 'oP', '새로 만들기'); n.type = 'button'; n.onclick = function () { wipe(); setTimeout(function () { location.href = NYF && Date.now() < Date.UTC(2027, 0, 15, 15) ? '/newyear/' : location.pathname + '?one=1'; }, 200); }; w.appendChild(n); $('oOld').appendChild(w); }
       }; } catch (e) { start(); }
     });
   }
