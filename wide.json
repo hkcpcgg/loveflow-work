@@ -1,758 +1,208 @@
 {
- "by": "0",
- "no": "총괄-1230-16",
- "list": "0ef7362b9b7c08a4",
- "seal": "a2902a9cc54fc060",
+ "by": "6",
+ "no": "",
+ "list": "5fa04ac73b67a8f2",
+ "seal": "9da1ff1241fff8f5",
  "ways": {
-  "길 못 찾음 nori/src/gift.js": {
-   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/gift.js, nori/src/nav.js",
-   "result": "ok",
-   "saw": "놀이판을 짓는 원본 · 다이빙 이름과 두 글자 기록이 nori/index.html 과 같음"
-  },
-  "길 못 찾음 nori/src/nav.js": {
-   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/gift.js, nori/src/nav.js",
-   "result": "ok",
-   "saw": "놀이판을 짓는 원본 · 지은 결과인 card.js 를 화면에서 봄"
-  },
-  "길 못 찾음 sitemap.xml": {
-   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: sitemap.xml",
-   "result": "ok",
-   "saw": "다이빙 주소 한 건이 늘어난 것뿐"
-  },
   "들어오는 길 card/make.html?art=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?biz=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?cpay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?demo=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?draft=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?edit=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "수정이 네 칸으로 열림 · 받는 분과 인사말과 서명이 저장한 그대로 · 고쳐 저장됨"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?ev=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?gfail=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?gk=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?gno=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?name=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?occ=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?one=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?orderId=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?pay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?q=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?resume=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?way=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 card/make.html?wz=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리마다 열어 봄 · 오류 0 · 넘침 0 · 여는 화면은 전과 같음"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 nori/index.html?c=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "이 꼬리로 열어 오류 0 · 넘침 0"
+   "result": "",
+   "saw": ""
   },
   "들어오는 길 nori/index.html?edu=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "이 꼬리로 열어 오류 0 · 넘침 0"
+   "result": "",
+   "saw": ""
   },
-  "들어오는 길 nori/play/bike/index.html?c=": {
+  "들어오는 길 poster/make.html?cpay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
+   "result": "",
+   "saw": ""
   },
-  "들어오는 길 nori/play/biseok/index.html?c=": {
+  "들어오는 길 poster/make.html?p=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
+   "result": "",
+   "saw": ""
   },
-  "들어오는 길 nori/play/board/index.html?c=": {
+  "들어오는 길 poster/make.html?pay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/bob/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/coaster/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/disc/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/dive/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/flume/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/jachi/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/jjim/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/kite/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/neol/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/pipe/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/plane/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/rope/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/ski/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/skip/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/slalom/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/sled/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/srace/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/swing/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/top/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/tower/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/tramp/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/ttang/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/vault/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "들어오는 길 nori/play/viking/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "none",
-   "saw": "꼬리를 읽는 곳은 안 고침 · c 꼬리로 열어 오류 0 · 넘침 0"
-  },
-  "안 고친 짝 card/art.js": {
-   "why": "card/make-edit.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "그림 목록은 그대로 · 갈래만 만들기 화면에서 옮김"
-  },
-  "안 고친 짝 card/env-sign.js": {
-   "why": "card/make-edit.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "서명 그리는 부품 · 수정에서 저장된 서명을 그대로 씀"
-  },
-  "안 고친 짝 card/howto.js": {
-   "why": "card/make-wiz.js 와 같은 화면(card/home.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "영상 창 부품 · 수정 화면과 상관없음"
-  },
-  "안 고친 짝 card/icons.js": {
-   "why": "card/make-edit.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "버튼 그림 부품 · 수정 화면에서도 전화 버튼이 그대로 나옴"
-  },
-  "안 고친 짝 card/pack.js": {
-   "why": "card/make-edit.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "봉투 부품 · 고쳐 저장한 뒤에도 봉투와 명함 번호가 그대로 남음"
-  },
-  "안 고친 짝 nori/count.js": {
-   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "방문 세기 부품 · 놀이 이름을 안 씀"
-  },
-  "안 고친 짝 nori/play/bike/engine.js": {
-   "why": "nori/play/bike/index.html 와 같은 화면(nori/play/bike/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "산길 자전거 움직임은 안 바뀜 · 둥근 네모 8곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/board/engine.js": {
-   "why": "nori/play/board/index.html 와 같은 화면(nori/play/board/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "스노보드 하늘 돌기 움직임은 안 바뀜 · 둥근 네모 6곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/bob/engine.js": {
-   "why": "nori/play/bob/index.html 와 같은 화면(nori/play/bob/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "봅슬레이 움직임은 안 바뀜 · 둥근 네모 16곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/coaster/engine.js": {
-   "why": "nori/play/coaster/index.html 와 같은 화면(nori/play/coaster/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "청룡열차 움직임은 안 바뀜 · 둥근 네모 3곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/flume/engine.js": {
-   "why": "nori/play/flume/index.html 와 같은 화면(nori/play/flume/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "통나무배 움직임은 안 바뀜 · 둥근 네모 1곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/kite/engine.js": {
-   "why": "nori/play/kite/index.html 와 같은 화면(nori/play/kite/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "박힌 「다복이」는 앞부터 있던 것 · 3번이 다음 가지에서 고침"
-  },
-  "안 고친 짝 nori/play/neol/engine.js": {
-   "why": "nori/play/neol/index.html 와 같은 화면(nori/play/neol/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "널뛰기 움직임은 안 바뀜 · 둥근 네모 18곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/pipe/engine.js": {
-   "why": "nori/play/pipe/index.html 와 같은 화면(nori/play/pipe/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "하프파이프 움직임은 안 바뀜 · 둥근 네모 14곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/rope/engine.js": {
-   "why": "nori/play/rope/index.html 와 같은 화면(nori/play/rope/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "긴 줄넘기 움직임은 안 바뀜 · 둥근 네모 12곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/ski/engine.js": {
-   "why": "nori/play/ski/index.html 와 같은 화면(nori/play/ski/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "스키 점프 움직임은 안 바뀜 · 둥근 네모 16곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/slalom/engine.js": {
-   "why": "nori/play/slalom/index.html 와 같은 화면(nori/play/slalom/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "스키 활강 움직임은 안 바뀜 · 둥근 네모 14곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/sled/engine.js": {
-   "why": "nori/play/sled/index.html 와 같은 화면(nori/play/sled/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "눈썰매 언덕 움직임은 안 바뀜 · 둥근 네모 23곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/srace/engine.js": {
-   "why": "nori/play/srace/index.html 와 같은 화면(nori/play/srace/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "눈썰매 경주 움직임은 안 바뀜 · 둥근 네모 13곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/swing/engine.js": {
-   "why": "nori/play/swing/index.html 와 같은 화면(nori/play/swing/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "그네 방울 차기 움직임은 안 바뀜 · 둥근 네모 11곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/tower/engine.js": {
-   "why": "nori/play/tower/index.html 와 같은 화면(nori/play/tower/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "박힌 「다복이」는 앞부터 있던 것 · 3번이 다음 가지에서 고침"
-  },
-  "안 고친 짝 nori/play/tramp/engine.js": {
-   "why": "nori/play/tramp/index.html 와 같은 화면(nori/play/tramp/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "트램펄린 움직임은 안 바뀜 · 둥근 네모 17곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/vault/engine.js": {
-   "why": "nori/play/vault/index.html 와 같은 화면(nori/play/vault/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "뜀틀 넘기 움직임은 안 바뀜 · 둥근 네모 23곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "안 고친 짝 nori/play/viking/engine.js": {
-   "why": "nori/play/viking/index.html 와 같은 화면(nori/play/viking/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "none",
-   "saw": "바이킹 움직임은 안 바뀜 · 둥근 네모 2곳은 화면 파일에 넣은 대신 그리기로 해결 · 오류 0"
-  },
-  "여는 곳 card/make.html": {
-   "why": "이 화면으로 잇는 파일 23개: card/art.js, card/christmas/index.html, card/home.html, card/howto/index.html, card/index.html, card/make-edit.js, card/make-one.js, card/make-wiz.js",
-   "result": "none",
-   "saw": "주소는 그대로 · 내 카드의 수정이 여는 edit 꼬리로 열어 봄"
-  },
-  "여는 곳 nori/all/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/about/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 전체 보기를 바로 열어 봄"
-  },
-  "여는 곳 nori/index.html": {
-   "why": "이 화면으로 잇는 파일 60개: index.html, lf-foot.js, lf/frame.js, lf/products.js, lf/svc-strip.js, memoir/ask.html, mine/index.html, nori/about/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판 첫 화면을 바로 열어 봄"
-  },
-  "여는 곳 nori/play/bike/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/biseok/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/board/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/bob/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/coaster/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/disc/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/dive/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/flume/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/jachi/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/jjim/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/kite/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/neol/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/pipe/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/plane/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/rope/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/ski/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/skip/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/slalom/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/sled/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/srace/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/swing/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/top/index.html": {
-   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/tower/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/tramp/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/ttang/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/vault/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
-  },
-  "여는 곳 nori/play/viking/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
-   "result": "none",
-   "saw": "주소 그대로 · 놀이판에서 눌러 열리는 것을 봄"
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 lf-foot.js": {
+   "why": "trust.html 와 같은 화면(trust.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 trust.html": {
+   "why": "이 화면으로 잇는 파일 17개: apply.html, enter.html, find/index.html, hanmadi/index.html, kit/qr.html, letter/index.html, lf-foot.js, lf/pass.js",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf/biz.js": {
+   "why": "lf/biz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
   },
   "우리 이야기 lf/intro.js": {
-   "why": "card/make-wiz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "none",
-   "saw": "파일 이름을 설명 글에서만 부름 · 실제로 불러 쓰지 않음"
+   "why": "lf/biz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
   },
   "조건 두 번째로 열 때": {
    "why": "처음과 다르게 보이거나 비지 않나",
-   "result": "ok",
-   "saw": "모든 주소를 같은 창에서 두 번씩 열어 오류 0"
+   "result": "",
+   "saw": ""
   },
   "조건 철이나 행사가 끝난 뒤": {
    "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
-   "result": "ok",
-   "saw": "놀이는 2월 20일, 카드는 1월 20일로 맞춰 열어 오류 0 · 저장된 카드는 그때도 수정됨"
+   "result": "",
+   "saw": ""
   },
   "조건 카카오톡 안에서 열 때": {
    "why": "손님 대부분이 이 길로 옴",
-   "result": "ok",
-   "saw": "놀이 58주소와 카드 만들기 25주소를 카카오톡 이름으로 열어 오류 0"
-  },
-  "함께 고친 짝 card/make-edit.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "저장된 카드를 불러와 네 칸에 채움 · 다른 기기 카드는 새로 만들기로 넘어감"
-  },
-  "함께 고친 짝 card/make-one.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "네 칸에서 인사말을 고쳐 저장하면 같은 카드 번호로 한 번만 저장됨"
-  },
-  "함께 고친 짝 card/make-wiz.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "옛 화면은 결제만 남은 카드와 biz 꼬리에서 그대로 열림 · 오류 0"
-  },
-  "함께 고친 짝 nori/play/dive/engine.js": {
-   "why": "같은 화면(nori/play/dive/index.html)이 씀 · 같은 뜻으로 고쳤는지",
-   "result": "ok",
-   "saw": "다이빙 놀이 본체 · 따로 열 때와 놀이판 안에서 열 때 오류 0"
+   "result": "",
+   "saw": ""
   },
   "화면 card/home.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "카드 홈을 네 가지로 열어 오류 0 · 이 파일을 실제로 부르지는 않음"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 card/make.html": {
-   "why": "card/make-edit.js 를 씀",
-   "result": "ok",
-   "saw": "꼬리 스물넷 × 카카오톡과 1월 20일 × 두 번 열어 오류 0 · 수정 화면에 값과 무료 글 없음"
-  },
-  "화면 card/photo/index.html": {
-   "why": "card/photo/index.html 를 고침",
-   "result": "ok",
-   "saw": "만드는 차례가 실제 화면과 같은 네 칸 · 360과 1100에서 넘침 0 · 1월 20일에도 같음"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 lf/intro-demo/nori.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "입구 시연 화면을 열어 오류 0 · 옆 넘침 0"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 nori/about/index.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "놀이 소개 화면을 카카오톡 이름으로도 열어 오류 0"
-  },
-  "화면 nori/all/index.html": {
-   "why": "nori/all/index.html 를 고침",
-   "result": "ok",
-   "saw": "놀이공원 장에 다이빙이 있음 · 360 넘침 0"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 nori/index.html": {
-   "why": "nori/index.html 를 고침",
-   "result": "ok",
-   "saw": "놀이판에서 놀이 27을 하나씩 눌러 모두 열림 · 오류 0"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 nori/lab/about/index.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "놀이 시험판 소개 화면을 열어 오류 0 · 글 그대로"
-  },
-  "화면 nori/play/bike/index.html": {
-   "why": "nori/play/bike/index.html 를 고침",
-   "result": "ok",
-   "saw": "산길 자전거 · 「다복과 겨루기」와 왼쪽 · 오른쪽 · 페달 누르고 있기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/biseok/index.html": {
-   "why": "nori/play/biseok/index.html 를 고침",
-   "result": "ok",
-   "saw": "비석치기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/board/index.html": {
-   "why": "nori/play/board/index.html 를 고침",
-   "result": "ok",
-   "saw": "스노보드 하늘 돌기 · 「다복과 겨루기」와 점프대 끝에서 누르고 있기 손을 떼면 바르게 서요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/bob/index.html": {
-   "why": "nori/play/bob/index.html 를 고침",
-   "result": "ok",
-   "saw": "봅슬레이 · 「다복과 겨루기」와 왼쪽 타면 누르기 오른쪽 타면 누르기 · 속도 누르고 있기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/coaster/index.html": {
-   "why": "nori/play/coaster/index.html 를 고침",
-   "result": "ok",
-   "saw": "청룡열차 · 「다복과 겨루기」와 왼쪽 굽은 길에서 오른쪽 굽은 길에서 · 만세 잠깐 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/disc/index.html": {
-   "why": "nori/play/disc/index.html 를 고침",
-   "result": "ok",
-   "saw": "원반 던지기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/dive/index.html": {
-   "why": "nori/play/dive/dive.jpg 를 씀",
-   "result": "ok",
-   "saw": "다이빙 · 「다복과 겨루기」와 뒤로 돌기 · 앞으로 돌기 · 구르기 겹칠 때 누르기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/flume/index.html": {
-   "why": "nori/play/flume/index.html 를 고침",
-   "result": "ok",
-   "saw": "통나무배 · 「다복과 겨루기」와 왼쪽 · 오른쪽 · 속도 누르고 있기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/jachi/index.html": {
-   "why": "nori/play/jachi/index.html 를 고침",
-   "result": "ok",
-   "saw": "자치기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/jjim/index.html": {
-   "why": "nori/play/jjim/index.html 를 고침",
-   "result": "ok",
-   "saw": "찜뽕 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/kite/index.html": {
-   "why": "nori/play/kite/index.html 를 고침",
-   "result": "ok",
-   "saw": "연날리기 · 「다복과 겨루기」와 친구와 폰 하나로 왼쪽 오른쪽 · 풀기 누르면 높이 올라가요 · 감기 누르면 연이 달려가요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/neol/index.html": {
-   "why": "nori/play/neol/index.html 를 고침",
-   "result": "ok",
-   "saw": "널뛰기 · 「다복과 겨루기」와 뛰기 널에 내려앉을 때 · 돌기 3m 넘게 뜨면 켜져요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/pipe/index.html": {
-   "why": "nori/play/pipe/index.html 를 고침",
-   "result": "ok",
-   "saw": "하프파이프 · 「다복과 겨루기」와 여기를 누르세요 누르고 있다가 손 떼기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/plane/index.html": {
-   "why": "nori/play/plane/index.html 를 고침",
-   "result": "ok",
-   "saw": "종이비행기 날리기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/rope/index.html": {
-   "why": "nori/play/rope/index.html 를 고침",
-   "result": "ok",
-   "saw": "긴 줄넘기 · 「다복과 겨루기」와 뛰기 줄이 발밑에 올 때 · 돌기 5번 넘으면 켜져요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/ski/index.html": {
-   "why": "nori/play/ski/index.html 를 고침",
-   "result": "ok",
-   "saw": "스키 점프 · 「다복과 겨루기」와 점프대 끝에서 누르고 있기 땅에 닿기 전에 손 떼기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/skip/index.html": {
-   "why": "nori/play/skip/index.html 를 고침",
-   "result": "ok",
-   "saw": "물수제비 뜨기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/slalom/index.html": {
-   "why": "nori/play/slalom/index.html 를 고침",
-   "result": "ok",
-   "saw": "스키 활강 · 「다복과 겨루기」와 왼쪽 타면 누르기 오른쪽 타면 누르기 · 속도 곧 출발 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/sled/index.html": {
-   "why": "nori/play/sled/index.html 를 고침",
-   "result": "ok",
-   "saw": "눈썰매 언덕 · 「다복과 겨루기」와 속도 누르고 있기 · 돌기 하늘에 뜨면 켜져요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/srace/index.html": {
-   "why": "nori/play/srace/index.html 를 고침",
-   "result": "ok",
-   "saw": "눈썰매 경주 · 「다복과 겨루기」와 왼쪽 타면 누르기 오른쪽 타면 누르기 · 속도 곧 출발 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/swing/index.html": {
-   "why": "nori/play/swing/index.html 를 고침",
-   "result": "ok",
-   "saw": "그네 방울 차기 · 「다복과 겨루기」와 구르기 맨 아래를 지날 때 · 차기 방울에 닿을 때 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/top/index.html": {
-   "why": "nori/play/top/index.html 를 고침",
-   "result": "ok",
-   "saw": "팽이치기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/tower/index.html": {
-   "why": "nori/play/tower/index.html 를 고침",
-   "result": "ok",
-   "saw": "나무 탑 뽑기 · 「다복과 겨루기」와 왼쪽으로 돌리기 · 오른쪽으로 돌리기 · 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/tramp/index.html": {
-   "why": "nori/play/tramp/index.html 를 고침",
-   "result": "ok",
-   "saw": "트램펄린 · 「다복과 겨루기」와 뛰기 판에 닿을 때 · 돌기 3m 넘게 뜨면 켜져요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/ttang/index.html": {
-   "why": "nori/play/ttang/index.html 를 고침",
-   "result": "ok",
-   "saw": "땅따먹기 · 「다복 사장님과 겨루기」와 친구와 폰 하나로 번갈아 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/vault/index.html": {
-   "why": "nori/play/vault/index.html 를 고침",
-   "result": "ok",
-   "saw": "뜀틀 넘기 · 「다복과 겨루기」와 뛰기 구름판에서 · 돌기 뜀틀 넘으면 켜져요 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/play/viking/index.html": {
-   "why": "nori/play/viking/index.html 를 고침",
-   "result": "ok",
-   "saw": "바이킹 · 「다복과 겨루기」와 밀기 내려갈 때 누르기 · 만세 꼭대기에서 누르기 버튼이 보임 · 겨루기를 눌러 오류 0 · 넘침 0"
-  },
-  "화면 nori/src/proto/plan.html": {
-   "why": "nori/src/build017.py 를 씀",
-   "result": "none",
-   "saw": "짓는 원본 옆의 시안 · 손님 화면 아님"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
   },
   "화면 poster/home.html": {
-   "why": "card/make-wiz.js 를 씀",
-   "result": "ok",
-   "saw": "홍보 페이지 입구를 열어 오류 0 · 넘침 0"
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 poster/make.html": {
+   "why": "lf/biz.js 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 trust.html": {
+   "why": "trust.html 를 고침",
+   "result": "",
+   "saw": ""
   }
  }
 }
