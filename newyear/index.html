@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
 h1,h2{font-family:'Noto Serif KR',serif;color:var(--navy);line-height:1.3;margin:0}h2{font-size:26px}
 .w,main section{max-width:1180px;margin:0 auto;padding:0 16px}main section{padding-top:30px}[hidden]{display:none!important}
-.hero{background:var(--navy);color:#fff}.hero .w{padding-top:14px;padding-bottom:14px;text-align:center}.hero h1{color:#fff;font-size:clamp(23px,5vw,34px)}.hero p{margin:4px 0 0;font-size:clamp(14.5px,4.2vw,17px);line-height:1.45}.hero b{color:#F0C96A;margin-left:8px;white-space:nowrap}
+.hero{background:var(--navy);color:#fff}.hero .w{padding-top:14px;padding-bottom:14px;text-align:center}.hero h1{color:#fff;font-size:clamp(23px,5vw,34px)}
 .ths{max-width:1180px;margin:0 auto;padding:14px 12px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;grid-auto-flow:row dense}.ths section,.ths h2{display:contents}
 .tm{display:block;position:relative;padding:0;border:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 5px rgba(60,40,20,.25);cursor:pointer;font:700 16px/1.3 'Noto Sans KR',sans-serif;color:var(--navy);scroll-margin-top:64px}.tm img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 72%}.tm b{display:block;padding:7px 2px 8px}.tm small{display:block;font-size:14px;font-weight:500;color:var(--sub)}.tm[aria-expanded=true]{outline:4px solid var(--gold)}.tm[aria-expanded=true] b{background:var(--navy);color:#fff}.tm[aria-expanded=true] small{color:#fff}
 .g{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;padding:12px;border-radius:14px;background:#F3EADB}
@@ -22,7 +22,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 @media(max-width:640px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px}.mk span{padding:2px 14px;bottom:7px}#words{padding:18px 12px 30px}}@media(min-width:900px){.ths{grid-template-columns:repeat(9,minmax(0,1fr))}.tm b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}try{if(localStorage.getItem('lf_me')==='1'||navigator.webdriver){gtag('set',{traffic_type:'internal'});}}catch(e){} gtag('js',new Date());gtag('config','G-DWCSSE71NS',{page_location:location.origin+location.pathname,page_referrer:String(document.referrer||'').split('?')[0]});gtag('event','lf_go',{item:'newyear',from:(location.search.match(/[?&]from=([a-z0-9_]+)/i)||[])[1]||'direct'});</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-DWCSSE71NS"></script></head><body data-lf-title="새해 카드 이미지">
-<div class="hero"><div class="w"><h1>카드 그림을 선택하세요</h1><p>누르면 그림이 펼쳐져요<b id="fr" hidden>1월 15일까지 무료</b></p></div></div>
+<div class="hero"><div class="w"><h1>카드 그림을 선택하세요</h1></div></div>
 <main><div class="ths"><section id="sunrise"><h2><button type="button" class="tm" aria-expanded="false" aria-controls="g-sunrise"><img src="img/사랑흐름-새해카드-이미지-바닷가-바위에서-해돋이를-바라보는-아이와-강아지.jpg" width="600" height="900" alt=""><b>해돋이<small>4장</small></b></button></h2><div class="g" id="g-sunrise" hidden><a class="mk" href="/card/make.html?one=1&amp;art=pn45"><img src="img/사랑흐름-새해카드-이미지-바닷가-바위에서-해돋이를-바라보는-아이와-강아지.jpg" width="600" height="900" alt="바닷가 바위에서 해돋이를 바라보는 아이와 강아지 · 새해 카드 이미지"><span>선택</span></a>
 <a class="mk" href="/card/make.html?one=1&amp;art=pn46"><img src="img/사랑흐름-새해카드-이미지-연을-날리며-해돋이를-보는-남매와-강아지.jpg" width="600" height="900" alt="2027 연을 날리며 해돋이를 보는 남매와 강아지 · 새해 카드 이미지"><span>선택</span></a>
 <a class="mk" href="/card/make.html?one=1&amp;art=pn47"><img src="img/사랑흐름-새해카드-이미지-눈-덮인-산-위로-떠오르는-해를-바라보는-아이와-강아지.jpg" width="600" height="900" alt="눈 덮인 산 위로 떠오르는 해를 바라보는 아이와 강아지 · 새해 카드 이미지" loading="lazy"><span>선택</span></a>
@@ -116,7 +116,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 /* v1.3 선물 주소(?ev=gift26) · 대표가 올린 글의 꼬리표(?from=…)로 온 분에게만 선물 표시를 이어 줌 · 그냥 온 분은 카드 만들기만 */
 let gift=/[?&]ev=gift26\b|[?&]from=(fb|band|kakao|kprof|blog|bl|insta|ig|qr|gift)\b/.test(location.search);try{if(gift){sessionStorage.setItem('lf_ev','gift26')}else{gift=sessionStorage.getItem('lf_ev')==='gift26'}}catch(e){}
 if(gift){document.querySelectorAll('a.mk').forEach(a=>{a.href=a.getAttribute('href').replace('?one=1','?ev=gift26&one=1')})}
-const fr=document.getElementById('fr'),over=()=>{fr.hidden=!gift||Date.now()>=Date.UTC(2027,0,15,15)};over();setInterval(over,30000);
 /* v2.0 테마를 누르면 그 테마 그림만 펼쳐짐 · 다시 누르면 접힘 · 하나만 열림 */
 const T=[...document.querySelectorAll('.tm')],op=(b,on)=>{b.setAttribute('aria-expanded',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on};
 T.forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-expanded')!=='true';T.forEach(x=>op(x,x===b&&on));if(on)setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'start'}),60)});
