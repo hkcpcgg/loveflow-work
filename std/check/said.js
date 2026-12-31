@@ -45,11 +45,11 @@ const LOOK=()=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComput
   if(/https?:\/\/\S{40,}/.test(t))o.push(['129·232','긴 주소가 글에 보임',t.slice(0,50)])}
  for(const a of all.filter(e=>e.tagName==='A')){const h=a.getAttribute('href');if((h===''||h==='#')&&!a.onclick&&!a.id&&!a.className&&![...a.attributes].some(x=>/^(on|data-|role)/.test(x.name)))o.push(['70','눌러도 갈 곳이 없는 버튼',(a.innerText||'').trim().slice(0,24)])}
  return{o,text:document.body.innerText.replace(/[ \t]+/g,' '),title:document.title,noindex:!!document.querySelector('meta[name=robots][content*=noindex]'),og:document.querySelectorAll('meta[property="og:image"]').length}};
-(async()=>{const b=await chromium.launch(),F=[],E=[];const Q=pages.slice();
+(async()=>{const b=await chromium.launch(),F=[],E=[],SKIPPED=[];const Q=pages.slice();
 const add=(u,no,what,saw,to)=>F.push({k:u+' | '+no+' | '+what+' | '+saw,u,no,what,saw,to});
 const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:'Asia/Seoul',locale:'ko-KR'});await c.route('**/*',r=>{const x=new URL(r.request().url());if(x.hostname!=='www.loveflow.ai.kr')return r.abort();let f=decodeURIComponent(x.pathname);if(f.endsWith('/'))f+='index.html';const p=path.join(ROOT,f);if(!fs.existsSync(p)||fs.statSync(p).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(p),contentType:TY[path.extname(p)]||'application/octet-stream'})});
  const p=await c.newPage();try{await p.goto(L+u,{waitUntil:'domcontentloaded',timeout:20000});await p.waitForTimeout(2200);
-  if(decodeURIComponent(new URL(p.url()).pathname)!==u){await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
+  if(decodeURIComponent(new URL(p.url()).pathname)!==u){SKIPPED.push(u);await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
   const r=await p.evaluate(LOOK);const seen=new Set();
   for(const [no,what,saw] of r.o){const k=no+what+saw;if(!seen.has(k)){seen.add(k);add(u,no,what,saw)}}
   for(const [no,re,to,only] of W){if(only&&!only.test(u))continue;const g=new RegExp(re.source,'g');const s=new Set((r.text.match(g)||[]));for(const x of s)add(u,no,'쓰지 않기로 한 말',x.replace(/\s+/g,' '),to)}
@@ -66,4 +66,4 @@ for(const x of F)if(!O.has(x.k)){bad++;console.log('✗ 틀림 | 지적 '+x.no+'
 if(E.length){bad++;console.log('✗ 틀림 | 못 연 화면 '+E.length+' | '+E[0])}
 if(MODE==='list')F.forEach(x=>console.log(x.k));
 if(MODE==='save')fs.writeFileSync(OLD,JSON.stringify(old.filter(x=>now.has(x)),null,1)+'\n');
-console.log('지적 시험 | 화면 '+pages.length+' | 옛것 남음 '+old.filter(x=>now.has(x)).length+' | 고쳐서 없어짐 '+old.filter(x=>!now.has(x)).length+' | 새로 틀림 '+bad);process.exit(bad?1:0)})().catch(e=>{console.log('✗ Error '+e.message.split('\n')[0]);process.exit(1)});
+console.log('안 본 화면 '+SKIPPED.length+'(다른 화면으로 넘어감) | '+SKIPPED.sort().join(' '));console.log('지적 시험 | 화면 '+(pages.length-SKIPPED.length)+' | 옛것 남음 '+old.filter(x=>now.has(x)).length+' | 고쳐서 없어짐 '+old.filter(x=>!now.has(x)).length+' | 새로 틀림 '+bad);process.exit(bad?1:0)})().catch(e=>{console.log('✗ Error '+e.message.split('\n')[0]);process.exit(1)});
