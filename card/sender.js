@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/sender.js · v1 · 261231 · 2번 상품창 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
+/* ★ 현재 버전 ▶ card/sender.js · v1.1 · 261231 · 2번 상품창 · 문자와 링크로 보내는 분은 봉투 그림을 미리 안 올림(총괄-1231-26 ④) · (이전) v1 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
    명단(적기 · 붙여 넣기 · 엑셀) › 이름 · 호칭 수정 · 같은 이름 · 가나다순 › 10명씩 한 분씩 보내기 › 보낸 분과 남은 분
    명단 · 번호 · 결과는 이 휴대폰에만(localStorage) · 우리 서버에 안 보냄 · 카카오톡과 문자는 보내는 분이 한 분씩 누름(한꺼번에 보내는 것이 아님) · 도착은 알 수 없음
    앞에 부를 것: /card/list.js(받는 분 말 · 명단 읽기) · uriyagi card/env.js(봉투) · /lf/send.js(문자 첫마디를 쓸 때)
@@ -69,12 +69,14 @@ function draw(){
  else h=pic()+'<p class="t1">'+s+'명에게<br>마음을 전했습니다</p><div class="sp"></div><button type="button" class="big" data-a="list">보낸 명단 보기</button>';
  SY.hidden=true;W.innerHTML=(kept?'':'<p class="nk" role="alert">이 휴대폰에 명단을 저장하지 못했어요. 이 화면을 닫지 마세요</p>')+h;an=0;document.body.setAttribute('data-lf-title',nm);if(window.LFX_crumb)LFX_crumb(O.title,nm);
  var l=W.querySelector('.li'),y=W.querySelector('.rw.nw');if(l)l.scrollTop=y?y.offsetTop-l.offsetTop-l.clientHeight/2:st;NEW=null;fit();
- var e=W.querySelector('.envh');if(e)CardEnv.inline(e,envc(cov==='edit'?EDT:L[i]),{still:1});if(pg===3&&!cov&&i>=0)prep(L[i]);
+ var e=W.querySelector('.envh');if(e)CardEnv.inline(e,envc(cov==='edit'?EDT:L[i]),{still:1});if(pg===3&&!cov&&i>=0&&kway())prep(L[i]);
 }
 function fit(){var t=document.querySelector('.lfx-top'),b=document.querySelector('.lfx-bot,.lfx-tab,.lfx-nav'),r=W.getBoundingClientRect().top+scrollY,bh=0;document.querySelectorAll('body > *').forEach(function(e){if(e===W||e===SY)return;var c=getComputedStyle(e);if(c.position==='fixed'&&c.bottom==='0px'&&c.display!=='none'&&e.offsetHeight<120)bh=Math.max(bh,e.offsetHeight)});W.style.setProperty('--h',(innerHeight-r-bh)+'px');var o=document.documentElement.scrollHeight-innerHeight;if(o>0&&o<80)W.style.setProperty('--h',(innerHeight-r-bh-o)+'px')}
 /* ── 보내기 ── */
 function envc(r){var e=Object.assign({},O.env(r));if(!e.rcv)e.rcv=r.t;return e}
 function hasPack(){return !!(O.env&&window.CardEnv&&CardEnv.kakao)}
+/* 바로 앞 분을 문자나 링크로 보냈으면 봉투 그림을 미리 올리지 않음(카카오톡을 누르면 그때 올림) */
+function kway(){var a=null;L.forEach(function(r){if(r.w&&(!a||(r.at||0)>=(a.at||0)))a=r});return !a||a.w==='카카오톡'}
 function prep(r){try{if(hasPack()&&CardEnv.kakaoPrep)CardEnv.kakaoPrep(envc(r))}catch(e){}}   /* 그분 이름이 든 봉투 그림을 미리 올려 둠 */
 function kakao(r,no){var u=url(r);
  if(hasPack()){CardEnv.kakao(envc(r),u,no,O.og);return}
