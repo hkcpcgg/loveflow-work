@@ -332,8 +332,8 @@ function fillCard(d, again){
   var to = $('to'); to.innerHTML='';
   var g1=(c.greeting||'').split('\n')[0]; to.style.display='';
   /* v3.11 손글씨는 타이핑한 글 옆에 — 받는 분 이름은 첫 줄 부르는 말 자리 · 끝인사는 끝 줄 바로 아래 · 서명은 「○○ 드림」 바로 오른쪽 */
-  var isOp1 = g1.length < 40 && /(,|께|에게)$/.test(g1);
-  if (h.to && isOp1) { to.style.display='none'; } else if (h.to) { to.appendChild(handImg(h.to)); } else if (/(께|에게)$/.test(g1)) { to.style.display='none'; } else { to.textContent = c.to ? c.to : t('dear'); }
+  var isOp1 = g1.length < 40 && /(,|(께|에게)[^가-힣A-Za-z0-9)]*)$/.test(g1);
+  if (h.to && isOp1) { to.style.display='none'; } else if (h.to) { to.appendChild(handImg(h.to)); } else if (/(께|에게)[^가-힣A-Za-z0-9)]*$/.test(g1)) { to.style.display='none'; } else { to.textContent = c.to ? c.to : t('dear'); }
   var ms = $('msg'); ms.textContent = '';
   if (h.to && isOp1) { var ht = document.createElement('span'); ht.className = 'hto'; ht.appendChild(handImg(h.to)); ms.appendChild(ht); ms.appendChild(document.createTextNode((c.greeting || '').split('\n').slice(1).join('\n'))); } else { ms.textContent = c.greeting || ''; }
   var eh = $('endHand'); eh.innerHTML=''; eh.className = 'endhand' + (h.end ? ' hw2' : ''); if (h.end) { eh.appendChild(handImg(h.end)); }
@@ -385,7 +385,7 @@ function cardKakao(u){ var dd=window.__card||{}, cc=dd.card||{}, img='https://ww
   u=u||(location.origin+'/card/?c='+encodeURIComponent(CID)+(window.LF_NAME?'&n=1':''));   /* 261231 이름 주소로 받은 카드를 다시 전하면 「고마운 분께」로 */
   if(window.LF_NAME){cc=Object.assign({},cc,{to:'고마운 분께'});}
   function cp(){ try{ navigator.clipboard.writeText(u).then(function(){ alert('링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요'); }); }catch(e){ prompt('링크를 복사해 주세요', u); } }
-  try { if (window.CardEnv && CardEnv.kakao && cc.pack) { CardEnv.kakao({what:'카드', rcv:cc.to||'', nn:!cc.from, sig:((window.__card||{}).hands||{}).me||'', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}, u, cp, img); return true; } } catch (e) { }
+  try { if (window.CardEnv && CardEnv.kakao && cc.pack) { CardEnv.kakao({what:'카드', rcv:String(cc.to||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'), nn:!cc.from, sig:((window.__card||{}).hands||{}).me||'', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}, u, cp, img); return true; } } catch (e) { }
   try { if (window.Kakao && Kakao.Share) { if (!Kakao.isInitialized()) { Kakao.init('0c7493c2a8668712a43ccb9cf17387c8'); }
     Kakao.Share.sendDefault({objectType:'feed',content:{title:(cc.to?cc.to+', ':'')+'마음 카드가 도착했어요',description:cc.from?cc.from.replace(/\s*드림$/,'')+' 님이 보낸 카드예요':'눌러서 봉투를 열어 보세요',imageUrl:img,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:'카드 열어 보기',link:{mobileWebUrl:u,webUrl:u}}]}); return true; } } catch (e2) { }
   cp(); return true; }
@@ -496,7 +496,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     if (!d || !d.ok) { showState(d && d.code ? d.code : 'err'); return; }
     if (window.LF_NAME && d.card) {   /* 261230 이름만 갈아 끼움 · 저장된 카드는 그대로 */
       var c0=d.card, g0=String(c0.greeting||'').split('\n'), old=String(c0.to||''), nw=window.LF_NAME;
-      if (g0[0].length<40 && /(,|께|에게)$/.test(g0[0])) { g0[0] = old && g0[0].indexOf(old)>=0 ? g0[0].replace(old,nw) : nw; }
+      if (g0[0].length<40 && /(,|(께|에게)[^가-힣A-Za-z0-9)]*)$/.test(g0[0])) { g0[0] = old && g0[0].indexOf(old)>=0 ? g0[0].replace(old,nw) : nw; }
       c0.to=nw; c0.greeting=g0.join('\n'); if (d.hands) { d.hands.to=''; }
     }
     window.__card = d; window.__state = null;
@@ -505,7 +505,7 @@ $('env').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' 
     if (OPEN1) { $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); }); return; }
     if (window.CardEnv && hasPack(d.card)) {   /* v3.8 공통 봉투(우리 이야기 env.js v3)로 엶 */
       var cc=d.card; $('cardWrap').style.display='block'; requestAnimationFrame(function(){ $('cardWrap').classList.add('show'); });
-      reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', rcv:cc.to||'', nn:!cc.from, sig:(d.hands&&d.hands.me)||'', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}
+      reCover = function(){ if(document.getElementById('cenv')) return; try{ CardEnv.cover({what:'카드', rcv:String(cc.to||'').replace(/(께|에게)[^가-힣A-Za-z0-9)]*$/,'$1'), nn:!cc.from, sig:(d.hands&&d.hands.me)||'', name:(cc.from||'').replace(/\s*드림$/,'')||'사랑흐름', paid:true, pk:cc.pack}); }catch(e){}
         /* v3.22 봉투 화면 아무 데나 눌러도 열림(「봉투를 눌러 열어 보세요」 글 · 빈 곳 · 위 제목) — 「바로 보기」만 빼고 · 처음 보는 분은 글자를 누름 */
         try{ var cv=document.getElementById('cenv'); if(cv){ cv.style.cursor='pointer'; var ch=cv.querySelector('.ch'); if(ch){ ch.textContent='👆 아무 데나 누르면 봉투가 열려요'; }
           cv.addEventListener('click', function(ev){ if(ev.target.closest('.sk')||ev.target.closest('.env')) return; var en=cv.querySelector('.env'); if(en) en.click(); }); } }catch(e2){} };

@@ -30,7 +30,7 @@
   var _vid = window.vidUrl; window.vidUrl = vidUrl = function () { return _vid() || EDV; };
 
   /* v1.4 「고객님께」를 수정하면 「고객께」로 존칭이 떨어지던 것 — 끝의 께 · 에게만 걷음(make-one 과 같게) */
-  window.gName = gName = function () { return $('allName').value.trim().replace(/\s*(께|에게)$/, ''); };
+  window.gName = gName = function () { return $('allName').value.trim().replace(/\s*(께|에게)[^가-힣A-Za-z0-9)]*$/, ''); };
 
   function api(p) { return fetch(CARD_API + '?' + Object.keys(p).map(function (k) { return k + '=' + encodeURIComponent(p[k]); }).join('&')).then(function (r) { return r.json(); }); }
   function media(m) { return api({ a: 'media', cid: C, m: m, k: K }).then(function (r) { return (r && r.ok && r.data) || ''; }, function () { return ''; }); }
