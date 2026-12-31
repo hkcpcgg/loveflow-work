@@ -1,208 +1,208 @@
 {
  "by": "6",
- "no": "",
+ "no": "마케-1231-17",
  "list": "5fa04ac73b67a8f2",
  "seal": "9da1ff1241fff8f5",
  "ways": {
   "들어오는 길 card/make.html?art=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?art=pn12 로 열어 봄 · 고른 그림(방패연 날리기)으로 2번 칸부터 열림 · 글 672자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?biz=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?biz=1 로 열어 봄 · 명함으로 입력 · 내 명함 · 직접 적기 세 길이 나옴 · 글 1026자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?cpay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?cpay=ok 로 열어 봄 · 앞 판과 글이 같음 · 글 735자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?demo=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?demo=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?draft=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?draft=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?edit=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?edit=abcdefghij 로 열어 봄 · 앞 판과 글이 같음 · 글 723자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?ev=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?ev=gift26 로 열어 봄 · 선물권 줄이 나옴 · 글 691자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?gfail=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?gfail=1 로 열어 봄 · 앞 판과 글이 같음 · 글 706자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?gk=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?gk=x 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?gno=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?gno=G-1 로 열어 봄 · 앞 판과 글이 같음 · 글 703자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?name=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?name=이정희 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?occ=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?occ=bday 로 열어 봄 · 생일 인사말로 바뀌어 나옴 · 글 673자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?one=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?one=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?orderId=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?orderId=LF-CARD-1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?pay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?pay=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?q=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?q=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?resume=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?resume=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?way=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?way=gift 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 card/make.html?wz=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html?wz=1 로 열어 봄 · 앞 판과 글이 같음 · 글 670자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 nori/index.html?c=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori/index.html?c=101 로 열어 봄 · 101번 사업장 놀이판으로 열림 · 글 775자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 nori/index.html?edu=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori/index.html?edu=1 로 열어 봄 · 교육 시간 연습 판 글이 나옴 · 글 1155자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 poster/make.html?cpay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster/make.html?cpay=ok 로 열어 봄 · 앞 판과 글이 같음 · 글 832자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 poster/make.html?p=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster/make.html?p=abcdefghij 로 열어 봄 · 만든 휴대폰에서 고치라는 안내가 나옴 · 글 711자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "들어오는 길 poster/make.html?pay=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster/make.html?pay=1 로 열어 봄 · 앞 판과 글이 같음 · 글 696자 · 넘침 0 · 오류 0 · 카카오톡 안에서도 같음"
   },
   "안 고친 짝 lf-foot.js": {
    "why": "trust.html 와 같은 화면(trust.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "아래 띠의 약관 · 개인정보 · 환불 링크 셋이 모두 trust.html 에 있는 자리(terms · privacy · refund)를 가리킴 · 고칠 것 없음"
   },
   "여는 곳 trust.html": {
    "why": "이 화면으로 잇는 파일 17개: apply.html, enter.html, find/index.html, hanmadi/index.html, kit/qr.html, letter/index.html, lf-foot.js, lf/pass.js",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "잇는 파일을 모두 뒤져 뒤에 붙는 자리(refund · faq · terms · privacy · rec8)가 새 판에 다 있음 · 나머지는 맨 위로 엶"
   },
   "우리 이야기 lf/biz.js": {
    "why": "lf/biz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "uriyagi 6b460b8d 의 home/make 화면을 새 biz.js 로 두 번씩 열어 봄 · 글이 앞 판과 같음 · 오류 0"
   },
   "우리 이야기 lf/intro.js": {
    "why": "lf/biz.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "uriyagi 의 home · card/my · room/about 소개 화면을 보통과 카카오톡 안에서 열어 봄 · 넘침 0 · 오류 0"
   },
   "조건 두 번째로 열 때": {
    "why": "처음과 다르게 보이거나 비지 않나",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "서른세 화면과 길을 같은 창에서 두 번 이어 열어 봄 · 빈 화면 0 · 넘침 0 · 오류 0"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "휴대폰 날짜를 2027년 1월 20일로 놓고 서른세 화면과 길을 열어 봄 · 빈 화면 0 · 넘침 0 · 오류 0 (가짜 서버)"
   },
   "조건 카카오톡 안에서 열 때": {
    "why": "손님 대부분이 이 길로 옴",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "카카오톡 안 브라우저 이름으로 서른세 화면과 길을 열어 봄 · 빈 화면 0 · 넘침 0 · 오류 0 (실제 휴대폰은 아님)"
   },
   "화면 card/home.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/home.html · 사례 일곱과 새해 그림 보기 버튼 · 넘침 0 · 오류 0"
   },
   "화면 card/make.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card/make.html · 1번 카드 그림 칸과 다음 버튼 · 전화나 주소를 바꾸면 앞 명함 번호가 비워짐 · 넘침 0 · 오류 0"
   },
   "화면 lf/intro-demo/nori.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/intro-demo/nori.html · 놀이 소개 여섯 줄과 견본 · 넘침 0 · 오류 0"
   },
   "화면 nori/about/index.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori/about/index.html · 매장 · 행사 소개와 놀이 직접 해 보기 · 넘침 0 · 오류 0"
   },
   "화면 nori/index.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori/index.html · 놀이 고르기 판(놀이 차례만 열 때마다 섞임) · 넘침 0 · 오류 0"
   },
   "화면 nori/lab/about/index.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori/lab/about/index.html · 시험판 소개와 놀이 직접 해 보기 · 넘침 0 · 오류 0"
   },
   "화면 poster/home.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster/home.html · 홍보 페이지 소개와 견본 더 보기 · 넘침 0 · 오류 0"
   },
   "화면 poster/make.html": {
    "why": "lf/biz.js 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster/make.html · 홍보 페이지 갈래 고르기 · 넘침 0 · 오류 0"
   },
   "화면 trust.html": {
    "why": "trust.html 를 고침",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "trust.html · 새 안내 · 제1조 · 제3조 · 부칙 글 · 폭 320 ~ 1280 넘침 0 · 넘침 0 · 오류 0"
   }
  }
 }
