@@ -1,0 +1,21 @@
+// 진짜 Code.gs 를 가짜 시트에 얹음 (이 작업 공간 안에서만)
+const fs=require('fs'),vm=require('vm'),http=require('http'),crypto=require('crypto');
+let clockShift=0; const RealDate=Date; class D extends RealDate{constructor(...a){a.length?super(...a):super(RealDate.now()+clockShift)} static now(){return RealDate.now()+clockShift}}
+const chain=()=>{const p=new Proxy(function(){}, {get:(t,k)=>k===Symbol.toPrimitive?()=>'' :()=>p,apply:()=>p});return p};
+function Sheet(n){this.n=n;this.r=[]}
+Sheet.prototype={getName(){return this.n},getLastRow(){return this.r.length},getLastColumn(){return Math.max(0,...this.r.map(x=>x.length))},appendRow(a){this.r.push(a.slice());return this},setFrozenRows(){return this},
+ getMaxRows(){return 1000},getMaxColumns(){return 30},deleteRows(a,n){this.r.splice(a-1,n)},deleteRow(a){this.r.splice(a-1,1)},autoResizeColumns(){},setColumnWidth(){return this},getDataRange(){return this.getRange(1,1,Math.max(1,this.r.length),Math.max(1,this.getLastColumn()))},
+ getRange(a,b,h=1,w=1){const s=this;const o={getValues(){const v=[];for(let i=0;i<h;i++){v.push([]);for(let j=0;j<w;j++){let x=(s.r[a-1+i]||[])[b-1+j];v[i].push(x==null?'':x)}}return v},getValue(){return o.getValues()[0][0]},getDisplayValues(){return o.getValues().map(r=>r.map(String))},
+  setValues(v){for(let i=0;i<v.length;i++){while(s.r.length<a+i)s.r.push([]);for(let j=0;j<v[i].length;j++){while(s.r[a-1+i].length<b+j)s.r[a-1+i].push('');s.r[a-1+i][b-1+j]=v[i][j]}}return px},setValue(x){return o.setValues([[x]])},clearContent(){return px}};
+  const px=new Proxy(o,{get:(t,k)=>k in t?t[k]:()=>px});return px}};
+const sheets={};const ss=new Proxy({getSheetByName:n=>sheets[n]||null,insertSheet:n=>sheets[n]=new Sheet(n),getSheets:()=>Object.values(sheets),getId:()=>'x',getUrl:()=>'x'},{get:(t,k)=>k in t?t[k]:()=>chain()});
+const P={ADMIN_PIN:'99887766',STAFF_PIN:'4321',SHEET_ID:'x',SHOP_STORE:process.env.STORE||'sheet'};const props={getProperty:k=>k in P?P[k]:null,setProperty(k,v){P[k]=String(v);return props},deleteProperty(k){delete P[k];return props},getProperties:()=>({...P}),getKeys:()=>Object.keys(P)};
+let C={};const cache={get:k=>C[k]==null?null:C[k],put(k,v){C[k]=String(v)},remove(k){delete C[k]},getAll:()=>({}),removeAll(){}};
+const g={console,Date:D,JSON,Math,SpreadsheetApp:{openById:()=>ss,getActiveSpreadsheet:()=>ss,create:()=>ss,flush(){}},PropertiesService:{getScriptProperties:()=>props},CacheService:{getScriptCache:()=>cache},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){},tryLock:()=>true})},
+ ContentService:{createTextOutput:t=>({t,setMimeType(){return this}}),MimeType:{JSON:1}},Logger:{log(){}} ,ScriptApp:{getService:()=>({getUrl:()=>'https://script.google.com/x'}),getProjectTriggers:()=>[]},
+ UrlFetchApp:{fetch(){throw new Error('no net')}},
+ Utilities:{getUuid:()=>crypto.randomUUID(),DigestAlgorithm:{SHA_256:1},Charset:{UTF_8:1},computeDigest:(a,s)=>[...crypto.createHash('sha256').update(String(s)).digest()].map(b=>b>127?b-256:b),base64EncodeWebSafe:s=>Buffer.from(s).toString('base64url'),base64DecodeWebSafe:s=>[...Buffer.from(s,'base64url')],newBlob:b=>({getDataAsString:()=>Buffer.from(b).toString()}),formatDate:d=>new RealDate(d).toISOString()}};
+vm.createContext(g);vm.runInContext(fs.readFileSync('/home/claude/w/shop/old.gs','utf8'),g);
+const errs=[];const post=o=>{const r=g.doPost({postData:{contents:JSON.stringify(o)}});return JSON.parse(r.t)};
+http.createServer((q,r)=>{let b='';q.on('data',x=>b+=x);q.on('end',()=>{r.setHeader('content-type','application/json');r.setHeader('access-control-allow-origin','*');try{const j=JSON.parse(b||'{}');let o;
+ if(q.url==='/new')o=g.newShop_(j);else if(q.url==='/sheets')o=Object.fromEntries(Object.entries(sheets).map(([k,v])=>[k,v.r]));else if(q.url==='/kt'){g.kakaoSet_(j.c==='base'?'':j.c,[j.id]);const body=['k',j.c,j.id,Date.now()+9e6].join('|');o={kt:'k.'+Buffer.from(body).toString('base64url')+'.'+g.ktSig_(body)}}else if(q.url==='/test'){o={ok:g.v15Test?g.v15Test():g.v14Test(),v:g.VER}}else if(q.url==='/days'){clockShift=j.d*864e5;C={};o={ok:1}}else if(q.url==='/props'){Object.assign(P,j);o=P}else o=post(j);r.end(JSON.stringify(o))}catch(e){r.end(JSON.stringify({ERR:String(e.stack).slice(0,600)}))}})}).listen(8822,()=>console.log('up'));

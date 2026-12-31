@@ -1,0 +1,16 @@
+from walk import *
+P=sync_playwright().start(); b=P.chromium.launch(executable_path='/usr/bin/google-chrome')
+A=json.load(open('a.json'))
+c,st=ctx(b); g=op(c,'?c=101'); f=fg(g); print('GIFT keys',f.evaluate('Object.keys(GIFT)'), g.err); g.screenshot(path='out/1_first.png')
+print(f.evaluate("document.body.innerText")[:900])
+R="{game:'throw',gname:'투호',opp:'햇살식당 사장님',lv:'mid',win:true,out:'win',sc:[3,1],detail:'3:1'}"
+f.evaluate("GIFT.result("+R+")"); f.evaluate("GIFT.claim()"); g.wait_for_timeout(400); print('--받기\n',txt(f)); g.screenshot(path='out/2_claim.png')
+f.fill('#gN','김민수'); f.click('[data-c=ok]'); g.wait_for_timeout(900); print('--쿠폰\n',txt(f)); g.screenshot(path='out/3_coupon.png')
+f.fill('#gP',A['staff']); f.click('[data-c=staff]'); g.wait_for_timeout(700); print('--전달\n',txt(f)); g.screenshot(path='out/4_given.png')
+f.evaluate("GIFT.result("+R+")"); f.evaluate("GIFT.claim()"); g.wait_for_timeout(500); print('--같은 날 두 번째\n',txt(f)); g.screenshot(path='out/5_limit.png')
+g2=op(c,'?c=102'); f2=fg(g2); f2.evaluate("GIFT.result("+R+")"); f2.evaluate("GIFT.claim()"); g2.wait_for_timeout(500); print('--다른 가게 첫 방문\n',txt(f2))
+c,st=ctx(b); g=op(c,'?c=103'); f=fg(g); print('--선물 안 정한 가게 첫 화면\n',f.evaluate("document.body.innerText")[:300]); f.evaluate("GIFT.result("+R+")"); f.evaluate("GIFT.claim()"); g.wait_for_timeout(400); f.fill('#gN','이영희'); f.click('[data-c=ok]'); g.wait_for_timeout(700); print(txt(f)); g.screenshot(path='out/6_noset.png')
+c,st=ctx(b); g=op(c,'?c=101'); f=fg(g); f.evaluate("GIFT.result("+R+")"); st['down']=True; f.evaluate("GIFT.claim()"); f.fill('#gN','박철수'); f.click('[data-c=ok]'); g.wait_for_timeout(900); print('--인터넷 끊긴 채\n',txt(f)); st['down']=False; f.fill('#gP',A['staff']); f.click('[data-c=staff]'); g.wait_for_timeout(700); print('--다시 이어진 뒤 맞는 번호\n',txt(f), f.evaluate("(document.querySelector('#gP')||{}).placeholder")); g.screenshot(path='out/7_offline.png')
+g.reload(); g.wait_for_timeout(1800); f=fg(g); f.evaluate("GIFT.claim()"); g.wait_for_timeout(300); print('--새로 연 뒤 선물함',txt(f)[:200]); print('sheet',len(api('/sheets',{}).get('손님기록',[])))
+c,st=ctx(b); g=op(c,'?c=777'); print('--없는 가게\n',(fg(g) or g).evaluate("document.body.innerText")[:300]); g.screenshot(path='out/8_unknown.png')
+b.close()

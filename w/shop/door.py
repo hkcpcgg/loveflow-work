@@ -1,0 +1,8 @@
+exec(open('pin.py').read().split("print('확인 함수'")[0])
+M='99887766'; print('붙인 뒤 확인',api('/test',{}))
+try: t=api('/get',{}).get('t')
+except Exception as e: t=str(e)
+print('주소를 그냥 열면:',t)
+for i in range(300): api('/direct',{'fn':'shopsDl','args':['%08d'%i]})
+print('뒷문으로 300번 틀린 뒤 맞는 대표 번호:',str(api('/direct',{'fn':'shopsDl','args':[M]}))[:70]); print('뒷문으로 숫자 보기:',str(api('/direct',{'fn':'stats','args':[M]}))[:60])
+print('앞문으로 맞는 대표 번호:',api('/',{'fn':'shopsDl','c':'','dev':dv(),'args':[M]})['res'].get('ok'))
