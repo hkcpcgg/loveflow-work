@@ -38,6 +38,8 @@ const DATE=[['39','크리스마스 카드',Date.parse('2026-12-26T00:00:00+09:00
 const SKIP=/(^|\/)(\.git|node_modules|tools|tpl|src|lab|draft|design|old|proto|hq|settle|kit|og|r|s|std|_[^/]*)(\/|$)|showcase|reenter|_old|test|404/i;
 const TY={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.jpg':'image/jpeg','.png':'image/png','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp'};
 const pages=[];(function walk(d){for(const f of fs.readdirSync(path.join(ROOT,d),{withFileTypes:true})){const r=(d?d+'/':'')+f.name;if(SKIP.test(r))continue;if(f.isDirectory())walk(r);else if(f.name.endsWith('.html'))pages.push('/'+r.replace(/(^|\/)index\.html$/,'$1'))}})('');
+/* 꼬리 없이 열면 새해 화면으로 넘어가 건너뛰던 곳(6번 마케창이 찾음 · 마케-0101-02) */
+pages.push('/card/make.html?one=1&art=pn45','/card/make.html?one=1&art=pn45&ev=gift26','/card/gift/?from=pass&f=%ED%99%A9&t=%EA%B9%80%EB%AF%BC%EC%88%98','/card/gift/?from=pass&open=1&go=send','/card/home.html?old=1','/card/photo/?old=1','/card/christmas/?old=1');
 const LOOK=()=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>1&&r.height>1&&c.visibility!=='hidden'&&+c.opacity>.05};const own=e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').replace(/\s+/g,' ').trim();
  if(document.documentElement.scrollWidth>362)o.push(['163','옆으로 넘침',document.documentElement.scrollWidth+'px']);
  const all=[...document.body.querySelectorAll('*')].filter(vis);
@@ -49,7 +51,7 @@ const LOOK=()=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComput
 const add=(u,no,what,saw,to)=>F.push({k:u+' | '+no+' | '+what+' | '+saw,u,no,what,saw,to});
 const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},isMobile:true,hasTouch:true,serviceWorkers:'block',timezoneId:'Asia/Seoul',locale:'ko-KR'});await c.route('**/*',r=>{const x=new URL(r.request().url());if(x.hostname!=='www.loveflow.ai.kr')return r.abort();let f=decodeURIComponent(x.pathname);if(f.endsWith('/'))f+='index.html';const p=path.join(ROOT,f);if(!fs.existsSync(p)||fs.statSync(p).isDirectory())return r.fulfill({status:404,body:''});return r.fulfill({body:fs.readFileSync(p),contentType:TY[path.extname(p)]||'application/octet-stream'})});
  const p=await c.newPage();try{await p.goto(L+u,{waitUntil:'domcontentloaded',timeout:20000});await p.waitForTimeout(2200);
-  if(decodeURIComponent(new URL(p.url()).pathname)!==u){await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
+  if(decodeURIComponent(new URL(p.url()).pathname)!==u.split('?')[0]){await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
   const r=await p.evaluate(LOOK);const seen=new Set();
   for(const [no,what,saw] of r.o){const k=no+what+saw;if(!seen.has(k)){seen.add(k);add(u,no,what,saw)}}
   for(const [no,re,to,only] of W){if(only&&!only.test(u))continue;const g=new RegExp(re.source,'g');const s=new Set((r.text.match(g)||[]));for(const x of s)add(u,no,'쓰지 않기로 한 말',x.replace(/\s+/g,' '),to)}
