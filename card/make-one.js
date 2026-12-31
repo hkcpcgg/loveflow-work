@@ -389,7 +389,7 @@
   function cnt(w) { try { if (window.gtag) { gtag('event', 'lf_card_send', { way: w }); } } catch (e) { } }
   function share() {
     var d = $('lfDone') && $('lfDone').querySelector('.lfd'); if (!d || d.querySelector('.oSh')) { return; }
-    var U = SENT[0].url, kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
+    var U = LF + '/c/e/?' + encodeURIComponent(SENT[0].c), kb = d.querySelector('[data-w=kko]'), w = el('div', 'oSh'), T = LFSend.hello(($('from').value || ''), cardOut(recipients()[0] || {}).greeting);
     d.querySelector('.ways').style.display = 'none'; d.querySelector('.mine').style.display = 'none';
     d.querySelector('.sub') && (d.querySelector('.sub').style.display = 'none'); k2.style.display = 'none';   /* v7.0 지적 210 · 214번 — 「카드 수정하기」는 「내 카드 보기」 옆 한 곳 */
     /* v7.0 대표 12/31 10:37 「ok」(시안 v1.2) — 버튼 한 벌은 card/ways.js(받은 카드 화면과 같음) · 한 분만 적은 카드는 그 이름 버튼이 먼저(전처럼 한 번에 카카오톡) */
