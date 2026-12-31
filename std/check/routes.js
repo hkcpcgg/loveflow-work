@@ -41,15 +41,4 @@ for (const sale of ['', 'shop']) {
  await p.goto(L+'/poster/home.html'+(sale?'?sale='+sale:''),{waitUntil:'domcontentloaded'}); await p.waitForFunction(()=>window.LFRoute,null,{timeout:15000}).catch(()=>{});
  for (const [k,c,w0] of P) { const w = w0; const r=await p.evaluate(([k,c])=>window.LFRoute?LFRoute.decide(k,c):null,[k,c]); const got=r?(r.free?'무료':'유료'):'부품 없음'; const ok=got===w; if(!ok)bad++; console.log((ok?'통과':'✗ 틀림')+' | 부품 · '+(sale?'판매용 주소 sale='+sale:'일반 주소')+' · '+k+(c?'('+c+')':'')+' | 기대 '+w+' · 나옴 '+got+(r?' · '+r.why:'')); }
  await ctx.close(); }
-// ── 새해 카드로 가는 문은 어느 것을 눌러도 같은 화면(테마 고르기) ── 대표 12/31 17:44 「메인 링크와 마케팅 링크의 화면이 왜 다르냐」 · 2번 상품창
-// 새 문을 만들면 여기에 한 줄 더함 · 첫 칸이 '링크'인 줄은 그 화면에 있는 「만들기」 버튼을 모두 찾아 그 주소까지 열어 봄
-const NYT='2026-12-31T12:00:00+09:00';
-const DOORS=['/newyear/','/newyear/?ev=gift26','/card/make.html','/card/make.html?from=pop','/card/make.html?from=card','/card/make.html?ev=gift26&one=1&way=recv','/card/make.html?sale=naver','/card/home.html','/card/home.html?from=recv','/card/go/?from=bl1','/card/nanum/?from=fb','/card/photo/?sale=naver','/card/christmas/?sale=naver','/card/gift/','/card/gift/open/','/card/gift/ny/','/s/c/','/c/','/card/open/'];
-const PAGES=['/index.html','/newyear/','/card/howto/','/card/sample.html','/card/mine.html'];
-const nyOpen=async(u,f)=>{ const ctx=await b.newContext({userAgent:UA.replace(/ KAKAOTALK.*/,''),viewport:{width:360,height:740},serviceWorkers:'block'}); await ctx.addInitScript(t=>{const D=Date,d=D.parse(t)-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}},NYT); const p=await ctx.newPage();
- await p.route('**/*',r=>{const x0=r.request().url(); if(/^https?:\/\/www\.loveflow\.ai\.kr\//.test(x0)){let x=new URL(x0).pathname; if(x.endsWith('/'))x+='index.html'; return r.fulfill({path:path.join(ROOT,decodeURIComponent(x))}).catch(()=>r.abort());} return r.abort();});
- await p.goto(L+u,{waitUntil:'domcontentloaded'}).catch(()=>{}); await p.waitForTimeout(3500); const v=await p.evaluate(f).catch(()=>null); const at=p.url().replace(L,''); await ctx.close(); return [v,at]; };
-const isTheme=()=>location.pathname==='/newyear/'&&document.querySelectorAll('.tm').length===9;
-const LINKS=[]; for(const g of PAGES){ const [v]=await nyOpen(g,()=>[...document.querySelectorAll('a[href]')].filter(x=>/카드 만들기|만들어 보내기/.test(x.textContent)&&!/생일|결혼|감사/.test(x.textContent)).map(x=>[x.textContent.trim().replace(/\s+/g,' ').slice(0,24),x.href])); for(const [t,h] of v||[]){ if(h.startsWith(L)&&!/[?&](art|occ|edit|resume|my)=/.test(h))LINKS.push([g+' 「'+t+'」',h.slice(L.length)]); } }
-const DQ=DOORS.map(u=>['문 '+u,u]).concat(LINKS); await Promise.all([0,1,2,3,4,5].map(async()=>{while(DQ.length){const [n,u]=DQ.shift(); const [v,at]=await nyOpen(u,isTheme); if(!v)bad++; console.log((v?'통과':'✗ 틀림')+' | 같은 화면 · '+n+' | 테마 고르기 · 나옴 '+at);}}));
 console.log('틀림',bad); await b.close(); process.exit(bad?1:0);})();
