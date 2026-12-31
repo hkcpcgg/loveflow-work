@@ -8,7 +8,7 @@
 (function () {
   try {
     if (Date.now() >= Date.UTC(2027, 0, 15, 15) || (location.hash && location.hash.length > 1)) { return; }
-    var KEEP = /^(from|way|sale|ev|v|t|fbclid|gclid|igshid|igsh|srsltid|NaPm|utm_\w+|n_\w+)$/, q = new URLSearchParams(location.search), out = new URLSearchParams(), ok = true, again = false;
+    var KEEP = /^(from|way|sale|ev|v|fbclid|gclid|igshid|igsh|srsltid|NaPm|utm_\w+|n_\w+)$/, q = new URLSearchParams(location.search), out = new URLSearchParams(), ok = true, again = false;
     try { again = sessionStorage.getItem('lfAskNo') === '1'; } catch (e) { }
     q.forEach(function (v, k) { if (KEEP.test(k)) { out.append(k, v); } else if (!((k === 'one' && v === '1') || (again && (k === 'my' || k === 'resume')))) { ok = false; } });
     if (!ok) { return; }
