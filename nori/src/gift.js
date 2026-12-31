@@ -75,6 +75,9 @@ window.GIFT=(function(){
   window.noriPlan=function(){ return (SET&&SET.plan)||'free'; };
   var REC=load('nori-recs',[]), last=null, mine=load('nori-mine',[]), MASTER=null;
   function shop(){ if(C){ if(window.NORI_SN==='') return '가게'; if(window.NORI_SN===undefined){ var m=load('nl-shop',null); return m&&m.c===C&&m.s?m.s:'가게'; } } else if(CL&&window.NORI_SN===undefined) return '다복';   /* 261230 이름을 아직 모르거나 안 넣은 가게에 「다복」이나 앞에 간 가게가 나오던 것 */ var v=load('nori-shop',null); return (v&&v.s)||'다복'; }
+  /* 261231 대표 16:30 「선물을 할 수도 있고 쿠폰을 할 수도 있다 이런 것만 보여주는 거」: 가게 번호 없는 견본 놀이판에서는 이름을 안 정했으면 보기 셋을 보여 줌(가게는 그대로 사장님이 정함) · 보여 줄 때만 바꿈 */
+  var SMP={1:'식혜 한 잔 (견본)',2:'다음 방문 쿠폰 (견본)',3:'떡볶이 한 접시 (견본)'};
+  function smp(v){ var m=C?null:/^선물 ?([123])$/.exec(String(v||'').trim()); return m?SMP[m[1]]:v; }
   /* 261231 놀이를 마치면 받는 선물 하나(대표 OK 12/31 10:27) · 견본 이름은 안 정한 것으로 봄(서버 prizeOf_ 와 같은 규칙) */
   function onePrize(z){ function f(v){ v=String(v||'').trim(); return /^선물 ?[123]$/.test(v)?'':v; } z=z||{}; return f(z.p0)||f(z.p1); }
   var INFO=false, V=0, BADC=false;   /* 서버 답이 옴 · 서버 판 · 없는 가게 번호 */
@@ -148,7 +151,7 @@ window.GIFT=(function(){
   function close(){ gs.classList.remove('on'); document.documentElement.classList.remove('nori-gs'); crumbOff(); }
   gs.addEventListener('click',function(e){ if(e.target===gs){ close(); } });
   /* 서버 v14 까지는 장부에 이긴 선물 · 참가 선물을 따로 적음 → 손님 쿠폰도 장부와 같은 이름(마케-1231-05 ①) · v15 부터 하나 */
-  function prizeName(){ var z=SET.prizes||{}; if(CL&&V<15&&last&&last.win&&onePrize({p0:z.p1})) return onePrize({p0:z.p1}); return onePrize(z)||(C?'':(z.p0||'')); }
+  function prizeName(){ var z=SET.prizes||{}; if(CL&&V<15&&last&&last.win&&onePrize({p0:z.p1})) return onePrize({p0:z.p1}); return onePrize(z)||(C?'':SMP[last&&Number(String(last.id).slice(1))%2?2:1]); }
   function isOld(r){ return !!(r.until&&r.status!=='given'&&kday()>r.until); }
   function untilW(u){ var a=String(u||'').split('-'); return a.length===3?(a[0]!==kday().slice(0,4)?a[0]+'년 ':'')+Number(a[1])+'월 '+Number(a[2])+'일까지':''; }
 
@@ -220,7 +223,7 @@ window.GIFT=(function(){
   function gLoad(){ var g=load(GK,null); return g&&g.d===kday()?g:{d:kday(),done:[]}; }
   function gURL(){ var u=String(window.NORI_URL||'https://www.loveflow.ai.kr/nori/').replace(/#.*$/,'').replace(/([?&])from=[^&]*&?/,'$1').replace(/[?&]$/,''); return u+(u.indexOf('?')<0?'?':'&')+'from=share'; }
   function gPhoto(){ try{ var f=document.querySelector('iframe'), w=f&&f.contentWindow; return (w&&(w.__noriCardPhoto||w.__noriPhoto))||''; }catch(e){ return ''; } }
-  function gVal(){ return {go:GR.go,p:GR.p,rv:GR.rv||GR.auto||''}; }
+  function gVal(){ return {go:GR.go,p:GR.p.map(smp),rv:GR.rv||GR.auto||''}; }
   function grapeGo(){ var g=gLoad(), rec=g.rec?find(g.rec):null;
     if(rec&&rec.status==='given'){ if(SET.plan==='paid'&&last&&!last.claimed){ g={d:kday(),done:[]}; save(GK,g); rec=null; } else { coupon(rec); return; } }
     if(!rec&&SET.plan!=='paid'&&FREE>0&&gUsed()>=FREE){ limitSheet(); return; }
@@ -269,7 +272,7 @@ window.GIFT=(function(){
       +'<button class="go light" type="button" data-c="left">이야기방에 남겼어요</button>'; }
     var staff = rec.status!=='given'&&!old ? '<div class="row2"><label>직원 번호<input id="gP" inputmode="numeric" maxlength="6" placeholder="직원만"></label><label>&nbsp;<button class="go dark" type="button" data-c="staff" style="min-height:46px">'+(rec.status==='ready'?'전달 완료':'확인하고 전달')+'</button></label></div>' : '';
     open('<button class="x" type="button" data-c="x">닫기 ✕</button>'
-      +'<div class="cp"><div class="shop">'+esc(shop())+'</div>'+gArt(rec)+'<span class="tier">'+(TIER[rec.tier]||'놀이 선물')+'</span><div class="pz">'+esc(rec.prize)+'</div>'
+      +'<div class="cp"><div class="shop">'+esc(shop())+'</div>'+gArt(rec)+'<span class="tier">'+(TIER[rec.tier]||'놀이 선물')+'</span><div class="pz">'+esc(smp(rec.prize))+'</div>'
       +'<div class="meta">'+esc(rec.name)+(rec.seat?' · '+esc(rec.seat):'')+' · '+esc(rec.gname)+' · '+hm(rec.t)+'</div>'
       +'<div class="cd">'+esc(rec.code)+'</div><span class="chip" style="background:'+st[1]+'">'+st[0]+'</span>'+(rec.until&&rec.status!=='given'&&!old?'<div class="meta" style="margin-top:6px;font-weight:800">'+untilW(rec.until)+' 쓰세요</div>':'')+'</div>'
       +how+staff);
@@ -293,7 +296,7 @@ window.GIFT=(function(){
   /* ── 내 선물함 (이 폰에서 받은 쿠폰) ── */
   function myBox(){
     var list=REC.filter(function(r){ return mine.indexOf(r.id)>=0; }), h='';
-    list.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; h+='<div class="mi"><b>'+(r.did?TIER[r.tier]+' · ':'')+esc(r.prize)+'</b><small>'+esc(r.gname)+' · '+hm(r.t)+(r.until&&!isOld(r)&&r.status!=='given'?' · '+untilW(r.until):'')+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-id="'+r.id+'">쿠폰 보기</button></div>'; });
+    list.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; h+='<div class="mi"><b>'+(r.did?TIER[r.tier]+' · ':'')+esc(smp(r.prize))+'</b><small>'+esc(r.gname)+' · '+hm(r.t)+(r.until&&!isOld(r)&&r.status!=='given'?' · '+untilW(r.until):'')+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-id="'+r.id+'">쿠폰 보기</button></div>'; });
     open('<button class="x" type="button" data-c="x">닫기 ✕</button><h3>내 선물함</h3>'+(h?'<div class="mlist">'+h+'</div>':'<div class="sum">'+(noGift()?'아직 받은 선물이 없어요.':'아직 받은 선물이 없어요. 놀이를 마치면 <b>푸짐한 선물</b>을 드려요!')+'</div>'));
     gs.querySelector('[data-c=x]').addEventListener('click',close);
     gs.querySelectorAll('.mi button').forEach(function(b){ b.addEventListener('click',function(){ coupon(find(b.getAttribute('data-id'))); }); });
@@ -397,7 +400,7 @@ window.GIFT=(function(){
       if(CL&&apin){ setTimeout(loadStats,0); }
       body=head+'<div class="stat"><div><b>'+td.length+'</b>오늘 참여자</div><div><b>'+td.filter(function(r){return r.win;}).length+'</b>이긴 참여자</div><div><b>'+wait+'</b>줄 선물</div><div><b>'+td.filter(function(r){return r.status==='given';}).length+'</b>전달 완료</div></div><div class="mlist">';
       if(!REC.length){ body+='<div class="sum">아직 기록이 없어요. 참여자가 놀이를 마치고 「선물 받기」를 누르면 여기에 쌓여요.</div>'; }
-      REC.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+(r.did||/^g/.test(r.tier)?TIER[r.tier]+' ':'')+esc(r.prize)+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
+      REC.forEach(function(r){ var st=ST[isOld(r)?'old':r.status]; body+='<div class="mi"><b>'+esc(r.name)+(r.seat?' · '+esc(r.seat):'')+' — '+(r.did||/^g/.test(r.tier)?TIER[r.tier]+' ':'')+esc(smp(r.prize))+'</b><small>'+hm(r.t)+' · '+esc(r.gname)+' · '+esc(r.opp||'')+(LVTAG[r.lv]?'('+LVTAG[r.lv]+')':'')+' · '+(r.win?'이김':'짐')+' · '+esc(r.detail||'')+' · 번호 '+esc(r.code)+' · <span style="color:'+st[1]+';font-weight:900">'+st[0]+'</span></small><button type="button" data-g="'+r.id+'"'+(r.status==='given'?' disabled':'')+'>'+(r.status==='given'?'전달함':'전달하기')+'</button></div>'; });
       body+='</div>'+(REC.length?'<button class="go light" type="button" data-c="clr">이 폰 기록 삭제</button>':'');
     }
     else if(tab==='gift'){
@@ -534,7 +537,7 @@ window.GIFT=(function(){
   }
   /* ── 우리 사업장 QR (261125) ── 가게 번호가 있으면 ?c=번호 · 없으면 기본 주소 */
   function qrURL(){ var b=String(window.NORI_URL||'https://www.loveflow.ai.kr/nori/').replace(/[?#].*$/,''); return C?b+'?c='+C:b; }
-  function prizeLine(){ var p=grapeOn()?'':onePrize(SET.prizes); return p?'놀이를 마치면 '+p:(noGift()?'휴대폰으로 옛날 놀이 한 번':'놀이를 마치면 선물'); }
+  function prizeLine(){ var p=grapeOn()?'':onePrize(SET.prizes); return p?'놀이를 마치면 '+p:(noGift()?'휴대폰으로 옛날 놀이 한 번':C?'놀이를 마치면 선물':'놀이를 마치면 선물이나 쿠폰'); }
   function qrPoster(){ if(typeof qrcode!=='function') return '';
     var q=qrcode(0,'M'); q.addData(qrURL()); q.make(); var n=q.getModuleCount();
     var W=1080,H=1440, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var g=cv.getContext('2d'); if(!g) return '';
@@ -556,7 +559,7 @@ window.GIFT=(function(){
 
   /* ── 메인 화면에 선물 · 상호 반영 ── */
   function marquee(){ giftFix(); var m=document.querySelector('.mq-in'); if(!m) return;
-    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(k===n-1?GR.p[2]:GR.p[k])+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
+    if(grapeOn()){ var n=GR.go[0]+GR.go[1]+GR.go[2], h='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span>'; for(var k=0;k<n;k++) h+='<span><b>🍇 '+['한','두','세'][k]+' 송이</b>'+esc(smp(k===n-1?GR.p[2]:GR.p[k]))+'</span>'; m.innerHTML=h+'<span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; return; }
     /* v3.44b 대표 12/18 09:24: 「푸짐한 선물」 옆에 사탕 같은 작은 선물 이름을 띄우지 않음 · 서버 답 전에도 같은 글 */
     m.innerHTML='<span class="tag">푸짐한 선물</span><span>이곳 사장님의 마음과 정성을 담아 선물을 준비했습니다</span><span><b>받는 법</b>놀이를 마치면 「선물 받기」</span>'; }
   function shopText(){ var s=shop(); if(!C&&/다복$/.test(s)) s='다복'; document.querySelectorAll('.shopN').forEach(function(e){ e.textContent=s; }); var r=document.querySelector('.room'); if(r&&r.childNodes[1]){ r.childNodes[1].nodeValue=s+' 이야기방'; } }
