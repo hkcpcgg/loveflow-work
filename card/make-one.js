@@ -474,9 +474,11 @@
     setTimeout(function () { focus1(); if (k === 'env' && innerWidth <= 760) { top1(); } else { var r = row(k); D.documentElement.style.setProperty('--st', ((innerWidth <= 760 ? $('oL').getBoundingClientRect().height : 0) + bar()) + 'px'); if (innerWidth > 760) { window.scrollTo(0, 0); var R = $('oR'); R.scrollTo({ top: r.getBoundingClientRect().top - R.getBoundingClientRect().top + R.scrollTop - 10, behavior: 'smooth' }); } else { var y = r.getBoundingClientRect().top, lt = $('oL').getBoundingClientRect().bottom; if (Math.abs(y - lt) > 16 || y < lt) { r.scrollIntoView({ block: 'start', behavior: 'smooth' }); } } } }, k === 'send' ? 260 : 60);   /* v3.4 이미 제자리면 안 움직임 */
   }
   /* 새해 동안 그림은 늘 테마 화면(/newyear/)에서 고름: 뒤로 가기 · 1번 「수정」 · 「내 사진으로 바꾸기」도 같은 화면으로(대표 12/31 17:46 「경로 하나로」 · 18:13) · 적어 둔 이름 · 인사말 · 서명 · 명단은 그대로 두고 그림만 바뀜 */
+  addEventListener('pageshow', function (e) { if (e.persisted) { window.LF_GO7 = 0; } });
   function repick() {
     if (!step || ED || sent || step === 'send' || !NYF || Date.now() >= Date.UTC(2027, 0, 15, 15) || Q.get('old') || Q.get('occ') || !done.art) { return false; }
-    clearTimeout(KT); var o = snapD(), go = function () { try { sessionStorage.setItem('lfSwap', '1'); } catch (e) { } var u = new URLSearchParams(); ['ev', 'from', 'sale', 'way'].forEach(function (k) { if (Q.get(k)) { u.set(k, Q.get(k)); } }); location.href = '/newyear/' + (u.toString() ? '?' + u : ''); };
+    if (window.LF_GO7) { return true; } window.LF_GO7 = 1;   /* 넘어가는 중 · 뒤로 가기 기록을 더 쌓지 않음(마케-1231-41) */
+    clearTimeout(KT); var o = snapD(), go = function () { try { sessionStorage.setItem('lfSwap', '1'); } catch (e) { } var u = new URLSearchParams(); ['ev', 'from', 'sale', 'way'].forEach(function (k) { if (Q.get(k)) { u.set(k, Q.get(k)); } }); location.replace('/newyear/' + (u.toString() ? '?' + u : '')); };
     idb(function (db) { if (!db) { go(); return; } try { var t = db.transaction('d', 'readwrite'); t.objectStore('d').put(JSON.parse(JSON.stringify(o)), 'one'); t.oncomplete = go; t.onerror = go; } catch (e) { go(); } }); return true;
   }
   function open(k) {
@@ -503,7 +505,7 @@
   window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (shut()) { return true; } if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
   $('mute').onclick = null;
   /* 대표 12/18 10:04 휴대폰 뒤로 가기를 누르면 화면 밖으로 나가 버림 → 앞 줄로(1번에서 누르면 그때 나감) */
-  try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { if (LF_WAY.back()) { history.pushState({ lfo: 1 }, '', location.href); } else { history.back(); } }); } catch (eH) { }
+  try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { if (LF_WAY.back()) { if (!window.LF_GO7) { history.pushState({ lfo: 1 }, '', location.href); } } else { history.back(); } }); } catch (eH) { }
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
