@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1080}});await p.goto('http://localhost:8797/');await p.evaluate(()=>{document.body.classList.add('sq');go(0)});await p.waitForTimeout(1500);await p.screenshot({path:'sq.png'});await b.close()})()
