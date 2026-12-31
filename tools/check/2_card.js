@@ -50,8 +50,8 @@ const ST2 = require('./2_step.js'), { at, next, go: H, more } = ST2;   /* 칸 �
 const keys = p => p.evaluate(() => JSON.parse(localStorage.getItem('lfCardKeys') || '{}'));
 async function part(n, f) { try { return await f(); } catch (e) { BAD.push(n + ' 도중 멈춤 — ' + String(e.message).split('\n')[0].slice(0, 200)); } }
 async function sigDraw(p) {
-  const s = p.locator('#oR [data-s=sig] .pad'); await s.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const lk = p.locator('.lfhw-lock:visible'); if (await lk.count()) { await lk.first().click(); await p.waitForTimeout(300); }
-  const b = await s.locator('canvas').first().boundingBox(); await p.mouse.move(b.x + 30, b.y + 40); await p.mouse.down(); for (let i = 0; i < 12; i++) { await p.mouse.move(b.x + 30 + i * 12, b.y + 40 + (i % 2 ? 30 : 0)); } await p.mouse.up(); await p.waitForTimeout(500);
+  await p.locator('.oSb').click(); await p.waitForTimeout(400); const s = p.locator('.oSs .pad'); await p.waitForTimeout(500); const lk = p.locator('.lfhw-lock:visible'); if (await lk.count()) { await lk.first().click(); await p.waitForTimeout(300); }
+  const b = await s.locator('canvas').first().boundingBox(); await p.mouse.move(b.x + 30, b.y + 40); await p.mouse.down(); for (let i = 0; i < 12; i++) { await p.mouse.move(b.x + 30 + i * 12, b.y + 40 + (i % 2 ? 30 : 0)); } await p.mouse.up(); await p.waitForTimeout(500); await p.locator('.oSs .oN').click(); await p.waitForTimeout(400);
 }
 /* 만들기 — 끝 상자가 뜰 때까지 */
 async function make(p, o) {

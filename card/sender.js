@@ -1,4 +1,4 @@
-/* ★ 현재 버전 ▶ card/sender.js · v1.2 · 261231 · 2번 상품창 · 다른 사이트에서 불러도 명단 양식 주소가 맞음(우리-1231-08 ④) · (이전) v1.1 · 문자와 링크로 보내는 분은 봉투 그림을 미리 안 올림(총괄-1231-26 ④) · (이전) v1 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
+/* ★ 현재 버전 ▶ card/sender.js · v1.3 · 261231 · 2번 상품창 · only 를 주면 명단만 넣는 화면(카드 만들기 2번에서 엶 · 대표 12/31 17:07) · (이전) v1.2 · 다른 사이트에서 불러도 명단 양식 주소가 맞음(우리-1231-08 ④) · (이전) v1.1 · 문자와 링크로 보내는 분은 봉투 그림을 미리 안 올림(총괄-1231-26 ④) · (이전) v1 · [대표 12/31 11:54 「전체 방에 필요에 따라서 사용할 수 있도록 공유하라」 · 우리-1231-06 ⑦] 한 분 한 분께 이름을 불러 보내기 = 모든 상품이 함께 쓰는 부품
    명단(적기 · 붙여 넣기 · 엑셀) › 이름 · 호칭 수정 · 같은 이름 · 가나다순 › 10명씩 한 분씩 보내기 › 보낸 분과 남은 분
    명단 · 번호 · 결과는 이 휴대폰에만(localStorage) · 우리 서버에 안 보냄 · 카카오톡과 문자는 보내는 분이 한 분씩 누름(한꺼번에 보내는 것이 아님) · 도착은 알 수 없음
    앞에 부를 것: /card/list.js(받는 분 말 · 명단 읽기) · uriyagi card/env.js(봉투) · /lf/send.js(문자 첫마디를 쓸 때)
@@ -64,11 +64,11 @@ function draw(){
  else if(cov==='ask'){nm='명단 파일';h='<p class="q">어느 칸이 이름인가요?</p>'+UPL.ask.map(function(c){return '<button type="button" class="sub" data-col="'+c.c+'">'+c.s.map(esc).join(' · ')+'</button>'}).join('')}
  else if(cov==='check'){nm='올린 명단 확인';var g=T(),b=UPL.L.filter(function(r){return !r.ok}),m=g.length;h='<p class="q">올린 명단 · 모두 <b>'+m+'명</b></p>'+(m>U?TEN:'')+(m>1?seg():'')+'<div class="li">'+groups(g,1)+'</div>'+(b.length||dups(every()).length?'<div class="fxs">'+(b.length?'<div class="row"><p>'+(b[0].t.length>24?'너무 긴 이름':'쓸 수 없는 글자가 있는 이름')+' '+b.length+'명<small>'+esc(b[0].x)+'</small></p><button type="button" data-ed="b">수정</button></div>':'')+dupRow(every())+'</div>':'')+'<button type="button" class="big" data-a="put"'+(m?'':' disabled')+'>보낼 명단에 넣기<small>'+m+'명</small></button>'}
  else if(cov==='list'){nm='보낼 명단';h='<p class="cnt">'+two(s,n-s)+'</p><div class="li">'+groups(L,0)+'</div>'}
- else if(pg===2)h='<p class="q">보낼 명단'+(n?' · 모두 <b>'+n+'명</b>':'')+'</p>'+(n>U?TEN:'')+(n>1&&!s?seg():'')+(n?'<div class="li">'+groups(L,1)+'</div>'+(dups(L).length&&!s?'<div class="fxs">'+dupRow(L)+'</div>':''):'<p class="em">아래에서 이름을 넣으면<br>여기에 차례로 쌓입니다</p>')+'<form class="add" data-f="add"><input aria-label="받는 분 이름" placeholder="예) 김민수 대표" autocomplete="off" enterkeyhint="done" value="'+esc(typed)+'"><button>보낼 명단에 넣기</button></form><button type="button" class="sub" data-a="up">단체 · 모임 명단 올리기</button>'+(i>=0?'<button type="button" class="big" data-a="go">다음 ›<small>'+(n>U?(k+1)+'회 ':'')+(x.length-gs)+'명에게 한 분씩 보내기</small></button>':'');
+ else if(pg===2)h='<p class="q">보낼 명단'+(n?' · 모두 <b>'+n+'명</b>':'')+'</p>'+(n>U?TEN:'')+(n>1&&!s?seg():'')+(n?'<div class="li">'+groups(L,1)+'</div>'+(dups(L).length&&!s?'<div class="fxs">'+dupRow(L)+'</div>':''):'<p class="em">아래에서 이름을 넣으면<br>여기에 차례로 쌓입니다</p>')+'<form class="add" data-f="add"><input aria-label="받는 분 이름" placeholder="예) 김민수 대표" autocomplete="off" enterkeyhint="done" value="'+esc(typed)+'"><button>보낼 명단에 넣기</button></form><button type="button" class="sub" data-a="up">단체 · 모임 명단 올리기</button>'+(O.only?(n?'<button type="button" class="big" data-a="ok">명단 다 넣었어요<small>'+n+'명 · 카드 만들기로 돌아가기</small></button>':''):i>=0?'<button type="button" class="big" data-a="go">다음 ›<small>'+(n>U?(k+1)+'회 ':'')+(x.length-gs)+'명에게 한 분씩 보내기</small></button>':'');
  else if(pg===3&&i>=0)h='<p class="num">'+(n>U?(k+1)+'회 · ':'')+x.length+'명 가운데 <b>'+(gs+1)+'</b>번째</p><div class="dot" aria-hidden="true">'+x.map(function(r,q){return '<i class="'+(r.w?'on':k*U+q===i?'now':'')+'"></i>'}).join('')+'</div>'+(hasPack()&&CardEnv.inline?'<div class="envh"></div>':pic())+'<p class="nm'+(an?' in':'')+'">'+esc(L[i].t)+(twin(L[i],L)?'<small>'+hid(L[i].p)+'</small>':'')+'</p><button type="button" class="big kk" data-w="카카오톡">카카오톡으로 보내기</button><div class="two'+(MOB?'':' o')+'">'+(MOB?'<button type="button" class="sub" data-w="문자">문자로 보내기</button>':'')+'<button type="button" class="sub" data-w="링크">링크 복사</button></div><button type="button" class="cnt" data-a="list" aria-label="보낼 명단 보기">'+two(s,n-s)+'</button>';
  else if(pg===4)h='<div class="sp"></div><p class="t1">'+(DONE+1)+'회 '+(G[DONE]||[]).length+'명에게<br>보냈습니다</p><div class="rd">'+G.map(function(y,q){var z=sentOf(y)===y.length;return '<div class="'+(z?'ok':q===k?'nx':'')+'"><b>'+(q+1)+'회</b><span>'+y.length+'명</span><em>'+(z?'✓ 보냄':q===k?'다음':'남음')+'</em></div>'}).join('')+'</div><p class="cnt">'+two(s,n-s)+'</p><div class="sp"></div><button type="button" class="big" data-a="go">'+(k+1)+'회 '+(x.length-gs)+'명 이어서 보내기</button><a class="sub" href="'+esc(O.later)+'">나중에 이어서 하기</a>';
  else h=pic()+'<p class="t1">'+s+'명에게<br>마음을 전했습니다</p><div class="sp"></div><button type="button" class="big" data-a="list">보낸 명단 보기</button>';
- SY.hidden=true;W.innerHTML=(kept?'':'<p class="nk" role="alert">이 휴대폰에 명단을 저장하지 못했어요. 이 화면을 닫지 마세요</p>')+h;an=0;document.body.setAttribute('data-lf-title',nm);if(window.LFX_crumb)LFX_crumb(O.title,nm);
+ SY.hidden=true;W.innerHTML=(kept?'':'<p class="nk" role="alert">이 휴대폰에 명단을 저장하지 못했어요. 이 화면을 닫지 마세요</p>')+h;an=0;document.body.setAttribute('data-lf-title',nm);if(window.LFX_crumb)LFX_crumb(O.title,nm);if(O.name)O.name(cov?nm:'보낼 명단');
  var l=W.querySelector('.li'),y=W.querySelector('.rw.nw');if(l)l.scrollTop=y?y.offsetTop-l.offsetTop-l.clientHeight/2:st;NEW=null;fit();
  var e=W.querySelector('.envh');if(e)CardEnv.inline(e,envc(cov==='edit'?EDT:L[i]),{still:1});if(pg===3&&!cov&&i>=0&&kway())prep(L[i]);
 }
@@ -111,7 +111,7 @@ W.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
  if(d.ed){EDT=d.ed==='b'?UPL.L.filter(function(r){return !r.ok})[0]:T()[+d.ed];BACK=cov;cov='edit';deep();return draw()}
  if(d.del){if(UPL)UPL.L.splice(UPL.L.indexOf(T()[+d.del]),1);else{L.splice(+d.del,1);save()}return draw()}
  if(d.undo)return undo(+d.undo,L[+d.undo].t+' 되돌렸습니다');
- if(d.a==='back')return back();
+ if(d.a==='back')return back();if(d.a==='ok')return O.only(L.length);
  if(d.a==='put'){var N=T(),b=L.reduce(function(m,r){return Math.max(m,r.o||0)},0)+1;N.forEach(function(r){L.push({t:r.t,n:r.n,h:r.h,p:r.p||'',o:b+(r.o||0),w:'',at:0})});UPL=null;order();save();cov='';pg=2;op=-1;draw();shut();return say(N.length+'명을 넣었습니다')}
  if(d.a==='go'){pg=3;cov='';deep();draw()}else if(d.a==='up'||d.a==='file'||d.a==='list'||d.a==='dup'){cov=d.a;op=d.a==='list'&&cur()>=0?Math.floor(cur()/U):-1;deep();draw()}});
 /* 올린 명단 › 확인 화면 */
@@ -127,7 +127,7 @@ window.addEventListener('resize',fit);setTimeout(fit,600);setTimeout(fit,2000);
 /* 시작: 적어 둔 명단이 있으면 그 자리부터 */
 var o0=all()[O.id];L=o0&&Array.isArray(o0.L)?o0.L.map(full):[];if(o0&&o0.s)HOW=o0.s;
 if(!L.length)(O.first||[]).forEach(function(t){t=to(String(t));if(okn(t))L.push(full({t:t,p:'',w:'',at:0}))});
-if(nsent()&&cur()>=0)pg=3;draw();
+if(!O.only&&nsent()&&cur()>=0)pg=3;draw();
 return {draw:draw}}
 /* 시작하지 못할 때 한 화면(카드를 못 찾음 등) */
 function stop(t,h,b){ready();document.getElementById('w').innerHTML='<div class="sp"></div><p class="q">'+t+'</p><div class="sp"></div><a class="sub" href="'+h+'">'+b+'</a>'}
