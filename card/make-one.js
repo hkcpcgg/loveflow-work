@@ -502,10 +502,10 @@
   function bizOpt(m) { return { what: '카드', ask: false, on: true, fields: ['name', 'tel', 'addr'], value: m || null, onChange: function () { biz(); drawAtt(); tie(); guide(); keep(); } }; }
   function mountBiz() { if (!window.LFBiz || $('lfBiz').__m) { return; } $('lfBiz').__m = 1; var m = ST.bizInfo || (LFBiz.remembered && LFBiz.remembered()); LFBiz.mount('lfBiz', bizOpt(m)); if (m && (m.name || m.tel)) { biz(); all(); } tie(); }
   function bar() { var t = D.querySelector('.lfx-top'); return t ? Math.round(t.getBoundingClientRect().height) : 56; }
-  window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (shut()) { return true; } if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
+  window.LF_WAY = { home: function () { location.href = '/card/home.html'; return true; }, back: function () { if (shut()) { return true; } if (ED && step !== 'send') { if (!step) { return false; } open(''); return true; } for (var i = 1; i < S.length; i++) { if (S[i][0] === step) { if (S[i - 1][0] === 'art' && window.LF_POP !== 1 && !window.LF_GO7 && history.state && history.state.lfo) { if (!window.LF_POP) { window.LF_POP = 2; history.back(); } return true; } open(S[i - 1][0]); return true; } } if (step === 'send') { open('env'); return true; } return false; }, fwd: function () { return false; } };
   $('mute').onclick = null;
   /* 대표 12/18 10:04 휴대폰 뒤로 가기를 누르면 화면 밖으로 나가 버림 → 앞 줄로(1번에서 누르면 그때 나감) */
-  try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { if (LF_WAY.back()) { if (!window.LF_GO7) { history.pushState({ lfo: 1 }, '', location.href); } } else { history.back(); } }); } catch (eH) { }
+  try { history.pushState({ lfo: 1 }, '', location.href); addEventListener('popstate', function () { window.LF_POP = 1; var ok = LF_WAY.back(); window.LF_POP = 0; if (ok) { if (!window.LF_GO7) { history.pushState({ lfo: 1 }, '', location.href); } } else { history.back(); } });   /* 화면 위쪽 「‹」도 휴대폰의 뒤로와 같은 길로(그때-1231-24) */ } catch (eH) { }
 
   /* ── 만들던 것 — 묻는 창 없이 그대로 이어지고, 「새로 만들기」 하나만 ── */
   var KT = 0, NO = false;
