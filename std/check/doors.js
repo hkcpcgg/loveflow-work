@@ -3,6 +3,7 @@
    ① 문 표(std/doors.json)의 문을 모두 열어 첫 화면과 무료 · 결제를 견줌  ② 제자리에 있어야 하는 것이 끌려가지 않는지  ③ 실제 버튼을 눌러 같은 화면인지
    ④ 첫 화면 › 그림 › 만들기에서 휴대폰의 뒤로와 화면의 「‹」로 나가지는지  ⑤ 저장소를 훑어 표에 없는 새 화면 · 새 꼬리가 있으면 틀림
    ⑥ 행사가 끝난 뒤에는 새해 화면으로 안 가는지
+   ⑦ 손님께 나가는 주소가 짧은지(한 분 선물권을 실제로 복사해 길이를 잼 · 카드를 보내는 화면이 긴 주소를 짓지 않는지) [대표 12/31 18:01]
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 'use strict';
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs'); const ROOT = process.env.LF_ROOT || path.resolve(__dirname, '../..');
@@ -41,6 +42,15 @@ const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascri
     await pool(d.in.concat(more), 4, async ([u, want]) => { const p = await open(T); await go(p, u); const free = await p.evaluate(() => { const a = document.querySelector('a.mk'); return a ? (/ev=gift26/.test(a.getAttribute('href')) ? '무료' : '결제') : '?'; }).catch(() => '?'); const ok = on(p) === d.first && (!want || free === want) && !p.E.length; say(ok, '문 ' + u + ' › ' + at(p) + ' · ' + free + (want && free !== want ? ' (기대 ' + want + ')' : '') + (p.E[0] ? ' · 오류 ' + p.E[0] : '')); await p.context().close(); });
     /* ② */
     await pool(d.stay, 4, async ([u, why]) => { const p = await open(T); await go(p, u); say(on(p) !== d.first, '제자리 ' + u + ' (' + why + ') › ' + at(p)); await p.context().close(); });
+    /* ⑦ */
+    if (d.out) { const long = d.out.files.filter(f => new RegExp(d.out.ban).test(fs.readFileSync(path.join(ROOT, f), 'utf8'))); say(!long.length, '나가는 카드 주소 · 긴 주소를 짓는 화면' + (long.length ? ': ' + long.join(' · ') : ' 없음'));
+      const p = await open(T); await go(p, d.out.gift); await p.waitForTimeout(2000);
+      await p.evaluate(() => { window.__o = []; LFSend.copy = t => window.__o.push(t); }).catch(() => { });
+      await p.locator('button:visible', { hasText: '한 분 한 분께' }).first().click({ timeout: 5000 }).catch(() => { }); await p.waitForTimeout(500);
+      await p.locator('input.to:visible').first().fill(d.out.names[0], { timeout: 5000 }).catch(() => { }); await p.locator('input.fr:visible').first().fill(d.out.names[1], { timeout: 5000 }).catch(() => { });
+      await p.locator('.sc:visible').first().click({ timeout: 5000 }).catch(() => { }); const o = await p.evaluate(() => window.__o || []).catch(() => []);
+      const u = ((o[0] || '').match(/https?:\/\/\S+/) || [''])[0]; say(u && u.length <= d.out.max, '나가는 선물권 주소 ' + u.length + '자 · ' + (u || o[0]));
+      if (u) { await go(p, u.replace(L, '')); const q = new URL(p.url()).searchParams; say(q.get('t') === d.out.names[0] + ' 님께' && q.get('f') === d.out.names[1], '그 주소를 열면 받는 분과 보낸 분이 맞음 › ' + decodeURIComponent(at(p))); } await p.context().close(); }
     /* ③ */
     await pool(d.press, 3, async ([u, t]) => { const p = await open(T); await go(p, u); await p.waitForTimeout(2500); const n = await p.evaluate(t => { const r = new RegExp(t), a = [...document.querySelectorAll('a,button')].filter(x => r.test((x.textContent || '').trim()) && x.getClientRects().length); if (a[0]) { a[0].click(); } return a.length; }, t); await settle(p); say(n > 0 && on(p) === d.first, '버튼 ' + u + ' 「' + t + '」 ' + n + '개 › ' + at(p)); await p.context().close(); });
     /* ④ */
