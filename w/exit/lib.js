@@ -1,0 +1,13 @@
+const { chromium } = require('playwright'); const path=require('path'),fs=require('fs');
+const L='https://www.loveflow.ai.kr';
+const UA={kk:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 KAKAOTALK 10.9.0',m:'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36',pc:'Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 Chrome/131.0 Safari/537.36'};
+const VP={tall:{width:390,height:844},small:{width:360,height:740},land:{width:844,height:390},pc:{width:1366,height:850}};
+async function ctx(b,root,o={}){const c=await b.newContext({userAgent:UA[o.ua||'m'],viewport:VP[o.vp||'tall'],serviceWorkers:'block'});
+ await c.addInitScript(t0=>{const D=Date,d=D.parse(t0)-D.now();window.Date=class extends D{constructor(...a){if(a.length){super(...a)}else{super(D.now()+d)}}static now(){return D.now()+d}}},o.at||'2026-12-31T18:30:00+09:00');
+ if(o.ls)await c.addInitScript(x=>{try{for(const k in x)if(localStorage.getItem(k)===null)localStorage.setItem(k,x[k])}catch(e){}},o.ls);
+ const p=await c.newPage(); p.errs=[];p.blocked=new Set();p.miss=[];p.on('pageerror',e=>p.errs.push(e.message)); p.on('dialog',d=>d.dismiss().catch(()=>{}));
+ await c.route('**/*',r=>{const s=r.request().url(),u=new URL(s); if(/(^|\.)loveflow\.ai\.kr$/.test(u.hostname)){let x=decodeURIComponent(u.pathname); let f=path.join(root,x); if(fs.existsSync(f)&&fs.statSync(f).isDirectory()){ if(!x.endsWith('/'))return r.fulfill({status:301,headers:{location:x+'/'+u.search}}).catch(()=>{}); f=path.join(f,'index.html');} if(fs.existsSync(f))return r.fulfill({path:f}).catch(()=>{}); p.miss.push(x); return r.fulfill({status:404,body:''}).catch(()=>{});}
+  if(u.hostname==='uriyagi.kr'&&require('fs').existsSync('/home/claude/uri'+decodeURIComponent(u.pathname))&&!u.pathname.endsWith('/'))return r.fulfill({path:'/home/claude/uri'+decodeURIComponent(u.pathname),headers:{'access-control-allow-origin':'*'}}).catch(()=>{}); if(/a=evopen/.test(s))return r.fulfill({contentType:'text/javascript',body:u.searchParams.get('cb')+'({"ok":true,"open":true})'}).catch(()=>{}); p.blocked.add(u.hostname); return r.abort().catch(()=>{});});
+ return [c,p];}
+const st=p=>p.evaluate(()=>({url:location.pathname+location.search,h:((document.querySelector('h1')||{}).innerText||document.title||'').replace(/\s+/g,' ').slice(0,40),kk:!!document.getElementById('lfKkOut'),vis:getComputedStyle(document.documentElement).visibility,over:document.documentElement.scrollWidth-innerWidth,free:window.LFRoute?LFRoute.decide('card','ny').free:null,len:document.body.innerText.length})).catch(e=>({url:'?'+e.message.slice(0,50)}));
+module.exports={chromium,L,ctx,st,NEW:'/home/claude/new',OLD:'/home/claude/old'};
