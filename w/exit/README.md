@@ -7,3 +7,5 @@
 - live.js : 실제 사이트 보기(서버 쓰기는 막고 info 만)
 - 나가는 길 시험의 본체는 본판 쪽 std/check/nori-back.js
 - end.js <저장소> <길 A,B,C,D,E> [놀이 이름들] [초] : 놀이를 끝까지 한 뒤 나가 봄(한 길에 8 ~ 12분 · 봅슬레이 때문에 초는 480). nest.js : 놀이판 속에 놀이판이 열린 뒤를 봄
+- live-back.js : 실제 사이트 파일로 나가는 길 시험(서버로 가는 쓰기는 막음). LF_ROOT=<저장소> node live-back.js
+- sh.js <저장소> <꼬리표> : 놀이 화면 여섯을 찍음 / card.js : 결과 카드(k_card.jpg)를 새로 찍음 / pen.js : 벌칙 칸 글 색. 세 파일 안의 /home/claude/out · g · old 자리는 그때 맞춰 고침
