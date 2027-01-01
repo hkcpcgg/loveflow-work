@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/intake.py · v0.6 시험판 · 270101 · 0번 총괄창 · [대표 1/1 20:27 「줄일 건 줄이고」 · 20:31 「다른 노는 창에서 바로 받아 가지고 검수를 하게 하면 되지」] 검수는 만든 창만 빼고 아무 창이나 · 검수한 창이 길 표까지 한 번에 채움 · 결제와 개인정보는 여전히 검수 둘 · 부품 판 번호(?v=)만 바뀐 줄은 결제로 안 침 · 검수 번호가 늘어도 길 표를 다시 안 올림
+# ★ 현재 버전 ▶ tools/gate/intake.py · v0.7 시험판 · 270101 · 0번 총괄창 · [대표 1/1 21:58 「2번이 검수를 해. 3번이 포괄적 확인을 해서 1번으로 다시 돌려주면」 · 20:31 「다른 노는 창에서 바로 받아」] 창 셋이 서로 달라야 함: 만든 창 › 검수 창 › 포괄 확인 창 › 만든 창이 올림 · 둘은 손이 빈 창 아무나 · 결제와 개인정보도 셋이 보고 승인 요청에 표시 · 부품 판 번호(?v=)만 바뀐 줄은 결제로 안 침 · 검수 번호가 늘어도 길 표를 다시 안 올림
 #   (이전) tools/gate/intake.py · v0.5 시험판 · 261230 · [5번 운영창 운영-1229-16 ② ③] 정한 검수 창과 넓게 볼 창만 받음(owners.json 의 duty) · 결제와 개인정보는 검수 번호 둘 · 넓게 볼 창이 다른 것은 한 묶음에 못 넣음 · (이전) v0.4 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치」] 만든 창 · 검수한 창 · 넓게 본 창이 모두 달라야 하고, 고친 것이 닿는 길(wide.py)마다 답이 있어야 묶음 · (이전) v0.3 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
 # 하는 일: 작업용 저장소에 올라온 것 가운데 「낼 것 목록」에 적힌 가지만 가져와, 지금 main 위에 하나로 묶어 변경안 가지를 만듦.
 # 안 하는 일: main 에 올리지 않음 · 가져온 파일을 실행하지 않음 · 허락 안 된 자리는 하나라도 있으면 통째로 멈춤.
@@ -65,7 +65,7 @@ def queue():
         if who(r) == i['by']:
             raise Stop('%s: 만든 창(%s번)이 스스로 검수함' % (b, i['by']))
         r2 = i.get('review2')
-        if r2 is not None and (not isinstance(r2, str) or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', r2) or who(r2) in (None, i['by'], who(r))):
+        if r2 is not None and (not isinstance(r2, str) or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', r2) or who(r2) in (None, i['by'], who(r))):   # 더 보고 싶을 때만 적는 칸
             raise Stop('%s: 두 번째 검수(review2)는 만든 창도 첫 검수 창도 아닌 창의 번호여야 함' % b)
         o = i.get('ok', [])
         if not isinstance(o, list) or len(o) > 6 or not all(isinstance(x, str) and re.fullmatch(r'(%s)-[0-9]{4}-[0-9]{2,3}' % '|'.join(OWN['names'].values()), x) for x in o):
@@ -102,7 +102,7 @@ def money(i, base, sha, ch):   # 결제 · 개인정보를 건드리나: 자리�
     return False
 
 
-def broad(q, L, W, seal):   # 길 표: 만든 창이 아닌 창이 닿는 길을 모두 봤는지 · 검수한 창이 함께 채워도 됨
+def broad(q, L, W, seal):   # 포괄 확인: 만든 창도 검수한 창도 아닌 셋째 창이 닿는 길을 모두 봤는지
     try:
         if int(git('cat-file', '-s', q + ':wide.json')) > 200000:
             raise Stop('넓은 검토 글이 너무 큼')
@@ -117,6 +117,8 @@ def broad(q, L, W, seal):   # 길 표: 만든 창이 아닌 창이 닿는 길을
     for i in L:
         if by == i['by']:
             raise Stop('%s: 만든 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
+        if by in (who(i['review']), who(i.get('review2') or '')):
+            raise Stop('%s: 검수한 창(%s번)이 포괄 확인까지 함 · 셋째 창이 볼 것' % (i['branch'], by))
         if by in helped(i):
             raise Stop('%s: 확인 번호(ok)를 준 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
     if A.get('list') != wide_id(L):
@@ -217,8 +219,8 @@ def main():
         ch = look(bases[0], s, b)
         say, none = owned(i, ch)
         two = money(i, bases[0], s, ch)
-        if two and not i.get('review2') and not ONLY_WAYS:
-            raise Stop('%s: 결제나 개인정보를 건드림 · 다른 창의 검수가 하나 더 있어야 함(review2)' % b)
+        if two:
+            note.append('%s · 결제나 개인정보에 닿음 · 금액과 결제 길을 한 번 더 볼 것' % clean(b, 80))
         note += ['%s · 다른 창 몫 %d개 · 담당 창 확인 %s' % (clean(b, 80), len(v), k) for k, v in say.items()] + (['%s · 담당 안 적힌 파일 %d개: %s' % (clean(b, 80), len(none), ', '.join(clean(p, 80) for p in none[:8]))] if none else [])
         r = subprocess.run(['git', '-C', REPO, 'merge-tree', '--write-tree', '--name-only', '--no-messages', '--merge-base', bases[0], head, s], capture_output=True, env=ENV)
         if r.returncode == 1:

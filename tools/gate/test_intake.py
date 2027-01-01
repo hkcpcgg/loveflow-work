@@ -21,7 +21,7 @@ def form(items):   # 넓은 검토 빈 표를 받음(못 받으면 None)
     r = sh([sys.executable, '-I', T, 'ways', R, S], D); return json.loads(r.stdout) if r.returncode == 0 and r.stdout.startswith('{') else None
 NO = {'0': '총괄', '1': '우리', '2': '상품', '4': 'AI', '5': '운영', '6': '마케'}
 def fill(F, by=None, no=None):
-    by = by or '5';   # 검수한 창이 표까지 채움
+    by = by or '6';   # 만든 창도 검수 창도 아닌 셋째 창
     no = no or NO.get(by if isinstance(by, str) else '6', '마케') + '-1229-50'
     F.update(by=by, no=no); [v.update(result='ok', saw='%d 눌러 보니 앞과 같음' % k) for k, v in enumerate(F['ways'].values())]; return F
 def q(items, rawt=None, wide=0):
@@ -95,11 +95,11 @@ two(); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'two'); g(C, 'push', '-q', M, 'm
 ONE = br('name', lambda: w(C, 'card/make-one.js', '2')); I = [it('name', ONE, by='2')]; F = form(I)
 same('안 고친 짝과 들어오는 길을 스스로 찾음', set(F['ways']) == {'화면 card/make.html', '안 고친 짝 card/make-wiz.js', '들어오는 길 card/make.html?edit=', '들어오는 길 card/make.html?biz=', '조건 카카오톡 안에서 열 때', '조건 두 번째로 열 때', '조건 철이나 행사가 끝난 뒤'})
 def F2(f=lambda F: None, **k): x = fill(json.loads(json.dumps(F)), **k); f(x); return x
-t('넓은 검토가 없으면 막힘', False, I, '넓은 검토가 없음', wide=None); t('다 보면 됨 · 요청 글에 보임', True, I, wide=F2(), more=lambda R, b: body('넓은 검토: 5번 창 · 운영-1229-50 · 닿는 길 7개'))
+t('넓은 검토가 없으면 막힘', False, I, '넓은 검토가 없음', wide=None); t('다 보면 됨 · 요청 글에 보임', True, I, wide=F2(), more=lambda R, b: body('넓은 검토: 6번 창 · 마케-1229-50 · 닿는 길 7개'))
 t('안 고친 짝을 안 봤으면 막힘(12/28 일)', False, I, 'make-wiz.js', wide=F2(lambda x: x['ways'].pop('안 고친 짝 card/make-wiz.js')))
-t('빈 표 그대로는 막힘', False, I, '안 본 길 7개', wide={**F, 'by': '5', 'no': '운영-1229-50'}); t('흠이 있다고 적으면 막힘', False, I, '안 본 길 1개', wide=F2(lambda x: x['ways']['화면 card/make.html'].update(result='bad')))
+t('빈 표 그대로는 막힘', False, I, '안 본 길 7개', wide={**F, 'by': '6', 'no': '마케-1229-50'}); t('흠이 있다고 적으면 막힘', False, I, '안 본 길 1개', wide=F2(lambda x: x['ways']['화면 card/make.html'].update(result='bad')))
 t('본 것을 안 적으면 막힘', False, I, '안 본 길 1개', wide=F2(lambda x: x['ways']['화면 card/make.html'].update(saw='봄')))
-t('만든 창이 넓게 보면 막힘', False, I, '만든 창', wide=F2(by='2', no='상품-1229-50')); t('검수한 창이 표까지 채워도 됨', True, I, wide=F2(by='5', no='운영-1229-50')); t('검수 안 한 빈 창이 표를 채워도 됨', True, I, wide=F2(by='1', no='우리-1229-50')); t('남의 대장 번호로는 안 됨', False, I, '맞지 않음', wide=F2(no='그때-1229-50'))
+t('만든 창이 넓게 보면 막힘', False, I, '만든 창', wide=F2(by='2', no='상품-1229-50')); t('검수한 창이 포괄 확인까지 하면 막힘', False, I, '셋째 창', wide=F2(by='5', no='운영-1229-50')); t('셋째 창이면 어느 창이든 됨', True, I, wide=F2(by='1', no='우리-1229-50')); t('남의 대장 번호로는 안 됨', False, I, '맞지 않음', wide=F2(no='그때-1229-50'))
 t('만든 창이 스스로 검수하면 막힘', False, [it('name', ONE, by='2', r='상품-1229-08')], '스스로 검수'); t('모르는 창의 검수 번호', False, [it('name', ONE, by='2', r='아무-1229-08')], '어느 창')
 NEW = br('name', lambda: w(C, 'card/make-one.js', '3')); t('넓게 본 뒤 내용이 바뀌면 막힘', False, [it('name', NEW, by='2')], '바뀜', wide=F2()); t('넓은 검토 글이 깨짐', False, [it('name', NEW, by='2')], '못 읽음', wide=[1])
 g(C, 'checkout', '-qf', 'main')
@@ -118,20 +118,20 @@ t('창 번호가 목록 꼴이어도 죽지 않고 막힘', False, I, '맞지 �
 w(C, 'card/make-wiz.js', 'broken'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'wz'); g(C, 'push', '-q', M, 'main'); t('본 뒤 main 의 짝이 바뀌면 막힘', False, I, '같은 화면의 파일이 바뀜', wide=F2())
 # 정한 창만 (대표 12/29 17:38 · 운영-1229-16 ② ③ ④ ⑤)
 g(C, 'checkout', '-qf', 'main'); K = br('duty', lambda: w(C, 'card/k.html', H % '1')); N3 = br('n3', lambda: w(C, 'nori/n.html', H % '1')); Z = br('z0', lambda: w(C, 'lf/zz.js', '1')); PY = br('pay', lambda: w(C, 'card/pp.js', 'TossPayments(1)')); P0 = br('p0', lambda: w(C, 'pay.html', H % '1'))
-for z, no in (('0', '총괄'), ('1', '우리'), ('3', '그때'), ('4', 'AI'), ('5', '운영'), ('6', '마케')): t('2번 것을 %s번이 혼자 검수해도 됨' % z, True, [it('duty', K, by='2', r=no + '-1229-09')])
+for z, no in (('0', '총괄'), ('1', '우리'), ('3', '그때'), ('4', 'AI'), ('5', '운영'), ('6', '마케')): t('2번 것을 %s번이 검수하고 셋째 창이 포괄 확인' % z, True, [it('duty', K, by='2', r=no + '-1229-09')], wide=fill(form([it('duty', K, by='2', r=no + '-1229-09')]), '1' if z == '6' else '6'))
 t('만든 창은 여전히 막힘', False, [it('duty', K, by='2', r='상품-1229-09')], '스스로 검수'); t('0번 것과 2번 것과 3번 것도 함께 묶임', True, [it('duty', K, by='2'), it('z0', Z), it('n3', N3, by='3')])
 t('묶음 속 한 건이라도 만든 창이면 표를 못 채움', False, [it('duty', K, by='2'), it('z0', Z)], '만든 창', wide=fill(form([it('duty', K, by='2'), it('z0', Z)]), '0'))
-t('결제를 한 창만 보면 막힘(바뀐 줄)', False, [it('pay', PY, by='2')], 'review2'); t('결제를 두 창이 보면 됨', True, [it('pay', PY, by='2', review2='그때-1229-08')], more=lambda R, b: body('운영-1227-38 + 그때-1229-08'))
+t('결제 줄이 바뀌면 승인 요청에 표시', True, [it('pay', PY, by='2')], more=lambda R, b: body('결제나 개인정보에 닿음')); t('둘째 검수를 더 받아도 됨', True, [it('pay', PY, by='2', review2='그때-1229-08')], more=lambda R, b: body('운영-1227-38 + 그때-1229-08'))
 t('결제: 같은 창이 두 번은 막힘', False, [it('pay', PY, by='2', review2='운영-1229-08')], '첫 검수 창도 아닌'); t('결제: 만든 창이 둘째는 막힘', False, [it('pay', PY, by='2', review2='상품-1229-08')], '만든 창도')
-t('결제 화면 자리만으로도 두 창', False, [it('p0', P0)], 'review2'); t('0번이 만든 결제 화면도 두 창이면 됨', True, [it('p0', P0, review2='마케-1229-08')])
+t('결제 화면 자리만으로도 표시', True, [it('p0', P0)], more=lambda R, b: body('결제나 개인정보에 닿음')); t('검수를 둘 받은 결제 화면은 넷째 창이 포괄 확인', True, [it('p0', P0, review2='그때-1229-08')])
 # 판 번호만 바뀐 줄 (대표 1/1 20:27 · 羊 카드 일)
 PL = '<script>if(/paymentKey/.test(1)){document.write(\'<script src="/card/make-one.js?v=%s"></\'+\'script>\')}%s</script>'
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/pv.html', H % (PL % ('73', ''))); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'pv'); g(C, 'push', '-q', M, 'main')
 V = lambda n, x: [it(n, br(n, lambda: w(C, 'card/pv.html', H % x)), by='2')]
-t('결제 줄에서 부품 판 번호만 바뀌면 한 창으로 됨', True, V('v1', PL % ('74', ''))); t('판 번호와 함께 결제 줄의 다른 글자도 바뀌면 두 창', False, V('v2', PL % ('74', 'x()')), 'review2')
-t('결제 줄이 다른 부품을 부르면 두 창', False, V('v3', (PL % ('74', '')).replace('make-one', 'make-two')), 'review2'); t('결제 줄을 지우면 두 창', False, V('v4', 'x'), 'review2')
-t('판 번호 자리에 딴 글을 넣으면 두 창', False, V('v5', PL % ('74&a=b', '')), 'review2')
-t('결제 부품 파일 자체는 여전히 두 창', False, [it('v6', br('v6', lambda: w(C, 'lf/pay-one.js', '2')))], 'review2')
+t('결제 줄에서 부품 판 번호만 바뀌면 결제 표시 없음', True, V('v1', PL % ('74', '')), more=lambda R, b: not body('결제나 개인정보에 닿음')); t('판 번호와 함께 결제 줄의 다른 글자도 바뀌면 결제 표시', True, V('v2', PL % ('74', 'x()')), more=lambda R, b: body('결제나 개인정보에 닿음'))
+t('결제 줄이 다른 부품을 부르면 결제 표시', True, V('v3', (PL % ('74', '')).replace('make-one', 'make-two')), more=lambda R, b: body('결제나 개인정보에 닿음')); t('결제 줄을 지우면 결제 표시', True, V('v4', 'x'), more=lambda R, b: body('결제나 개인정보에 닿음'))
+t('판 번호 자리에 딴 글을 넣으면 결제 표시', True, V('v5', PL % ('74&a=b', '')), more=lambda R, b: body('결제나 개인정보에 닿음'))
+t('결제 부품 파일 자체는 여전히 결제 표시', True, [it('v6', br('v6', lambda: w(C, 'lf/pay-one.js', '2')))], more=lambda R, b: body('결제나 개인정보에 닿음'))
 # 4번 협업창이 찾은 틈 셋과 작은 것 (AI-0101-18)
 g(C, 'checkout', '-qf', 'main'); CK = br('ok-card', lambda: w(C, 'card/okc.html', H % '1')); OKC = lambda **k: [it('ok-card', CK, **{'ok': ['상품-1229-09'], **k})]
 t('틈 하나: 확인 번호를 준 창이 검수하면 막힘', False, OKC(r='상품-1229-10'), '함께 만든 창'); t('틈 하나: 둘째 검수로도 막힘', False, OKC(review2='상품-1229-10'), '함께 만든 창')
@@ -139,11 +139,11 @@ t('틈 하나: 길 표로도 막힘', False, OKC(), '확인 번호(ok)를 준 �
 PM = 'if(ok){\n%s}\n1\n2\n3\n%s'; PAYL = 'requestPayment(1);\n'
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/mv.js', PM % (PAYL, '')); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'mv'); g(C, 'push', '-q', M, 'main')
 Y = lambda n, p, x: [it(n, br(n, lambda: w(C, p, x)), by='2')]
-t('틈 둘: 결제 줄을 조건 밖으로 옮기면 두 창', False, Y('m1', 'card/mv.js', PM % ('', PAYL)), 'review2'); t('틈 둘: 바로 옆 줄로 옮겨도 두 창', False, Y('m2', 'card/mv.js', PAYL + PM % ('', '')), 'review2')
-t('틈 셋: 결제 부품을 부르는 줄', False, Y('m3', 'card/q.js', 'LFPayOne.open()'), 'review2')
-for f in ('lf/route.js', 'lf/event.js'): t('틈 셋: ' + f, False, [it('m4', br('m4', lambda: w(C, f, '1')))], 'review2')
-t('이상한 글자가 든 프로그램의 결제 줄', False, Y('m5', 'card/n.js', 'a\0b\nrequestPayment(1)'), 'review2'); t('.mjs 의 결제 줄', False, Y('m6', 'card/n.mjs', 'requestPayment(1)'), 'review2')
-FW = form([it('pay', PY, by='2', review2='그때-1229-08')]); t('표를 채운 뒤 둘째 검수 번호가 바뀌어도 표는 그대로 씀(1/1 羊 카드 일)', True, [it('pay', PY, by='2', review2='마케-1229-77')], wide=fill(FW))
+t('틈 둘: 결제 줄을 조건 밖으로 옮기면 결제 표시', True, Y('m1', 'card/mv.js', PM % ('', PAYL)), more=lambda R, b: body('결제나 개인정보에 닿음')); t('틈 둘: 바로 옆 줄로 옮겨도 결제 표시', True, Y('m2', 'card/mv.js', PAYL + PM % ('', '')), more=lambda R, b: body('결제나 개인정보에 닿음'))
+t('틈 셋: 결제 부품을 부르는 줄', True, Y('m3', 'card/q.js', 'LFPayOne.open()'), more=lambda R, b: body('결제나 개인정보에 닿음'))
+for f in ('lf/route.js', 'lf/event.js'): t('틈 셋: ' + f, True, [it('m4', br('m4', lambda: w(C, f, '1')))], more=lambda R, b: body('결제나 개인정보에 닿음'))
+t('이상한 글자가 든 프로그램의 결제 줄', True, Y('m5', 'card/n.js', 'a\0b\nrequestPayment(1)'), more=lambda R, b: body('결제나 개인정보에 닿음')); t('.mjs 의 결제 줄', True, Y('m6', 'card/n.mjs', 'requestPayment(1)'), more=lambda R, b: body('결제나 개인정보에 닿음'))
+FW = form([it('pay', PY, by='2', review2='그때-1229-08')]); t('표를 채운 뒤 둘째 검수 번호가 바뀌어도 표는 그대로 씀(1/1 羊 카드 일)', True, [it('pay', PY, by='2', review2='AI-1229-77')], wide=fill(FW))
 has('함께 쓰는 부품이면 우리 이야기 줄', lambda: w(C, 'lf/fresh.js', '1'), '우리 이야기 lf/fresh.js'); has('방 자리를 손으로 고쳐도 보임', lambda: w(C, 'r/C-1/index.html', H % 'x'), '길 못 찾음 r/C-1/index.html')
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/dm.html', H % ''.join('<a href="/card/mk.html?a%s=1">x</a>' % c for c in 'bcdefg')); w(C, 'card/mk.html', H % '1'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'mk'); g(C, 'push', '-q', M, 'main'); MK = br('mk2', lambda: w(C, 'card/mk.html', H % '2'))
 def nn(x, pre): [v.update(result='none', saw='글자만 고쳐서 상관없음') for k, v in x['ways'].items() if k.startswith(pre)]; return x
