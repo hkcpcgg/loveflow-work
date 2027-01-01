@@ -94,9 +94,9 @@ def money(i, base, sha, ch):   # 결제 · 개인정보를 건드리나: 자리�
     if any(p == a or (a[-1] == '/' and p.startswith(a)) for _, p in ch for a in OWN['two']):
         return True
     for p in [p for _, p in ch if p.lower().endswith(('.html', '.htm', '.js', '.mjs'))]:
-        d = git('diff', '--text', '--no-ext-diff', '--no-textconv', '--no-color', '-U0', base, sha, '--', ':(literal)' + p, raw=True).decode('utf-8', 'replace')
-        for h in re.split(r'^@@ .*$', d, flags=re.M)[1:]:   # 바뀐 덩이마다: 결제 줄이 든 덩이는 판 번호 말고 한 글자도 안 달라야 뺌(줄을 옮긴 것도 걸림)
-            L = h.split('\n'); old, new = ([VER.sub(r'\1?v=', x[1:]) for x in L if x[:1] == c] for c in '-+')
+        d = git('diff', '--text', '--no-ext-diff', '--no-textconv', '--no-color', '-U3', base, sha, '--', ':(literal)' + p, raw=True).decode('utf-8', 'replace')
+        for h in re.split(r'^@@ .*$', d, flags=re.M)[1:]:   # 바뀐 덩이마다: 위아래 세 줄 안에 결제 줄이 있으면 판 번호 말고 한 글자도 안 달라야 뺌(줄을 옮기거나 둘레의 조건을 바꾼 것도 걸림)
+            L = h.split('\n'); old, new = ([VER.sub(r'\1?v=', x[1:]) for x in L if x[:1] in (c, ' ')] for c in '-+')
             if old != new and any(PAY.search(x) for x in old + new):
                 return True
     return False
