@@ -133,7 +133,7 @@ t('결제 줄이 다른 부품을 부르면 두 창', False, V('v3', (PL % ('74'
 t('판 번호 자리에 딴 글을 넣으면 두 창', False, V('v5', PL % ('74&a=b', '')), 'review2')
 t('결제 부품 파일 자체는 여전히 두 창', False, [it('v6', br('v6', lambda: w(C, 'lf/pay-one.js', '2')))], 'review2')
 # 4번 협업창이 찾은 틈 셋과 작은 것 (AI-0101-18)
-OKC = lambda **k: [it('own-card', CA, ok=['상품-1229-09'], **k)]
+g(C, 'checkout', '-qf', 'main'); CK = br('ok-card', lambda: w(C, 'card/okc.html', H % '1')); OKC = lambda **k: [it('ok-card', CK, **{'ok': ['상품-1229-09'], **k})]
 t('틈 하나: 확인 번호를 준 창이 검수하면 막힘', False, OKC(r='상품-1229-10'), '함께 만든 창'); t('틈 하나: 둘째 검수로도 막힘', False, OKC(review2='상품-1229-10'), '함께 만든 창')
 t('틈 하나: 길 표로도 막힘', False, OKC(), '확인 번호(ok)를 준 창(2번)', wide=fill(form(OKC()), '2')); t('확인 준 창 말고 다른 창이 보면 됨', True, OKC(r='그때-1229-10'))
 PM = 'if(ok){\n%s}\n1\n2\n3\n%s'; PAYL = 'requestPayment(1);\n'
