@@ -6,9 +6,12 @@ os.makedirs(D + '/bin'); DB = D + '/db.json'; json.dump([], open(DB, 'w'))
 open(D + '/bin/gh', 'w').write('''#!%s -I
 import json,sys
 p=%r;L=json.load(open(p));a=sys.argv[1:]
-if a[1]=='list': print(json.dumps([x for x in L if x['open']]))
-elif a[1]=='create': L.append({'number':len(L)+1,'title':a[a.index('-t')+1],'body':sys.stdin.read(),'comments':[],'open':True})
-elif a[1]=='comment': L[int(a[2])-1]['comments'].append({'body':sys.stdin.read()})
+bot={'login':'github-actions[bot]','type':'Bot'}
+if a[0]=='api':
+    assert a[1]=='--paginate' and '--jq' in a; u=a[2].split('?')[0].split('/'); S=[x for x in L if x['open']] if u[-1]=='issues' else L[int(u[-2])-1]['comments']
+    for x in S: print(json.dumps({'number':x.get('number'),'title':x.get('title'),'body':x['body'],'pr':False,'who':x['user']['login'],'kind':x['user']['type']}))
+elif a[1]=='create': L.append({'number':len(L)+1,'title':a[a.index('-t')+1],'body':sys.stdin.read(),'comments':[],'open':True,'user':bot})
+elif a[1]=='comment': L[int(a[2])-1]['comments'].append({'body':sys.stdin.read(),'user':bot})
 elif a[1]=='close': L[int(a[2])-1]['open']=False
 json.dump(L,open(p,'w'))
 ''' % (sys.executable, DB)); os.chmod(D + '/bin/gh', 0o755)
@@ -17,7 +20,7 @@ def go(*runs):
     for n, r in enumerate(runs, 1):
         if r is None: continue
         os.makedirs('%s/%d' % (o, n)); json.dump({'R': [{'name': '길%d' % k, 'ok': k not in r, 'why': r[k] if isinstance(r, dict) and k in r else ''} for k in range(12)]}, open('%s/%d/result.json' % (o, n), 'w'))
-    r = subprocess.run([sys.executable, '-I', T, o], capture_output=True, text=True, env={**os.environ, 'PATH': D + '/bin:' + os.environ['PATH'], 'RUN': 'https://x/1'}); assert r.returncode == 0, r.stderr
+    r = subprocess.run([sys.executable, '-I', T, o], capture_output=True, text=True, env={**os.environ, 'PATH': D + '/bin:' + os.environ['PATH'], 'RUN': 'https://x/1', 'GH_REPO': 'o/r'}); assert r.returncode == 0, r.stderr
     L = json.load(open(DB)); return L, sum((x['body'] + ''.join(c['body'] for c in x['comments'])).count('@hkcpcgg') for x in L), sum(x['open'] for x in L)
 def t(n, y):
     global good, bad
@@ -34,4 +37,13 @@ L, c, o = go(); t('한 번 못 걸으면 안 부름', c == 3 and o == 1)
 L, c, o = go(); t('두 번 이어 못 걸으면 부름', c == 4); L, c, o = go(); t('계속 못 걸어도 한 번만', c == 4)
 L, c, o = go([]); t('다시 걸으면 닫음', o == 0)
 L, c, o = go([3]); t('첫 걷기만 틀리고 둘째 결과가 없으면 못 걸음', c == 4)
+# 남이 끼어들어도 부름 (그때-0101-18 ①)
+L, c, o = go([])
+def put(f): L = json.load(open(DB)); f(L); json.dump(L, open(DB, 'w'))
+for who in ({'login': 'someone', 'type': 'User'}, {'login': 'github-actions', 'type': 'User'}, {'login': 'other[bot]', 'type': 'Bot'}):
+    put(lambda L: L.append({'number': len(L) + 1, 'title': '손님 길이 막힘', 'body': '<!-- walk:%s -->' % sig3, 'comments': [], 'open': True, 'user': who})) if (sig3 := __import__('hashlib').sha256('길3'.encode()).hexdigest()[:12]) else 0
+    n = json.load(open(DB)); a = c; L, c, o = go([3], [3]); t('남이 같은 제목의 글을 먼저 열어도 부름 · ' + who['login'], c == a + 1 and len(L) == len(n) + 1)
+    k = len(L); put(lambda L: L[k - 1]['comments'].append({'body': '<!-- walk:%s -->' % __import__('hashlib').sha256('길3\n길7'.encode()).hexdigest()[:12], 'user': who}))
+    a = c; L, c, o = go([3, 7], [3, 7]); t('남이 댓글에 표시를 적어도 부름 · ' + who['login'], c == a + 1)
+    L, c, o = go([]); t('우리 글만 닫고 남의 글은 안 건드림 · ' + who['login'], not L[k - 1]['open'] and not L[k - 2]['comments'] and L[k - 2]['open'])
 shutil.rmtree(D); print('된다', good, '· 안 된다', bad); sys.exit(bool(bad))

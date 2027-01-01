@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/walk_tell.py · v0.1 · 270101 · 0번 총괄창 · walk.yml 이 부름 · 걷기 결과를 읽어 틀리면 알림 글을 열고 대표를 부름 · 같은 흠은 한 번만 · 나으면 「다시 됨」을 적고 닫음 · 검수 전
+# ★ 현재 버전 ▶ tools/gate/walk_tell.py · v0.2 · 270101 · 0번 총괄창 · 자동 작업(github-actions[bot])이 쓴 글과 댓글만 읽음. 공개 저장소라 누구나 같은 제목의 글을 열 수 있음(3번 놀이창이 찾음 · 그때-0101-18) · walk.yml 이 부름 · 걷기 결과를 읽어 틀리면 알림 글을 열고 대표를 부름 · 같은 흠은 한 번만 · 나으면 「다시 됨」을 적고 닫음 · 검수 전
 #   두 번 걸어 두 번 다 틀린 길만 흠으로 봄. 결과가 없으면 「못 걸음」. 못 걸음은 두 번 이어질 때만 부름(GitHub 이 잠깐 느린 것과 가림)
 # © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
 import hashlib, json, os, re, subprocess, sys
-TITLE, OWNER = '손님 길이 막힘', '@hkcpcgg'
+TITLE, OWNER, REPO = '손님 길이 막힘', '@hkcpcgg', os.environ.get('GH_REPO', '')
 
 
 def clean(t, n=90):   # 걷기 결과는 글로만 다룸: 꾸밈 · 부름 · 줄바꿈을 뺌
@@ -36,11 +36,16 @@ def gh(*a, inp=None):
     return r.stdout
 
 
+def mine(path):   # 우리 자동 작업이 쓴 것만. 사람 이름에는 [ ] 를 못 써서 흉내 낼 수 없음
+    out = [json.loads(x) for x in gh('api', '--paginate', path, '--jq', '.[] | {number, title, body, pr: (.pull_request != null), who: .user.login, kind: .user.type} | tojson').splitlines() if x.strip()]
+    return [x for x in out if x['who'] == 'github-actions[bot]' and x['kind'] == 'Bot' and not x['pr']]
+
+
 def main():
     state, bad = judge(read(sys.argv[1])); run = os.environ.get('RUN', '')
     sig = hashlib.sha256('\n'.join(sorted(bad)).encode()).hexdigest()[:12] if bad else state
-    L = json.loads(gh('issue', 'list', '--state', 'open', '--limit', '100', '--json', 'number,title,body,comments'))
-    it = next((x for x in L if x['title'] == TITLE), None)
+    it = next((x for x in mine('repos/%s/issues?state=open&per_page=100' % REPO) if x['title'] == TITLE), None)
+    if it: it['comments'] = mine('repos/%s/issues/%d/comments?per_page=100' % (REPO, it['number']))
     last = re.findall(r'<!-- walk:([0-9a-z]+) -->', '\n'.join([it['body'] or ''] + [c.get('body') or '' for c in it['comments']])) if it else []
     last = last[-1] if last else ''
     tag = '\n\n실행 기록: %s\n<!-- walk:%s -->' % (run, sig)
