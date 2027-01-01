@@ -1,8 +1,8 @@
 {
  "by": "6",
- "no": "마케-0101-08",
- "list": "73a7ccfa04613844",
- "seal": "c78c1695fd4cf925",
+ "no": "마케-0101-14",
+ "list": "1b5d6ee15b12f4b3",
+ "seal": "e71121566f834224",
  "ways": {
   "길 못 찾음 nori/src/ 안의 6개": {
    "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/bd_logic.js, nori/src/g4.js, nori/src/gift.js, nori/src/jk_logic.js, nori/src/nav.js",
