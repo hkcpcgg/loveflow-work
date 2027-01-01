@@ -1,0 +1,9 @@
+const {chromium,L,ctx}=require('./lib.js');const fs=require('fs');
+const src=fs.readFileSync(__dirname+'/end.js','utf8');const PLAY=eval('('+src.slice(src.indexOf('const PLAY=')+11,src.indexOf('/* 손님이 실제로')).trim().replace(/;$/,'')+')');
+(async()=>{const b=await chromium.launch();const [c,p]=await ctx(b,'/home/claude/g',{vp:'small'});await c.addInitScript(PLAY);await p.goto(L+'/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(800);await p.evaluate(()=>{setTimeout(()=>{location.href='/nori/'},20)});await p.waitForTimeout(2500);
+await p.evaluate(()=>document.querySelector('a.g[href^="/nori/play/tower/"]').click());await p.waitForTimeout(2000);
+const g=()=>p.frames().find(x=>x.parentFrame()&&x.url()==='about:srcdoc');for(let i=0;i<150&&!await g().evaluate(()=>__end()).catch(()=>false);i++){await g().evaluate(()=>__go()).catch(()=>{});await p.waitForTimeout(700)}
+await g().evaluate(()=>{const a=[...document.querySelectorAll('#pEnd a')].find(a=>/놀이판으로/.test(a.textContent));setTimeout(()=>a.click(),20)});await p.waitForTimeout(3000);
+const st=async t=>console.log(t,'| 바깥',new URL(p.url()).pathname,'창',await p.evaluate(()=>{const o=document.getElementById('ov');return o?o.classList.contains('on'):'-'}),'| 안',p.frames().filter(f=>f.parentFrame()).map(f=>f.url().replace(L,'')).join(' , '));
+await st('놀이판으로 뒤');for(let i=1;i<4;i++){const f=p.frames().find(f=>f.parentFrame()&&f.url().startsWith(L));if(!f)break;const r=await f.evaluate(()=>{const e=document.querySelector('.lfx-bk');if(!e)return '없음';setTimeout(()=>e.click(),20);return 'ok'});await p.waitForTimeout(2500);await st('안쪽 「‹」 '+i+' '+r);await p.screenshot({path:'nest'+i+'.png'})}
+await p.goBack({timeout:4000}).catch(()=>{});await p.waitForTimeout(2000);await st('휴대폰 뒤로');await p.screenshot({path:'nestb.png'});await b.close()})()
