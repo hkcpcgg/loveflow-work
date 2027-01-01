@@ -1,348 +1,738 @@
 {
- "by": "4",
- "no": "AI-1231-26",
- "list": "3ad19a06a9f6d63f",
- "seal": "aad52d00c8c9b5b3",
+ "by": "6",
+ "no": "마케-0101-08",
+ "list": "73a7ccfa04613844",
+ "seal": "c78c1695fd4cf925",
  "ways": {
-  "들어오는 길 card/gift/index.html?go=": {
-   "why": "이 꼬리로 열리는 화면",
+  "길 못 찾음 nori/src/ 안의 6개": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/bd_logic.js, nori/src/g4.js, nori/src/gift.js, nori/src/jk_logic.js, nori/src/nav.js",
    "result": "ok",
-   "saw": "「나도 선물하기」로 온 분은 봉투 그대로 · 실제 판 d2f3dd05 와 같음"
-  },
-  "들어오는 길 card/gift/index.html?open=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "봉투 없이 선물권 안쪽이 바로 열림 · 실제 판과 같음"
-  },
-  "들어오는 길 card/index.html?c=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "짧은 주소 c/e 로 와서 봉투 › 카드 › 선물권까지 열림 · 없는 번호는 「카드를 찾을 수 없어요」"
-  },
-  "들어오는 길 card/index.html?n=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "c/e 뒤에 이름을 붙이면 봉투와 첫 줄이 이정희 원장님께 · .1 이면 고마운 분께. 첫 줄이 「늘 고마운 고마운 분께」로 겹침(다음 번호 · 총괄-1231-63 ④)"
-  },
-  "들어오는 길 card/index.html?open=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "c 와 c/n 에서 넘어와 봉투를 건너뛰고 카드가 바로 열림"
-  },
-  "들어오는 길 card/index.html?pv=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "만든 분이 미리 볼 때 봉투와 카드가 같게 열림"
-  },
-  "들어오는 길 card/index.html?view=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "신고와 선물권 칸 없이 봉투만 나옴 · 이름 맞음"
-  },
-  "들어오는 길 card/make.html?art=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "그림을 고르고 온 분은 받는 분 칸부터 · 손가락이 「고객님께」 글자를 안 가림"
-  },
-  "들어오는 길 card/make.html?biz=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "사업장 홍보를 함께 할지 묻는 옛 화면 그대로"
-  },
-  "들어오는 길 card/make.html?cpay=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "가짜 주문번호로 돌아오면 새해 화면으로 안 보내고 만들기에 있음 · 실제 판과 같음"
-  },
-  "들어오는 길 card/make.html?demo=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "만들기 1번 칸 그대로 · 실제 판과 같음"
-  },
-  "들어오는 길 card/make.html?draft=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "만들기 1번 칸이 나옴 · 실제 판과 같음"
-  },
-  "들어오는 길 card/make.html?edit=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "내가 만든 카드는 수정 네 줄이 열리고 받는 분과 이름이 맞음 · 남의 번호는 빈 만들기"
-  },
-  "들어오는 길 card/make.html?ev=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "선물 주소는 새해 테마 화면으로 무료를 단 채 감"
-  },
-  "들어오는 길 card/make.html?gfail=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "선물 결제가 안 끝난 꼬리 · 만들기에 그대로"
-  },
-  "들어오는 길 card/make.html?gk=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "선물 열쇠가 달린 주소 · 만들기에 그대로"
-  },
-  "들어오는 길 card/make.html?gno=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "지어낸 선물 번호로 열어도 오류 없음"
-  },
-  "들어오는 길 card/make.html?my=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "새해 화면에서 내 사진을 골라 받는 분 칸까지 감"
-  },
-  "들어오는 길 card/make.html?name=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "모르는 꼬리라 만들기 그대로 · 실제 판과 같음"
-  },
-  "들어오는 길 card/make.html?occ=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "birth 와 thanks 를 열어 만들기 그대로"
-  },
-  "들어오는 길 card/make.html?old=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "옛 그림 고르기를 보는 꼬리 · 그대로 열림"
-  },
-  "들어오는 길 card/make.html?one=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "1 은 새해 테마 화면 · 0 은 옛 만들기"
-  },
-  "들어오는 길 card/make.html?orderId=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "주문번호만 달린 주소도 새해 화면으로 안 보냄"
-  },
-  "들어오는 길 card/make.html?pay=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "내 카드에 달면 봉투 확인 화면 · 번호 없이 달면 만들기 그대로"
-  },
-  "들어오는 길 card/make.html?q=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "손님 주소에 안 쓰는 줄임 이름 · 달아 열어도 실제 판과 같음"
-  },
-  "들어오는 길 card/make.html?resume=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "12월 31일 23시 50분에 만들다 1월 1일 0시 5분에 이음: 이름 그대로, 글과 날짜는 새해 것. 선물은 무료, 결제는 29,900원"
-  },
-  "들어오는 길 card/make.html?way=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "recv 를 단 채 새해 테마 화면으로"
-  },
-  "들어오는 길 card/make.html?wz=": {
-   "why": "이 꼬리로 열리는 화면",
-   "result": "ok",
-   "saw": "0 을 달면 만들기 1번 칸 · 실제 판과 같음"
+   "saw": "지은 것과 견줌: nav.js 는 play/card.js 에 줄이 모두 있음 · gift.js 의 바뀐 줄은 nori/index.html 에도 같음 · 나머지 넷은 바뀐 줄을 읽음(상대 글자 색, 사라진 칸을 안 건드리는 막음)"
   },
   "들어오는 길 card/mine.html?kk=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "카카오톡 안에서 내 카드가 그대로 열리고 만든 카드가 「완성」"
+   "saw": "?kk=0 로 엶 · 앞 판과 나란히 엶: 글 762 › 757자 · 카카오톡 이름 757자 · 새 오류 0 · 넘침 0 · 무료로 만든 분의 「새 카드 만들기」는 따로 걸어 무료로 끝남"
   },
   "들어오는 길 card/mine.html?resume=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "내 카드 목록이 열림 · 실제 판과 같음"
+   "saw": "?resume=1 로 엶 · 앞 판과 나란히 엶: 글 762 › 757자 · 카카오톡 이름 857자 · 새 오류 0 · 넘침 0 · 무료로 만든 분의 「새 카드 만들기」는 따로 걸어 무료로 끝남"
   },
-  "들어오는 길 card/send.html?c=": {
+  "들어오는 길 lf/device.html?c=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "만든 휴대폰은 명단, 다른 휴대폰은 「만든 카드를 먼저 골라 주세요」"
+   "saw": "?c=101 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0 · 늘어난 것은 놀이 이름이 섞여 나오는 것"
   },
-  "들어오는 길 card/send.html?go=": {
+  "들어오는 길 lf/device.html?dk=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "명단 3명 가운데 1번째부터 · 보내고 나면 2번째로 넘어감"
+   "saw": "?dk=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
   },
-  "들어오는 길 card/send.html?kk=": {
+  "들어오는 길 lf/device.html?ev=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "가짜 카카오톡으로 보낸 주소가 c/e/?번호.이름 으로 짧게 나감"
+   "saw": "?ev=gift26 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
   },
-  "들어오는 길 card/send.html?list=": {
+  "들어오는 길 lf/device.html?id=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "만들기 안의 명단 창으로 셋을 넣고 돌아오면 「받는 분 명단 3명」"
+   "saw": "?id=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
   },
-  "들어오는 길 card/sign.html?c=": {
+  "들어오는 길 lf/device.html?kk=": {
    "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "서명 칸이 열리고 김민수 드림 › 어머니께"
+   "saw": "?kk=0 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 572자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?lf=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?lf=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?m=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?m=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?p=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?p=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?pp=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?pp=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?pv=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?pv=1 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 lf/device.html?sale=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?sale=shop 로 엶 · 앞 판과 나란히 엶: 글 577 › 572자 · 카카오톡 이름 672자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 nori/index.html?c=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?c=101 로 엶 · 앞 판과 나란히 엶: 글 191 › 196자 · 카카오톡 이름 192자 · 새 오류 0 · 넘침 0 · 늘어난 것은 놀이 이름이 섞여 나오는 것"
+  },
+  "들어오는 길 nori/index.html?edu=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?edu=1 로 엶 · 앞 판과 나란히 엶: 글 1127 › 1122자 · 카카오톡 이름 1222자 · 새 오류 0 · 넘침 0"
+  },
+  "들어오는 길 nori/index.html?look=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "?look=0 로 엶 · 앞 판과 나란히 엶: 글 1197 › 1192자 · 카카오톡 이름 1292자 · 새 오류 0 · 넘침 0"
+  },
+  "묶음 card": {
+   "why": "lf/frame.js 를 쓰는 화면 17개",
+   "result": "ok",
+   "saw": "화면 17개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · card"
+  },
+  "묶음 d": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · d"
+  },
+  "묶음 draw": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · draw"
+  },
+  "묶음 find": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · find"
+  },
+  "묶음 g": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · g"
+  },
+  "묶음 gift": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · gift"
+  },
+  "묶음 guide": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · guide"
+  },
+  "묶음 hanmadi": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · hanmadi"
+  },
+  "묶음 item": {
+   "why": "lf/frame.js 를 쓰는 화면 5개",
+   "result": "ok",
+   "saw": "화면 5개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · item"
+  },
+  "묶음 journey": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "ok",
+   "saw": "화면 2개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · journey"
+  },
+  "묶음 kit": {
+   "why": "lf/frame.js 를 쓰는 화면 5개",
+   "result": "ok",
+   "saw": "화면 5개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · kit"
+  },
+  "묶음 l": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · l"
+  },
+  "묶음 lab": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · lab"
+  },
+  "묶음 letter": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · letter"
+  },
+  "묶음 lf": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "ok",
+   "saw": "화면 2개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · lf"
+  },
+  "묶음 m": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · m"
+  },
+  "묶음 memoir": {
+   "why": "lf/frame.js 를 쓰는 화면 9개",
+   "result": "ok",
+   "saw": "화면 9개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · memoir"
+  },
+  "묶음 mine": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · mine"
+  },
+  "묶음 my": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · my"
+  },
+  "묶음 newyear": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · newyear"
+  },
+  "묶음 nori": {
+   "why": "lf/frame.js 를 쓰는 화면 38개",
+   "result": "ok",
+   "saw": "화면 38개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · nori"
+  },
+  "묶음 p": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · p"
+  },
+  "묶음 poster": {
+   "why": "lf/frame.js 를 쓰는 화면 3개",
+   "result": "ok",
+   "saw": "화면 3개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · poster"
+  },
+  "묶음 promo": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · promo"
+  },
+  "묶음 rec": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · rec"
+  },
+  "묶음 settle": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "ok",
+   "saw": "화면 2개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · settle"
+  },
+  "묶음 travel": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · travel"
+  },
+  "묶음 use": {
+   "why": "lf/frame.js 를 쓰는 화면 4개",
+   "result": "ok",
+   "saw": "화면 4개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · use"
+  },
+  "묶음 v": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · v"
+  },
+  "묶음 youth": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "ok",
+   "saw": "화면 1개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · youth"
+  },
+  "묶음 첫 화면 자리": {
+   "why": "lf/frame.js 를 쓰는 화면 26개",
+   "result": "ok",
+   "saw": "화면 26개를 모두 앞 판과 나란히 엶(보통 · 카카오톡 이름) · 달라진 글은 메뉴의 「(무료)」 · 새 오류 0 · 새 넘침 0 · 첫 화면 자리"
   },
   "안 고친 짝 card/art.js": {
-   "why": "card/index.html 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "그림 이름과 목록은 안 바뀜 · 카드 그림이 맞게 나옴"
+   "why": "card/mine.html 와 같은 화면(card/mine.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "카드 그림 목록. 내 카드의 새 카드 만들기 주소와 상관없음 · 그림은 전처럼 나옴(내 카드 화면 오류 0)"
   },
-  "안 고친 짝 card/env-sign.js": {
-   "why": "card/make-one.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
-   "result": "ok",
-   "saw": "봉투의 받는 분과 보내는 분 이름이 맞게 적힘"
+  "안 고친 짝 nori/count.js": {
+   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "놀이 횟수를 세는 것뿐. 글자 색도 나가는 길도 안 다룸(열일곱 줄 읽음)"
   },
-  "안 고친 짝 card/icons.js": {
-   "why": "card/index.html 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/look.js": {
+   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "받은 카드의 작은 아이콘뿐이라 이번 일과 안 닿음"
+   "saw": "첫 화면 모습만 다룸 · 빨간 글자 0 · look=0 과 가게 101 로 열어 오류 0"
   },
-  "안 고친 짝 card/list.js": {
-   "why": "card/index.html 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/bike/engine.js": {
+   "why": "nori/play/bike/index.html 와 같은 화면(nori/play/bike/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "「에게」와 「께」를 가르는 규칙을 그대로 불러 씀 · 박과장님께 · 동창들께 · 김민수 대표님께"
+   "saw": "산길 자전거 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "안 고친 짝 card/make-edit.js": {
-   "why": "card/make-one.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/board/engine.js": {
+   "why": "nori/play/board/index.html 와 같은 화면(nori/play/board/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "수정 화면 네 줄이 다 열리고 값이 맞음 · 고칠 것 없음"
+   "saw": "스노보드 하늘 돌기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "안 고친 짝 card/make-wiz.js": {
-   "why": "card/make-one.js 와 같은 화면(card/make.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/bob/engine.js": {
+   "why": "nori/play/bob/index.html 와 같은 화면(nori/play/bob/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "biz=1 과 one=0 옛 만들기가 실제 판과 같게 열림"
+   "saw": "봅슬레이 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "안 고친 짝 card/pack.js": {
-   "why": "card/index.html 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/coaster/engine.js": {
+   "why": "nori/play/coaster/index.html 와 같은 화면(nori/play/coaster/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "봉투 세 가지(갈색 · 하늘색 · 선물권)가 맞게 나옴 · 이번 글과 주소 일은 안 닿음"
+   "saw": "청룡열차 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "안 고친 짝 card/sender.js": {
-   "why": "card/send.html 와 같은 화면(card/send.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/dive/engine.js": {
+   "why": "nori/play/dive/index.html 와 같은 화면(nori/play/dive/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "주소를 짧게 짓는 것은 send.html 이라 고칠 것 없음 · 보낸 분 1명 남은 분 2명으로 셈"
+   "saw": "다이빙 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "안 고친 짝 card/ways.js": {
-   "why": "card/index.html 와 같은 화면(card/index.html)이 씀 · 여기도 고쳐야 하는지",
+  "안 고친 짝 nori/play/flume/engine.js": {
+   "why": "nori/play/flume/index.html 와 같은 화면(nori/play/flume/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "한 분이면 「회장님께 카카오톡으로 보내기」, 명단이면 「명단 3명에게 보내기」가 맨 앞"
+   "saw": "통나무배 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 c/e/index.html": {
-   "why": "이 화면으로 잇는 파일 4개: card/index.html, card/make-one.js, card/mine.html, card/send.html",
+  "안 고친 짝 nori/play/neol/engine.js": {
+   "why": "nori/play/neol/index.html 와 같은 화면(nori/play/neol/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "완성 화면과 보내기 화면에서 나간 주소로 열어 봄 · 둘 다 봉투부터"
+   "saw": "널뛰기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 c/g/index.html": {
-   "why": "이 화면으로 잇는 파일 1개: lf/gift-share.js",
+  "안 고친 짝 nori/play/pipe/engine.js": {
+   "why": "nori/play/pipe/index.html 와 같은 화면(nori/play/pipe/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "이름 없음 · 보낸 분만 · 받는 분만 · 둘 다 · 이모지까지 다섯 꼴로 열어 봄"
+   "saw": "하프파이프 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 c/index.html": {
-   "why": "이 화면으로 잇는 파일 2개: card/index.html, card/make-one.js",
+  "안 고친 짝 nori/play/rope/engine.js": {
+   "why": "nori/play/rope/index.html 와 같은 화면(nori/play/rope/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "번호만 · 번호.1 · 번호 없이 셋으로 열어 봄"
+   "saw": "긴 줄넘기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 c/n/index.html": {
-   "why": "이 화면으로 잇는 파일 1개: card/make-one.js",
+  "안 고친 짝 nori/play/ski/engine.js": {
+   "why": "nori/play/ski/index.html 와 같은 화면(nori/play/ski/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "번호만 · 번호.1 · 번호 없이 셋 다 c 와 같게 감"
+   "saw": "스키 점프 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 card/gift/index.html": {
-   "why": "이 화면으로 잇는 파일 9개: c/g/index.html, card/gift/ny/index.html, card/gift/open/index.html, card/gift/open/ny/index.html, card/gift/send.html, lf/gift-pop.js, lf/gift-share.js, lf/intro.js",
+  "안 고친 짝 nori/play/slalom/engine.js": {
+   "why": "nori/play/slalom/index.html 와 같은 화면(nori/play/slalom/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "c/g 에서 넘어온 이름이 봉투에 맞게 적힘 · 긴 옛 주소도 그대로 열림"
+   "saw": "스키 활강 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 card/index.html": {
-   "why": "이 화면으로 잇는 파일 31개: c/e/index.html, c/index.html, c/n/index.html, card/art.js, card/gift/index.html, card/home.html, card/howto/index.html, card/make-edit.js",
+  "안 고친 짝 nori/play/sled/engine.js": {
+   "why": "nori/play/sled/index.html 와 같은 화면(nori/play/sled/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "받은 카드의 「선물권으로 내 카드 만들기」가 새해 화면 무료로 감"
+   "saw": "눈썰매 언덕 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
-  "여는 곳 card/make.html": {
-   "why": "이 화면으로 잇는 파일 23개: card/art.js, card/christmas/index.html, card/home.html, card/howto/index.html, card/index.html, card/make-edit.js, card/make-one.js, card/make-wiz.js",
+  "안 고친 짝 nori/play/srace/engine.js": {
+   "why": "nori/play/srace/index.html 와 같은 화면(nori/play/srace/index.html)이 씀 · 여기도 고쳐야 하는지",
    "result": "ok",
-   "saw": "새해 화면 › 그림 › 완성까지 걷고 회장님께로도 한 번 더 걸음"
+   "saw": "눈썰매 경주 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
+  },
+  "안 고친 짝 nori/play/swing/engine.js": {
+   "why": "nori/play/swing/index.html 와 같은 화면(nori/play/swing/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "ok",
+   "saw": "그네 방울 차기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
+  },
+  "안 고친 짝 nori/play/tower/engine.js": {
+   "why": "nori/play/tower/index.html 와 같은 화면(nori/play/tower/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "ok",
+   "saw": "나무 탑 뽑기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
+  },
+  "안 고친 짝 nori/play/tramp/engine.js": {
+   "why": "nori/play/tramp/index.html 와 같은 화면(nori/play/tramp/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "ok",
+   "saw": "트램펄린 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
+  },
+  "안 고친 짝 nori/play/vault/engine.js": {
+   "why": "nori/play/vault/index.html 와 같은 화면(nori/play/vault/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "ok",
+   "saw": "뜀틀 넘기 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
+  },
+  "안 고친 짝 nori/play/viking/engine.js": {
+   "why": "nori/play/viking/index.html 와 같은 화면(nori/play/viking/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "ok",
+   "saw": "바이킹 엔진은 안 고쳐도 됨: 코드에서 상대 이름을 빨강으로 쓰는 줄 0 · 놀이판으로 나가는 주소 0(나가기는 out.js 가 맡음) · 시작해 보니 화면이 4번 바뀜"
   },
   "여는 곳 card/mine.html": {
    "why": "이 화면으로 잇는 파일 12개: card/gift/index.html, card/home.html, card/index.html, card/make-one.js, card/make-wiz.js, card/make.html, card/send.html, card/sign.html",
    "result": "ok",
-   "saw": "완성한 뒤 내 카드에 새 카드가 맨 위로 보임"
+   "saw": "여는 주소는 안 바뀜 · 열고 나서 새 카드 만들기: 무료로 만든 분 무료 · 결제로 온 분 결제 · 1월 16일부터 무료 아님(마케-0101-06)"
   },
-  "여는 곳 card/send.html": {
-   "why": "이 화면으로 잇는 파일 4개: card/index.html, card/make-one.js, card/mine.html, card/sender.js",
+  "여는 곳 nori/index.html": {
+   "why": "이 화면으로 잇는 파일 62개: index.html, lf-foot.js, lf/frame.js, lf/products.js, lf/svc-strip.js, memoir/ask.html, mine/index.html, nori/about/index.html",
    "result": "ok",
-   "saw": "완성 화면의 「명단 3명에게 보내기」를 눌러 감"
+   "saw": "놀이 27개에서 나와 「‹」와 휴대폰 뒤로로 메인까지 나감(235가지) · 메인 메뉴에서 열면 전처럼 열림"
+  },
+  "여는 곳 nori/play/bike/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "산길 자전거: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/biseok/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "비석치기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/board/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "스노보드 하늘 돌기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/bob/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "봅슬레이: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/coaster/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "청룡열차: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/disc/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "원반 던지기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/dive/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "다이빙: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/flume/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "통나무배: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/jachi/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "자치기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/jjim/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "찜뽕: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/kite/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "연날리기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/neol/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "널뛰기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/pipe/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "하프파이프: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/plane/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "종이비행기 날리기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/rope/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "긴 줄넘기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/ski/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "스키 점프: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/skip/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "물수제비 뜨기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/slalom/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "스키 활강: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/sled/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "눈썰매 언덕: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/srace/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "눈썰매 경주: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/swing/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "그네 방울 차기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/top/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "팽이치기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/tower/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "나무 탑 뽑기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/tramp/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "트램펄린: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/ttang/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "땅따먹기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/vault/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "뜀틀 넘기: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "여는 곳 nori/play/viking/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "바이킹: 놀이판과 전체 보기의 주소는 안 바뀜 · 메인에서 와서 나가기 · 바로 열고 시작한 뒤 나가기 · 휴대폰 뒤로 셋 다 메인까지 나감"
+  },
+  "우리 이야기 lf-foot.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "ok",
+   "saw": "지금 우리 이야기 판 e7a678f 에 새 부품을 끼워 아홉 화면을 엶: 맨 아래 줄이 나오고 오류 0 · 넘침 0(명함 C-1001 · C-1018 은 이 부품을 안 씀)"
+  },
+  "우리 이야기 lf/frame.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "ok",
+   "saw": "같은 판의 첫 화면 · 명함 소개 · C-1001 · C-1018 · 이야기방 소개 · 내 명함 · 새 명함 · card/tier · 견본 전시관을 앞 부품과 나란히: 메뉴의 「(무료)」만 빠짐 · 오류 0"
+  },
+  "우리 이야기 lf/intro.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "ok",
+   "saw": "명함 소개 · 이야기방 소개 · 내 명함 화면이 부름. 앞 부품과 나란히 열어 글이 다섯 자(「(무료)」)만 줄고 오류 0"
+  },
+  "우리 이야기 lf/notice.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "ok",
+   "saw": "파일은 안 바뀌고, 주인이 「내 명함 보내기」를 누를 때만 불려 옴. 바뀐 frame.js 한 글자(메뉴 이름)를 안 읽는 것을 코드로 봄 · 주인 화면에서 눌러 보지는 않음"
+  },
+  "우리 이야기 lf/svc-strip.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "ok",
+   "saw": "종이 명함 저장 화면과 모바일 홈이 부름. 앞 부품과 나란히 열어 메뉴의 「(무료)」만 빠지고 오류 0 · 넘침 0. 명함은 걷기 시험 153가지를 새 부품으로 돌려 틀림 0"
   },
   "조건 두 번째로 열 때": {
    "why": "처음과 다르게 보이거나 비지 않나",
    "result": "ok",
-   "saw": "만들다 닫고 새해 화면을 다시 열면 「만들던 카드 이어서 만들기」가 나옴. 해가 바뀌어도 적은 이름이 그대로"
+   "saw": "화면 159개를 같은 창에서 두 번 엶: 비거나 줄어든 화면 0(메인은 늦게 뜨는 띠 때문에 글 수가 오르내림)"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
    "result": "ok",
-   "saw": "시계를 1월 16일 0시 5분으로: 주소 49개가 실제 판과 같음. c/g 는 「선물권 사용 기간이 끝났어요」, c/e 는 카드가 그대로 열림"
+   "saw": "시계를 1월 15일 · 16일 0시 5분 · 3월 1일로: 놀이판 · 전체 보기 · 연날리기 · 내 카드에 크리스마스와 새해 글 0. 메인은 16일부터 새해 글 0 · 오류 0"
   },
   "조건 카카오톡 안에서 열 때": {
    "why": "손님 대부분이 이 길로 옴",
    "result": "ok",
-   "saw": "카카오톡 이름으로 주소 49개: 화면과 무료 · 결제가 실제 판과 같음, 오류 0 · 넘침 0. 실제 카카오톡은 아님"
+   "saw": "카카오톡 이름으로 159개를 열고 놀이 27개는 시작까지 누름: 새 오류 0 · 새 넘침 0. 진짜 카카오톡은 안 해 봄"
   },
-  "함께 고친 짝 card/make-one.js": {
-   "why": "같은 화면(card/make.html)이 씀 · 같은 뜻으로 고쳤는지",
+  "함께 고친 짝 nori/play/kite/engine.js": {
+   "why": "같은 화면(nori/play/kite/index.html)이 씀 · 같은 뜻으로 고쳤는지",
    "result": "ok",
-   "saw": "이름 스물세 가지를 실제 판과 나란히 넣음: 회장님 · 원장님 · 목사님 · 이모님 · 형수님 · 종친이 맞는 글로, 팀과 고객은 전과 같음. 뒤로와 「‹」 세 번에 메인"
-  },
-  "화면 c/e/index.html": {
-   "why": "c/e/index.html 를 고침",
-   "result": "ok",
-   "saw": "빈 화면이 안 남고 봉투로 넘어감 · fbclid 가 붙어도 이름이 안 깨짐 · 번호 없으면 새해 화면"
-  },
-  "화면 c/g/index.html": {
-   "why": "c/g/index.html 를 고침",
-   "result": "ok",
-   "saw": "이정희 님께 · 김민수 드림이 봉투에 맞게 나옴 · 이름 없으면 새해 화면 무료"
-  },
-  "화면 c/index.html": {
-   "why": "c/index.html 를 고침",
-   "result": "ok",
-   "saw": "봉투 없이 카드로 넘어감 · 오류 0"
-  },
-  "화면 c/n/index.html": {
-   "why": "c/n/index.html 를 고침",
-   "result": "ok",
-   "saw": "카드로 넘어가고 이름 자리는 고마운 분께 · 404 없음"
-  },
-  "화면 card/gift/index.html": {
-   "why": "card/gift/index.html 를 고침",
-   "result": "ok",
-   "saw": "A&B 100% 와 하트가 든 이름도 봉투에 그대로 적힘 · 넘침 0"
-  },
-  "화면 card/index.html": {
-   "why": "card/index.html 를 고침",
-   "result": "ok",
-   "saw": "회장님께 봉투와 「한 해 동안 함께해 주셔서 감사합니다」가 보임"
-  },
-  "화면 card/make.html": {
-   "why": "card/make-one.js 를 씀",
-   "result": "ok",
-   "saw": "폭 360 · 눕힘 740 · PC 1280 에서 오류 0 · 넘침 0 · 값은 결제 손님께 맨 끝에만"
+   "saw": "연날리기 둘이 하기 안내 「친구는 이쪽 하늘을 눌러요」의 빨강이 먹색으로 바뀜 · 화면 쪽과 같은 뜻 · 시작하면 연이 움직임"
   },
   "화면 card/mine.html": {
    "why": "card/mine.html 를 고침",
    "result": "ok",
-   "saw": "카드 보기 · 보내기 · 수정 버튼과 처음 열어 본 때가 보임"
+   "saw": "앞 판과 나란히 엶: 글 762 › 757자 · 카카오톡 이름 857자 · 새 오류 0 · 넘침 0 · 새 카드 만들기를 눌러 둘째 카드 끝까지: 무료와 결제가 맞음"
   },
-  "화면 card/send.html": {
-   "why": "card/send.html 를 고침",
+  "화면 nori/index.html": {
+   "why": "nori/index.html 를 고침",
    "result": "ok",
-   "saw": "명단 · 보내는 중 · 남의 휴대폰 세 화면이 맞음"
+   "saw": "앞 판과 나란히 엶: 글 658 › 653자 · 카카오톡 이름 753자 · 새 오류 0 · 넘침 0 · 놀이를 바로 열었다 나온 뒤 「‹」가 메인으로 감"
   },
-  "화면 card/sign.html": {
-   "why": "card/sign.html 를 고침",
+  "화면 nori/play/bike/index.html": {
+   "why": "nori/play/bike/index.html 를 고침",
    "result": "ok",
-   "saw": "서명 칸과 지우기 · 서명 넣기가 보임 · 넘침 0"
+   "saw": "산길 자전거 앞 판과 나란히 엶: 글 426 › 426자 · 카카오톡 이름 426자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 426자"
+  },
+  "화면 nori/play/biseok/index.html": {
+   "why": "nori/play/biseok/biseok.jpg 를 씀",
+   "result": "ok",
+   "saw": "비석치기 앞 판과 나란히 엶: 글 428 › 428자 · 카카오톡 이름 428자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 428자"
+  },
+  "화면 nori/play/board/index.html": {
+   "why": "nori/play/board/index.html 를 고침",
+   "result": "ok",
+   "saw": "스노보드 하늘 돌기 앞 판과 나란히 엶: 글 421 › 421자 · 카카오톡 이름 421자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 421자"
+  },
+  "화면 nori/play/bob/index.html": {
+   "why": "nori/play/bob/index.html 를 고침",
+   "result": "ok",
+   "saw": "봅슬레이 앞 판과 나란히 엶: 글 458 › 458자 · 카카오톡 이름 458자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 458자"
+  },
+  "화면 nori/play/coaster/index.html": {
+   "why": "nori/play/coaster/index.html 를 고침",
+   "result": "ok",
+   "saw": "청룡열차 앞 판과 나란히 엶: 글 385 › 385자 · 카카오톡 이름 385자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 385자"
+  },
+  "화면 nori/play/disc/index.html": {
+   "why": "nori/play/disc/disc.jpg 를 씀",
+   "result": "ok",
+   "saw": "원반 던지기 앞 판과 나란히 엶: 글 415 › 415자 · 카카오톡 이름 415자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 415자"
+  },
+  "화면 nori/play/dive/index.html": {
+   "why": "nori/play/dive/index.html 를 고침",
+   "result": "ok",
+   "saw": "다이빙 앞 판과 나란히 엶: 글 436 › 436자 · 카카오톡 이름 436자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 436자"
+  },
+  "화면 nori/play/flume/index.html": {
+   "why": "nori/play/flume/index.html 를 고침",
+   "result": "ok",
+   "saw": "통나무배 앞 판과 나란히 엶: 글 406 › 406자 · 카카오톡 이름 406자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 406자"
+  },
+  "화면 nori/play/jachi/index.html": {
+   "why": "nori/play/jachi/index.html 를 고침",
+   "result": "ok",
+   "saw": "자치기 앞 판과 나란히 엶: 글 444 › 444자 · 카카오톡 이름 444자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 444자"
+  },
+  "화면 nori/play/jjim/index.html": {
+   "why": "nori/play/jjim/index.html 를 고침",
+   "result": "ok",
+   "saw": "찜뽕 앞 판과 나란히 엶: 글 386 › 386자 · 카카오톡 이름 386자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 386자"
+  },
+  "화면 nori/play/kite/index.html": {
+   "why": "nori/play/kite/engine.js 를 씀",
+   "result": "ok",
+   "saw": "연날리기 앞 판과 나란히 엶: 글 588 › 588자 · 카카오톡 이름 588자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 588자"
+  },
+  "화면 nori/play/neol/index.html": {
+   "why": "nori/play/neol/index.html 를 고침",
+   "result": "ok",
+   "saw": "널뛰기 앞 판과 나란히 엶: 글 471 › 471자 · 카카오톡 이름 471자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 471자"
+  },
+  "화면 nori/play/pipe/index.html": {
+   "why": "nori/play/pipe/index.html 를 고침",
+   "result": "ok",
+   "saw": "하프파이프 앞 판과 나란히 엶: 글 443 › 443자 · 카카오톡 이름 443자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 443자"
+  },
+  "화면 nori/play/plane/index.html": {
+   "why": "nori/play/plane/index.html 를 고침",
+   "result": "ok",
+   "saw": "종이비행기 날리기 앞 판과 나란히 엶: 글 410 › 410자 · 카카오톡 이름 410자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 410자 · 밀어서 날리니 화면이 앞 판처럼 바뀜"
+  },
+  "화면 nori/play/rope/index.html": {
+   "why": "nori/play/rope/index.html 를 고침",
+   "result": "ok",
+   "saw": "긴 줄넘기 앞 판과 나란히 엶: 글 465 › 465자 · 카카오톡 이름 465자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 465자"
+  },
+  "화면 nori/play/ski/index.html": {
+   "why": "nori/play/ski/index.html 를 고침",
+   "result": "ok",
+   "saw": "스키 점프 앞 판과 나란히 엶: 글 405 › 405자 · 카카오톡 이름 405자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 405자"
+  },
+  "화면 nori/play/skip/index.html": {
+   "why": "nori/play/skip/index.html 를 고침",
+   "result": "ok",
+   "saw": "물수제비 뜨기 앞 판과 나란히 엶: 글 411 › 411자 · 카카오톡 이름 411자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 411자"
+  },
+  "화면 nori/play/slalom/index.html": {
+   "why": "nori/play/slalom/index.html 를 고침",
+   "result": "ok",
+   "saw": "스키 활강 앞 판과 나란히 엶: 글 457 › 457자 · 카카오톡 이름 457자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 457자"
+  },
+  "화면 nori/play/sled/index.html": {
+   "why": "nori/play/sled/index.html 를 고침",
+   "result": "ok",
+   "saw": "눈썰매 언덕 앞 판과 나란히 엶: 글 437 › 437자 · 카카오톡 이름 437자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 437자"
+  },
+  "화면 nori/play/srace/index.html": {
+   "why": "nori/play/srace/index.html 를 고침",
+   "result": "ok",
+   "saw": "눈썰매 경주 앞 판과 나란히 엶: 글 475 › 475자 · 카카오톡 이름 475자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 475자"
+  },
+  "화면 nori/play/swing/index.html": {
+   "why": "nori/play/swing/index.html 를 고침",
+   "result": "ok",
+   "saw": "그네 방울 차기 앞 판과 나란히 엶: 글 481 › 481자 · 카카오톡 이름 481자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 481자"
+  },
+  "화면 nori/play/top/index.html": {
+   "why": "nori/play/top/index.html 를 고침",
+   "result": "ok",
+   "saw": "팽이치기 앞 판과 나란히 엶: 글 421 › 421자 · 카카오톡 이름 421자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 421자"
+  },
+  "화면 nori/play/tower/index.html": {
+   "why": "nori/play/tower/index.html 를 고침",
+   "result": "ok",
+   "saw": "나무 탑 뽑기 앞 판과 나란히 엶: 글 402 › 402자 · 카카오톡 이름 402자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 402자"
+  },
+  "화면 nori/play/tramp/index.html": {
+   "why": "nori/play/tramp/index.html 를 고침",
+   "result": "ok",
+   "saw": "트램펄린 앞 판과 나란히 엶: 글 432 › 432자 · 카카오톡 이름 432자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 432자"
+  },
+  "화면 nori/play/ttang/index.html": {
+   "why": "nori/play/ttang/index.html 를 고침",
+   "result": "ok",
+   "saw": "땅따먹기 앞 판과 나란히 엶: 글 427 › 427자 · 카카오톡 이름 427자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 427자"
+  },
+  "화면 nori/play/vault/index.html": {
+   "why": "nori/play/vault/index.html 를 고침",
+   "result": "ok",
+   "saw": "뜀틀 넘기 앞 판과 나란히 엶: 글 481 › 481자 · 카카오톡 이름 481자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 481자"
+  },
+  "화면 nori/play/viking/index.html": {
+   "why": "nori/play/viking/index.html 를 고침",
+   "result": "ok",
+   "saw": "바이킹 앞 판과 나란히 엶: 글 372 › 372자 · 카카오톡 이름 372자 · 새 오류 0 · 넘침 0 · 겨루기와 시작!을 눌러 시작됨(카카오톡 이름도) · 빨간 상대 이름 0 · 다시 열면 372자"
+  },
+  "화면 nori/src/proto/plan.html": {
+   "why": "nori/src/build017.py 를 씀",
+   "result": "none",
+   "saw": "기획 그림 화면이라 손님이 안 봄 · 짓는 프로그램에서 부품 번호(card.js 22)만 바뀜 · 앞 판과 나란히 엶: 글 4038 › 4038자 · 카카오톡 이름 4038자 · 새 오류 0 · 넘침 0"
+  },
+  "화면 nori/src/t020.html": {
+   "why": "nori/src/t020.html 를 고침",
+   "result": "none",
+   "saw": "t020.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 16자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/t022.html": {
+   "why": "nori/src/t022.html 를 고침",
+   "result": "none",
+   "saw": "t022.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 33자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/t030.html": {
+   "why": "nori/src/t030.html 를 고침",
+   "result": "none",
+   "saw": "t030.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 3자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/t097.html": {
+   "why": "nori/src/t097.html 를 고침",
+   "result": "none",
+   "saw": "t097.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 4자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/t099.html": {
+   "why": "nori/src/t099.html 를 고침",
+   "result": "none",
+   "saw": "t099.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 2자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/t100.html": {
+   "why": "nori/src/t100.html 를 고침",
+   "result": "none",
+   "saw": "t100.html 는 놀이를 짓는 밑글이라 혼자 열면 앞 판처럼 글이 4자 · 바뀐 것은 상대 이름의 글자 색뿐(바뀐 줄 읽음)"
+  },
+  "화면 nori/src/그때그놀이-013_동그란딱지시험판_261121.html": {
+   "why": "nori/src/그때그놀이-013_동그란딱지시험판_261121.html 를 고침",
+   "result": "none",
+   "saw": "옛 시험판 그때그놀이-013 · 놀이판이 품은 밑글 · 앞 판과 나란히 엶: 글 463 › 463자 · 카카오톡 이름 463자 · 새 오류 0 · 넘침 0"
+  },
+  "화면 nori/src/그때그놀이-015_오목·알까기시험판_261121.html": {
+   "why": "nori/src/그때그놀이-015_오목·알까기시험판_261121.html 를 고침",
+   "result": "none",
+   "saw": "옛 시험판 그때그놀이-015 · 놀이판이 품은 밑글 · 앞 판과 나란히 엶: 글 265 › 265자 · 카카오톡 이름 265자 · 새 오류 0 · 넘침 0"
   },
   "화면 rec/lab/383.html": {
    "why": "lf/screens.json 를 씀",
    "result": "ok",
-   "saw": "우리 이야기 견본이 실제 판과 같음 · 화면 목록 파일만 바뀐 것이라 안 닿음"
+   "saw": "앞 판과 나란히 엶: 글 765 › 765자 · 카카오톡 이름 765자 · 새 오류 0 · 넘침 0 · 화면 목록(screens.json)은 놀이판 번호와 날짜만 바뀜"
   }
  }
 }
