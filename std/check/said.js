@@ -32,6 +32,7 @@ const W=[
  ['166',/사탕 (하나|한 개)/,'푸짐한 선물'],
  ['204',/\d+ ?분(께|에게)/,'○명에게'],
  ['224',/급하지 않/,'뺌'],
+ ['124',/준비 ?중|곧 (열립니다|만나)|출시 예정/,'되는 것만 보임. 안 되는 것은 화면에서 뺌'],
  ['41',/무료|선물권|15일까지/,'메인에는 무료 글자 0',/^\/$/],
  ['130',/20(26|27)년/,'광고로 온 소개 화면에 해를 안 적음',/^\/(card\/season|poster\/home)/]];
 const DATE=[['39','크리스마스 카드',Date.parse('2026-12-26T00:00:00+09:00'),Date.parse('2027-10-01T00:00:00+09:00')],['39','새해 카드',Date.parse('2027-02-15T00:00:00+09:00'),Date.parse('2027-11-15T00:00:00+09:00')]];
@@ -56,6 +57,11 @@ const LOOK=(mk)=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComp
   if(/결제|구매|[\d,]{4,}원/.test(t)&&(c[3]===undefined||c[3]>.5)&&c[0]>170&&c[1]<80&&c[2]<90)o.push(['113','결제 버튼이 빨강',t.slice(0,24)]);
   if(/^[^가-힣]*(더하기|빼기|참석 고치기|참석 받기|고치기)$|적은 파일|(홈페이지|명함|여행 ?지도|메뉴) 보기$/.test(t))o.push(['71·133·205·211·214','버튼 이름을 쉬운 말로',t.slice(0,24)]);
   const tn=[...b.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(getComputedStyle(b).display!=='inline'&&tn.length===1&&b.children.length===0&&t.length<15){const g=document.createRange();g.selectNodeContents(b);let ln=0,bt=-1e9;[...g.getClientRects()].filter(r=>r.width>0).sort((x,y)=>(x.top+x.bottom)-(y.top+y.bottom)).forEach(r=>{const m=(r.top+r.bottom)/2;if(m>bt){ln++;bt=r.bottom}else bt=Math.max(bt,r.bottom)});/* 줄 = 앞 줄의 아래끝보다 가운데가 더 아래인 것. 그림 글자와 한글의 글꼴 높이가 달라도 한 줄(1/1 운영-0101-40) */const cs=getComputedStyle(b),cv=(window.__cv=window.__cv||document.createElement('canvas').getContext('2d'));cv.font=cs.font;const wide=cv.measureText('가나다라마바사아').width/8/parseFloat(cs.fontSize)>0.97;/* 시험 컴퓨터의 한글 글꼴이 손님 휴대폰 것(0.86 ~ 0.92)보다 넓으면 줄이 갈리는지 못 가림 › 틀림으로 안 적고 「못 봄」(GitHub · 1/1 운영-0101-40) */if(ln>1&&wide)o.push(['못봄','',t]);if(ln>1&&!wide)o.push(['20','짧은 버튼 글이 두 줄로 갈림',t])}}
+ /* ★ v3 · 270101 · 지적 세 번째 묶음 */
+ const top=e=>e.getBoundingClientRect().top+scrollY,H=all.find(e=>/^H[12]$/.test(e.tagName)&&(e.innerText||'').trim().length>3);
+ if(!mk&&H){const g=all.find(e=>e.tagName==='IMG'&&e.getBoundingClientRect().width>200&&e.getBoundingClientRect().height>160),w=B.find(b=>b.getBoundingClientRect().width>240&&!b.closest('header,nav')&&getComputedStyle(b).position!=='fixed');
+  if(g&&top(g)<top(H)-20)o.push(['82','제목보다 그림이 먼저 나옴',H.innerText.trim().replace(/\s+/g,' ').slice(0,24)]);if(w&&top(w)<top(H)-20)o.push(['82','제목보다 버튼이 먼저 나옴',w.innerText.trim().replace(/\s+/g,' ').slice(0,24)])}
+ if(location.pathname!=='/'&&![...document.querySelectorAll('a[href],button,[onclick]')].some(e=>/^(\/|\/index\.html|https:\/\/www\.loveflow\.ai\.kr\/?)$/.test(e.getAttribute('href')||'')||/뒤로|홈|처음으로|닫기|←|‹/.test((e.innerText||'')+(e.getAttribute('aria-label')||''))))o.push(['90','뒤로 가거나 홈으로 가는 버튼이 없음','']);
  if(mk){const on=document.querySelector('.oS.on'),k=on&&on.dataset.s;if(k&&k!=='send'&&![...on.querySelectorAll('.oNx')].some(vis))o.push(['149','하던 칸 안에 「다음」이 없음',k]);if(k!=='env'&&k!=='send'){const w=document.body.innerText.match(/[\d,]{4,}원/);if(w)o.push(['84','끝 칸 앞에 값이 보임',w[0]])}
   for(const q of document.querySelectorAll('canvas'))if(vis(q)&&q.getBoundingClientRect().height>40){let z=q,f=false;while(z&&z!==document.body){if(getComputedStyle(z).position==='fixed')f=true;z=z.parentElement}if(!f)o.push(['229','서명 칸이 밀리는 화면 안에 있음','서명'])}}
  return{o,text:document.body.innerText.replace(/[ \t]+/g,' '),title:document.title,noindex:!!document.querySelector('meta[name=robots][content*=noindex]'),og:document.querySelectorAll('meta[property="og:image"]').length}};
@@ -80,15 +86,19 @@ const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},
   }
  }catch(e){E.push(u+' '+e.message.split('\n')[0].slice(0,80))}await c.close()};
 await Promise.all([1,2,3,4,5,6].map(async()=>{while(Q.length)await one(Q.shift())}));await b.close();
+/* 107: 손님이 내려받는 그림과 영상 이름에 「사랑흐름」 */
+(function walk(d){for(const f of fs.readdirSync(path.join(ROOT,d),{withFileTypes:true})){const q=(d?d+'/':'')+f.name;if(SKIP.test(q.replace(/^lf\//,'')))continue;if(f.isDirectory())walk(q);else if(/\.(html|js)$/.test(f.name))for(const m of fs.readFileSync(path.join(ROOT,q),'utf8').matchAll(/download ?= ?(['"])([^'"\n]{3,80})\1?[^;>\n]{0,60}?\.(png|jpg|mp4)/g))if(!/사랑흐름/.test(m[0]))add('/'+q,'107','내려받는 파일 이름에 「사랑흐름」이 없음',m[2])}})('');
 F.sort((x,y)=>x.k<y.k?-1:1);const read=t=>{try{return JSON.parse(t)}catch(e){return null}};
 let old=read(fs.existsSync(OLD)?fs.readFileSync(OLD,'utf8'):'');if(MODE==='first'&&!old){fs.writeFileSync(OLD,JSON.stringify(F.map(x=>x.k),null,1)+'\n');old=F.map(x=>x.k)}
 const OLD2=path.join(ROOT,'std/said-old2.json');let old2=read(fs.existsSync(OLD2)?fs.readFileSync(OLD2,'utf8'):'');
 if(MODE==='first2'&&!old2){old2=F.map(x=>x.k).filter(k=>!(old||[]).includes(k));fs.writeFileSync(OLD2,JSON.stringify(old2,null,1)+'\n')}
-const old1=old||[];old2=old2||[];old=old1.concat(old2);const now=new Set(F.map(x=>x.k)),O=new Set(old);let bad=0;
-for(const [f,cur] of [['std/said-old.json',old1],['std/said-old2.json',old2]]){const g=cp.spawnSync('git',['show','origin/main:'+f],{cwd:ROOT,encoding:'utf8'}),base=g.status===0?read(g.stdout):null;if(!base)continue;const B=new Set(base),up=cur.filter(x=>!B.has(x));if(up.length){bad++;console.log('✗ 틀림 | 옛 목록을 늘림 '+up.length+'건 · 목록은 줄기만 함 | '+up[0])}}
+const OLD3=path.join(ROOT,'std/said-old3.json');let old3=read(fs.existsSync(OLD3)?fs.readFileSync(OLD3,'utf8'):'');
+if(MODE==='first3'&&!old3){old3=F.map(x=>x.k).filter(k=>!(old||[]).concat(old2||[]).includes(k));fs.writeFileSync(OLD3,JSON.stringify(old3,null,1)+'\n')}
+const old1=old||[];old2=old2||[];old3=old3||[];old=old1.concat(old2,old3);const now=new Set(F.map(x=>x.k)),O=new Set(old);let bad=0;
+for(const [f,cur] of [['std/said-old.json',old1],['std/said-old2.json',old2],['std/said-old3.json',old3]]){const g=cp.spawnSync('git',['show','origin/main:'+f],{cwd:ROOT,encoding:'utf8'}),base=g.status===0?read(g.stdout):null;if(!base)continue;const B=new Set(base),up=cur.filter(x=>!B.has(x));if(up.length){bad++;console.log('✗ 틀림 | 옛 목록을 늘림 '+up.length+'건 · 목록은 줄기만 함 | '+up[0])}}
 for(const x of F)if(!O.has(x.k)){bad++;console.log('✗ 틀림 | 지적 '+x.no+' | '+x.what+' 「'+x.saw+'」 | '+x.u+(x.to?' | 바꿀 말: '+x.to:''))}
 if(NOFONT.size)console.log('못 봄 | 지적 20 | 시험 컴퓨터의 한글 글꼴이 넓어 줄이 갈리는지 못 가린 버튼 '+NOFONT.size+'개 | '+[...NOFONT].slice(0,6).join(' · '));
 if(E.length){bad++;console.log('✗ 틀림 | 못 연 화면 '+E.length+' | '+E[0])}
 if(MODE==='list')F.forEach(x=>console.log(x.k));
-if(MODE==='save'){fs.writeFileSync(OLD,JSON.stringify(old1.filter(x=>now.has(x)),null,1)+'\n');fs.writeFileSync(OLD2,JSON.stringify(old2.filter(x=>now.has(x)),null,1)+'\n')}
+if(MODE==='save'){fs.writeFileSync(OLD,JSON.stringify(old1.filter(x=>now.has(x)),null,1)+'\n');fs.writeFileSync(OLD2,JSON.stringify(old2.filter(x=>now.has(x)),null,1)+'\n');fs.writeFileSync(OLD3,JSON.stringify(old3.filter(x=>now.has(x)),null,1)+'\n')}
 console.log('안 본 화면 '+SKIPPED.length+'(다른 화면으로 넘어감) | '+SKIPPED.sort().join(' '));console.log('지적 시험 | 화면 '+(pages.length-SKIPPED.length)+' | 옛것 남음 '+old.filter(x=>now.has(x)).length+' | 고쳐서 없어짐 '+old.filter(x=>!now.has(x)).length+' | 새로 틀림 '+bad);process.exit(bad?1:0)})().catch(e=>{console.log('✗ Error '+e.message.split('\n')[0]);process.exit(1)});
