@@ -1,0 +1,77 @@
+# ★ 현재 버전 ▶ .github/workflows/walk.yml · v0.1 · 270101 · 0번 총괄창 · [대표 12/31 23:33 「시스템으로 그거를 완성시키는 게 네 역할」 · 공정표 15 · 16] 올린 뒤와 한 시간마다 실제 사이트의 손님 길을 걸어 보고, 틀리면 알림 글로 대표를 부름(메일 · GitHub 앱이 있으면 휴대폰) · 검수 전
+#   안 하는 일: 사이트와 main 을 바꾸지 않음 · 저장과 결제를 누르지 않음 · 통계와 손님 서버를 막고 걸음(std/check/proof.js)
+#   걷는 자리에는 열쇠가 없고, 알리는 자리에서는 걷기 프로그램을 돌리지 않음
+# © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지.
+name: 손님 길 걷기
+on:
+  workflow_run:
+    workflows: ['내보내기']
+    types: [completed]
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: walk
+  cancel-in-progress: false
+jobs:
+  walk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm i playwright@1.48.2 >/dev/null
+          npx playwright install --with-deps chromium
+      - name: 걷기(틀리면 3분 뒤 한 번 더 · 두 번 다 틀린 것만 알림)
+        shell: bash   # tee 뒤에도 걷기의 끝 값을 봄(pipefail)
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/pw/node_modules"
+          [ "$GITHUB_EVENT_NAME" != workflow_run ] || sleep 90
+          mkdir -p "$RUNNER_TEMP/out"
+          for n in 1 2; do
+            timeout 420 node std/check/proof.js live "$RUNNER_TEMP/out/$n" | tee -a "$GITHUB_STEP_SUMMARY" && break
+            [ "$n" = 2 ] || sleep 180
+          done || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: walk
+          path: ${{ runner.temp }}/out
+          retention-days: 7
+          if-no-files-found: ignore
+  tell:
+    needs: walk
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # 걷기가 죽었으면 결과가 없음 › walk_tell.py 가 「못 걸음」으로 봄
+        with:
+          name: walk
+          path: ${{ runner.temp }}/out
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I tools/gate/walk_tell.py "$RUNNER_TEMP/out" | tee -a "$GITHUB_STEP_SUMMARY"
