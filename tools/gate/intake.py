@@ -204,7 +204,7 @@ def main():
         print('NOTHING'); return
     if ONLY_ID:
         print(list_id(L)); return
-    head, rows, allp, note = main_sha, [], {}, []
+    head, rows, allp, note, cash = main_sha, [], {}, [], []
     for i in L:
         b, s = i['branch'], i['sha']
         git('fetch', '-q', '--no-tags', '--no-recurse-submodules', SRC, 'refs/heads/' + b)
@@ -220,7 +220,7 @@ def main():
         say, none = owned(i, ch)
         two = money(i, bases[0], s, ch)
         if two:
-            note.append('%s · 결제나 개인정보에 닿음 · 금액과 결제 길을 한 번 더 볼 것' % clean(b, 80))
+            cash.append(clean(b, 80))
         note += ['%s · 다른 창 몫 %d개 · 담당 창 확인 %s' % (clean(b, 80), len(v), k) for k, v in say.items()] + (['%s · 담당 안 적힌 파일 %d개: %s' % (clean(b, 80), len(none), ', '.join(clean(p, 80) for p in none[:8]))] if none else [])
         r = subprocess.run(['git', '-C', REPO, 'merge-tree', '--write-tree', '--name-only', '--no-messages', '--merge-base', bases[0], head, s], capture_output=True, env=ENV)
         if r.returncode == 1:
@@ -246,6 +246,8 @@ def main():
     # 이름은 내용으로 정함: 같은 것을 다시 돌려도 새로 안 만듦
     br = 'bot/release-%s' % git('rev-parse', head + '^{tree}')[:12]
     with open(BODY, 'w', encoding='utf-8') as f:
+        if cash:   # 맨 위 첫 줄 · 누르시기 앞에 먼저 보이게(3번 놀이창 그때-0101-14 ②)
+            f.write('**결제나 개인정보에 닿음** · 금액과 결제 길을 한 번 더 볼 것 · %s\n\n' % ', '.join(cash))
         f.write('| 무엇 | 만든 창 | 가지 | 판 | 검수 | 바뀐 파일 |\n|---|---|---|---|---|---|\n')
         for i, c, d in rows:
             f.write('| %s | %s번 | %s | %s | %s | %d%s |\n' % (clean(i['title'], 80), i['by'], clean(i['branch'], 80), i['sha'][:8], clean(i['review'] + (' + ' + i['review2'] if i.get('review2') else ''), 50), c, ' (지움 %d)' % d if d else ''))

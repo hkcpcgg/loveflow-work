@@ -123,7 +123,7 @@ t('만든 창은 여전히 막힘', False, [it('duty', K, by='2', r='상품-1229
 t('묶음 속 한 건이라도 만든 창이면 표를 못 채움', False, [it('duty', K, by='2'), it('z0', Z)], '만든 창', wide=fill(form([it('duty', K, by='2'), it('z0', Z)]), '0'))
 t('결제 줄이 바뀌면 승인 요청에 표시', True, [it('pay', PY, by='2')], more=lambda R, b: body('결제나 개인정보에 닿음')); t('둘째 검수를 더 받아도 됨', True, [it('pay', PY, by='2', review2='그때-1229-08')], more=lambda R, b: body('운영-1227-38 + 그때-1229-08'))
 t('결제: 같은 창이 두 번은 막힘', False, [it('pay', PY, by='2', review2='운영-1229-08')], '첫 검수 창도 아닌'); t('결제: 만든 창이 둘째는 막힘', False, [it('pay', PY, by='2', review2='상품-1229-08')], '만든 창도')
-t('결제 화면 자리만으로도 표시', True, [it('p0', P0)], more=lambda R, b: body('결제나 개인정보에 닿음')); t('검수를 둘 받은 결제 화면은 넷째 창이 포괄 확인', True, [it('p0', P0, review2='그때-1229-08')])
+t('결제 표시는 요청 글 맨 첫 줄', True, [it('p0', P0)], more=lambda R, b: open(D + '/body').readline().startswith('**결제나 개인정보에 닿음**')); t('결제 화면 자리만으로도 표시', True, [it('p0', P0)], more=lambda R, b: body('결제나 개인정보에 닿음')); t('검수를 둘 받은 결제 화면은 넷째 창이 포괄 확인', True, [it('p0', P0, review2='그때-1229-08')])
 # 판 번호만 바뀐 줄 (대표 1/1 20:27 · 羊 카드 일)
 PL = '<script>if(/paymentKey/.test(1)){document.write(\'<script src="/card/make-one.js?v=%s"></\'+\'script>\')}%s</script>'
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/pv.html', H % (PL % ('73', ''))); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'pv'); g(C, 'push', '-q', M, 'main')
