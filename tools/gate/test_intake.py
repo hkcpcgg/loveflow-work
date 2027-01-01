@@ -132,6 +132,17 @@ t('결제 줄에서 부품 판 번호만 바뀌면 한 창으로 됨', True, V('
 t('결제 줄이 다른 부품을 부르면 두 창', False, V('v3', (PL % ('74', '')).replace('make-one', 'make-two')), 'review2'); t('결제 줄을 지우면 두 창', False, V('v4', 'x'), 'review2')
 t('판 번호 자리에 딴 글을 넣으면 두 창', False, V('v5', PL % ('74&a=b', '')), 'review2')
 t('결제 부품 파일 자체는 여전히 두 창', False, [it('v6', br('v6', lambda: w(C, 'lf/pay-one.js', '2')))], 'review2')
+# 4번 협업창이 찾은 틈 셋과 작은 것 (AI-0101-18)
+OKC = lambda **k: [it('own-card', CA, ok=['상품-1229-09'], **k)]
+t('틈 하나: 확인 번호를 준 창이 검수하면 막힘', False, OKC(r='상품-1229-10'), '함께 만든 창'); t('틈 하나: 둘째 검수로도 막힘', False, OKC(review2='상품-1229-10'), '함께 만든 창')
+t('틈 하나: 길 표로도 막힘', False, OKC(), '확인 번호(ok)를 준 창(2번)', wide=fill(form(OKC()), '2')); t('확인 준 창 말고 다른 창이 보면 됨', True, OKC(r='그때-1229-10'))
+PM = 'if(ok){\n%s}\n1\n2\n3\n%s'; PAYL = 'requestPayment(1);\n'
+g(C, 'checkout', '-qf', 'main'); w(C, 'card/mv.js', PM % (PAYL, '')); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'mv'); g(C, 'push', '-q', M, 'main')
+Y = lambda n, p, x: [it(n, br(n, lambda: w(C, p, x)), by='2')]
+t('틈 둘: 결제 줄을 조건 밖으로 옮기면 두 창', False, Y('m1', 'card/mv.js', PM % ('', PAYL)), 'review2'); t('틈 둘: 바로 옆 줄로 옮겨도 두 창', False, Y('m2', 'card/mv.js', PAYL + PM % ('', '')), 'review2')
+t('틈 셋: 결제 부품을 부르는 줄', False, Y('m3', 'card/q.js', 'LFPayOne.open()'), 'review2')
+for f in ('lf/route.js', 'lf/event.js'): t('틈 셋: ' + f, False, [it('m4', br('m4', lambda: w(C, f, '1')))], 'review2')
+t('이상한 글자가 든 프로그램의 결제 줄', False, Y('m5', 'card/n.js', 'a\0b\nrequestPayment(1)'), 'review2'); t('.mjs 의 결제 줄', False, Y('m6', 'card/n.mjs', 'requestPayment(1)'), 'review2')
 FW = form([it('pay', PY, by='2', review2='그때-1229-08')]); t('표를 채운 뒤 둘째 검수 번호가 바뀌어도 표는 그대로 씀(1/1 羊 카드 일)', True, [it('pay', PY, by='2', review2='마케-1229-77')], wide=fill(FW))
 has('함께 쓰는 부품이면 우리 이야기 줄', lambda: w(C, 'lf/fresh.js', '1'), '우리 이야기 lf/fresh.js'); has('방 자리를 손으로 고쳐도 보임', lambda: w(C, 'r/C-1/index.html', H % 'x'), '길 못 찾음 r/C-1/index.html')
 g(C, 'checkout', '-qf', 'main'); w(C, 'card/dm.html', H % ''.join('<a href="/card/mk.html?a%s=1">x</a>' % c for c in 'bcdefg')); w(C, 'card/mk.html', H % '1'); g(C, 'add', '-A'); g(C, 'commit', '-qm', 'mk'); g(C, 'push', '-q', M, 'main'); MK = br('mk2', lambda: w(C, 'card/mk.html', H % '2'))

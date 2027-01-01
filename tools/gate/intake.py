@@ -14,7 +14,7 @@ _s = importlib.util.spec_from_file_location('wide', os.path.join(os.path.dirname
 OWN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'owners.json'), encoding='utf-8'))
 MAXF, MAXB, MAXQ = 2000, 25 * 1024 * 1024, 12
 LOCK = ('.github/', 'tools/gate/', 'CNAME', '.gitmodules', '.gitattributes')   # 대표만 손으로 바꾸는 자리
-PAY = re.compile(r'TossPayments|tosspayments|requestPayment|paymentKey|[?&]cpay=|clientKey|주민등록|계좌번호')
+PAY = re.compile(r'LFPayOne|TossPayments|tosspayments|requestPayment|paymentKey|[?&]cpay=|clientKey|주민등록|계좌번호')
 ENV = {**os.environ, 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0', 'LC_ALL': 'C.UTF-8'}
 
 
@@ -70,6 +70,8 @@ def queue():
         o = i.get('ok', [])
         if not isinstance(o, list) or len(o) > 6 or not all(isinstance(x, str) and re.fullmatch(r'(%s)-[0-9]{4}-[0-9]{2,3}' % '|'.join(OWN['names'].values()), x) for x in o):
             raise Stop('%s: 담당 창의 대장 번호(ok)가 이상함' % b)
+        if set(filter(None, (who(r), who(r2 or '')))) & helped(i):
+            raise Stop('%s: 확인 번호(ok)를 준 창은 함께 만든 창이라 이 건을 검수하지 못함' % b)
         if b in seen:
             raise Stop('%s: 두 번 적힘' % b)
         seen.add(b)
@@ -84,15 +86,19 @@ def who(no):   # 대장 번호 › 창 번호
 VER = re.compile(r'(\.(?:js|css))\?v=[0-9][0-9.]*(?=["\'])')   # 부품 판 번호
 
 
+def helped(i):   # 자기 몫을 고치게 하거나 넘겨준 창 = 함께 만든 창
+    return {who(x) for x in i.get('ok', [])}
+
+
 def money(i, base, sha, ch):   # 결제 · 개인정보를 건드리나: 자리로 한 번, 바뀐 줄로 한 번
     if any(p == a or (a[-1] == '/' and p.startswith(a)) for _, p in ch for a in OWN['two']):
         return True
-    for p in [p for _, p in ch if p.endswith(('.html', '.js'))]:
-        d = git('diff', '--no-ext-diff', '--no-textconv', '--no-color', '-U0', base, sha, '--', ':(literal)' + p, raw=True).decode('utf-8', 'replace')
-        d = d[d.find('\n@@'):].split('\n') if '\n@@' in d else []
-        hit = {c: [VER.sub(r'\1?v=', x[1:]) for x in d if x[:1] == c and PAY.search(x)] for c in '+-'}
-        if hit['+'] != hit['-']:   # 판 번호를 빼고도 다르면 결제 줄이 정말 바뀐 것
-            return True
+    for p in [p for _, p in ch if p.lower().endswith(('.html', '.htm', '.js', '.mjs'))]:
+        d = git('diff', '--text', '--no-ext-diff', '--no-textconv', '--no-color', '-U0', base, sha, '--', ':(literal)' + p, raw=True).decode('utf-8', 'replace')
+        for h in re.split(r'^@@ .*$', d, flags=re.M)[1:]:   # 바뀐 덩이마다: 결제 줄이 든 덩이는 판 번호 말고 한 글자도 안 달라야 뺌(줄을 옮긴 것도 걸림)
+            L = h.split('\n'); old, new = ([VER.sub(r'\1?v=', x[1:]) for x in L if x[:1] == c] for c in '-+')
+            if old != new and any(PAY.search(x) for x in old + new):
+                return True
     return False
 
 
@@ -111,6 +117,8 @@ def broad(q, L, W, seal):   # 길 표: 만든 창이 아닌 창이 닿는 길을
     for i in L:
         if by == i['by']:
             raise Stop('%s: 만든 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
+        if by in helped(i):
+            raise Stop('%s: 확인 번호(ok)를 준 창(%s번)이 넓은 검토까지 함' % (i['branch'], by))
     if A.get('list') != wide_id(L):
         raise Stop('넓은 검토 뒤에 낼 것이 바뀜 · 다시 볼 것')
     if A.get('seal') != seal:

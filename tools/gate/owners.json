@@ -2,7 +2,7 @@
  "_": "화면 하나에 담당 창 하나 · 261229 · 0번 총괄창 · 근거: 실수 목록 44번(대표 12/18 19:39 · 19:40) · 분담(대표 12/25 14:08) · 대표 12/29 10:54 「담당이 정해지면 시스템화」 · 위에서부터 처음 맞는 줄 · 안 적힌 자리는 「담당 안 적힘」으로 보이기만 함",
  "names": {"0": "총괄", "1": "우리", "2": "상품", "3": "그때", "4": "AI", "5": "운영", "6": "마케"},
  "_duty": "대표 1/1 20:31: 검수는 만든 창만 빼고 손이 빈 창이 함. 정한 창 없음 · 결제와 개인정보는 서로 다른 두 창(만든 창 빼고) · 앞 규칙은 대표 12/29 17:38",
- "two": ["pay.html", "consent.html", "apply.html", "myinfo.html", "enter.html", "reenter.html", "admin.html", "email-notice.html", "settle/", "my/", "lf/pay-one.js", "lf/canceled.js", "lf/acct.js", "lf/enter.js", "lf/login.js", "lf/ident.js", "lf/pass.js", "lf/device.html", "lf/me.html", "lf/admin.js", "lf/prices.js", "lf/email.js"],
+ "two": ["pay.html", "consent.html", "apply.html", "myinfo.html", "enter.html", "reenter.html", "admin.html", "email-notice.html", "settle/", "my/", "lf/pay-one.js", "lf/canceled.js", "lf/acct.js", "lf/enter.js", "lf/login.js", "lf/ident.js", "lf/pass.js", "lf/device.html", "lf/me.html", "lf/admin.js", "lf/prices.js", "lf/route.js", "lf/event.js", "lf/email.js"],
  "uri": ["lf/fresh.js", "lf/frame.js", "lf/config.js", "lf/svc-strip.js", "lf/fold.js", "lf-foot.js", "lf/peek.js", "lf/intro.js", "lf/svc-more.js", "lf/screens.js", "lf/route.js", "lf/pub.js", "lf/notice.js", "lf/biz.js", "card/pack.js"],
  "files": [
   ["card/pack.js", "0"],
