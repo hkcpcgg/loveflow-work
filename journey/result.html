@@ -1,4 +1,5 @@
-<!-- ★ 현재 버전 ▶ journey/result.html · v1-28 · 261219 · 상품 공사 · 여행 도장 — 보내기가 끝난 뒤에만 「도장이 찍혔어요」 · 못 보내면 상자 안에 한 줄 · 다시 누를 수 있음 · [무손] 그 밖 v1-27 -->
+<!-- ★ 현재 버전 ▶ journey/result.html · v1-29 · 270101 · 2번 상품창 · [전수-01 · 마케-0101-21] 카카오톡에서 안내 상자와 본문이 옆으로 나란히 서서 눌리던 것 고침(body 를 세로로) · 안내 버튼은 글 아래로. [무손] 그 밖 v1-28 전부 -->
+<!-- (이전) ▶ journey/result.html · v1-28 · 261219 · 상품 공사 · 여행 도장 — 보내기가 끝난 뒤에만 「도장이 찍혔어요」 · 못 보내면 상자 안에 한 줄 · 다시 누를 수 있음 · [무손] 그 밖 v1-27 -->
 <!-- ★ 현재 버전 ▶ journey/result.html · v1-27 · 261129 · [상품 공사 1번 · 대표 OK 261129] 소리 tone() 을 공용 소리 lf/fx.js v4 로. [무손] 그 밖 v1-26 전부. -->
 <!-- (이전) journey/result.html · v1-26 · 261125 · [통합 표준 v0.2 F 말투 · 대표 지시 261125 18:59 「다음 작업 진도 나가세요」] 손님 안내 글만 「~요」 · 전달 · 여권 발급 · 저장 · 불러오는 중 안내 「~요」. 여행자 유형 · 결과 글은 그대로. [무손] 그 밖 v1-25 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ journey/result.html · v1-25 · 261124 · [통합 표준 v0.2 겉모습 · 대표 승인 261124 21:12] 골드 #D4AF37 → #C9A96E(다섯 축 그래프 색은 그대로).
@@ -1021,7 +1022,7 @@ if (document.readyState === 'loading') {
   window.lfOpenExternal=function(){ try{ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href); }catch(e){} };
   if(window.lfIsKakao()){
     var bar=document.getElementById('lfKakaoBar'); if(bar){ bar.style.display='block'; }
-    if(/android/i.test(ua)){ var btn=document.getElementById('lfKkBtn'); if(btn){ btn.style.display='inline-block'; btn.onclick=window.lfOpenExternal; } }
+    if(/android/i.test(ua)){ var btn=document.getElementById('lfKkBtn'); if(btn){ btn.style.display='block'; btn.onclick=window.lfOpenExternal; } }
   }
 })();
 </script>
