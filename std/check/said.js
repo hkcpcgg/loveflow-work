@@ -8,6 +8,7 @@
    못 보는 것: 예쁜지 · 말이 어울리는지 · 실제 휴대폰 · 누른 뒤에 나오는 화면
    © 2026 사랑흐름 · LFRI™. 무단 복제 · 배포 · 상업적 이용 금지. */
 'use strict';
+const NOFONT=new Set();
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),cp=require('child_process'),ST2=require('../../tools/check/2_step.js');
 const ROOT=process.env.LF_ROOT||path.resolve(__dirname,'../..'),L='https://www.loveflow.ai.kr',MODE=process.argv[2]||'',OLD=path.join(ROOT,'std/said-old.json');
 /* 말: [지적 번호, 찾을 말, 바꿀 말, 이 화면에서만(없으면 모두)] */
@@ -54,7 +55,7 @@ const LOOK=(mk)=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComp
  for(const b of B){const t=b.innerText.trim().replace(/\s+/g,' '),c=rgb(getComputedStyle(b).backgroundColor);
   if(/결제|구매|[\d,]{4,}원/.test(t)&&(c[3]===undefined||c[3]>.5)&&c[0]>170&&c[1]<80&&c[2]<90)o.push(['113','결제 버튼이 빨강',t.slice(0,24)]);
   if(/^[^가-힣]*(더하기|빼기|참석 고치기|참석 받기|고치기)$|적은 파일|(홈페이지|명함|여행 ?지도|메뉴) 보기$/.test(t))o.push(['71·133·205·211·214','버튼 이름을 쉬운 말로',t.slice(0,24)]);
-  const tn=[...b.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(getComputedStyle(b).display!=='inline'&&tn.length===1&&b.children.length===0&&t.length<15){const g=document.createRange();g.selectNodeContents(b);if(new Set([...g.getClientRects()].map(r=>Math.round(r.top/6))).size>1)o.push(['20','짧은 버튼 글이 두 줄로 갈림',t])}}
+  const tn=[...b.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(getComputedStyle(b).display!=='inline'&&tn.length===1&&b.children.length===0&&t.length<15){const g=document.createRange();g.selectNodeContents(b);let ln=0,bt=-1e9;[...g.getClientRects()].filter(r=>r.width>0).sort((x,y)=>(x.top+x.bottom)-(y.top+y.bottom)).forEach(r=>{const m=(r.top+r.bottom)/2;if(m>bt){ln++;bt=r.bottom}else bt=Math.max(bt,r.bottom)});/* 줄 = 앞 줄의 아래끝보다 가운데가 더 아래인 것. 그림 글자와 한글의 글꼴 높이가 달라도 한 줄(1/1 운영-0101-40) */const cs=getComputedStyle(b),cv=(window.__cv=window.__cv||document.createElement('canvas').getContext('2d'));cv.font=cs.font;const wide=cv.measureText('가나다라마바사아').width/8/parseFloat(cs.fontSize)>0.97;/* 시험 컴퓨터의 한글 글꼴이 손님 휴대폰 것(0.86 ~ 0.92)보다 넓으면 줄이 갈리는지 못 가림 › 틀림으로 안 적고 「못 봄」(GitHub · 1/1 운영-0101-40) */if(ln>1&&wide)o.push(['못봄','',t]);if(ln>1&&!wide)o.push(['20','짧은 버튼 글이 두 줄로 갈림',t])}}
  if(mk){const on=document.querySelector('.oS.on'),k=on&&on.dataset.s;if(k&&k!=='send'&&![...on.querySelectorAll('.oNx')].some(vis))o.push(['149','하던 칸 안에 「다음」이 없음',k]);if(k!=='env'&&k!=='send'){const w=document.body.innerText.match(/[\d,]{4,}원/);if(w)o.push(['84','끝 칸 앞에 값이 보임',w[0]])}
   for(const q of document.querySelectorAll('canvas'))if(vis(q)&&q.getBoundingClientRect().height>40){let z=q,f=false;while(z&&z!==document.body){if(getComputedStyle(z).position==='fixed')f=true;z=z.parentElement}if(!f)o.push(['229','서명 칸이 밀리는 화면 안에 있음','서명'])}}
  return{o,text:document.body.innerText.replace(/[ \t]+/g,' '),title:document.title,noindex:!!document.querySelector('meta[name=robots][content*=noindex]'),og:document.querySelectorAll('meta[property="og:image"]').length}};
@@ -71,7 +72,7 @@ const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},
     if(st==='env'){await p.goBack({timeout:4000}).catch(()=>{});await p.waitForTimeout(900);await p.fill('#from','김민수',{timeout:4000});await p.waitForTimeout(300);await ST2.go(p,'env');ok=await ST2.at(p)==='env'}
    }catch(x){ok=false}
    if(!ok){add(u,'149','카드 만들기에서 다음 칸으로 못 감',st);break}}
-  const r=await p.evaluate(LOOK,mk);
+  const r=await p.evaluate(LOOK,mk);r.o=r.o.filter(x=>x[0]!=='못봄'||(NOFONT.add(x[2]),0));
   for(const [no,what,saw] of r.o){const k=no+what+saw;if(!seen.has(k)){seen.add(k);add(u,no,what,saw)}}
   for(const [no,re,to,only] of W){if(only&&!only.test(u))continue;const g=new RegExp(re.source,'g');const s=new Set((r.text.match(g)||[]));for(const x of s)add(u,no,'쓰지 않기로 한 말',x.replace(/\s+/g,' '),to)}
   for(const [no,w,a,z] of DATE)if(Date.now()>=a&&Date.now()<z&&r.text.includes(w)&&u==='/')add(u,no,'철 지난 말',w);
@@ -86,6 +87,7 @@ if(MODE==='first2'&&!old2){old2=F.map(x=>x.k).filter(k=>!(old||[]).includes(k));
 const old1=old||[];old2=old2||[];old=old1.concat(old2);const now=new Set(F.map(x=>x.k)),O=new Set(old);let bad=0;
 for(const [f,cur] of [['std/said-old.json',old1],['std/said-old2.json',old2]]){const g=cp.spawnSync('git',['show','origin/main:'+f],{cwd:ROOT,encoding:'utf8'}),base=g.status===0?read(g.stdout):null;if(!base)continue;const B=new Set(base),up=cur.filter(x=>!B.has(x));if(up.length){bad++;console.log('✗ 틀림 | 옛 목록을 늘림 '+up.length+'건 · 목록은 줄기만 함 | '+up[0])}}
 for(const x of F)if(!O.has(x.k)){bad++;console.log('✗ 틀림 | 지적 '+x.no+' | '+x.what+' 「'+x.saw+'」 | '+x.u+(x.to?' | 바꿀 말: '+x.to:''))}
+if(NOFONT.size)console.log('못 봄 | 지적 20 | 시험 컴퓨터의 한글 글꼴이 넓어 줄이 갈리는지 못 가린 버튼 '+NOFONT.size+'개 | '+[...NOFONT].slice(0,6).join(' · '));
 if(E.length){bad++;console.log('✗ 틀림 | 못 연 화면 '+E.length+' | '+E[0])}
 if(MODE==='list')F.forEach(x=>console.log(x.k));
 if(MODE==='save'){fs.writeFileSync(OLD,JSON.stringify(old1.filter(x=>now.has(x)),null,1)+'\n');fs.writeFileSync(OLD2,JSON.stringify(old2.filter(x=>now.has(x)),null,1)+'\n')}
