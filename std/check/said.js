@@ -56,7 +56,7 @@ const LOOK=(mk)=>{const o=[],vis=e=>{const r=e.getBoundingClientRect(),c=getComp
   if(/^[^가-힣]*(더하기|빼기|참석 고치기|참석 받기|고치기)$|적은 파일|(홈페이지|명함|여행 ?지도|메뉴) 보기$/.test(t))o.push(['71·133·205·211·214','버튼 이름을 쉬운 말로',t.slice(0,24)]);
   const tn=[...b.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());if(getComputedStyle(b).display!=='inline'&&tn.length===1&&b.children.length===0&&t.length<15){const g=document.createRange();g.selectNodeContents(b);if(new Set([...g.getClientRects()].map(r=>Math.round(r.top/6))).size>1)o.push(['20','짧은 버튼 글이 두 줄로 갈림',t])}}
  if(mk){const on=document.querySelector('.oS.on'),k=on&&on.dataset.s;if(k&&k!=='send'&&![...on.querySelectorAll('.oNx')].some(vis))o.push(['149','하던 칸 안에 「다음」이 없음',k]);if(k!=='env'&&k!=='send'){const w=document.body.innerText.match(/[\d,]{4,}원/);if(w)o.push(['84','끝 칸 앞에 값이 보임',w[0]])}
-  for(const q of document.querySelectorAll('.pad canvas'))if(vis(q)){let z=q,f=false;while(z&&z!==document.body){if(getComputedStyle(z).position==='fixed')f=true;z=z.parentElement}if(!f)o.push(['229','서명 칸이 밀리는 화면 안에 있음','서명'])}}
+  for(const q of document.querySelectorAll('canvas'))if(vis(q)&&q.getBoundingClientRect().height>40){let z=q,f=false;while(z&&z!==document.body){if(getComputedStyle(z).position==='fixed')f=true;z=z.parentElement}if(!f)o.push(['229','서명 칸이 밀리는 화면 안에 있음','서명'])}}
  return{o,text:document.body.innerText.replace(/[ \t]+/g,' '),title:document.title,noindex:!!document.querySelector('meta[name=robots][content*=noindex]'),og:document.querySelectorAll('meta[property="og:image"]').length}};
 (async()=>{const b=await chromium.launch(),F=[],E=[],SKIPPED=[];const Q=pages.slice();
 const add=(u,no,what,saw,to)=>F.some(x=>x.u===u&&x.no===no&&x.what===what&&x.saw===saw)||F.push({k:u+' | '+no+' | '+what+' | '+saw,u,no,what,saw,to});
@@ -64,8 +64,14 @@ const one=async u=>{const c=await b.newContext({viewport:{width:360,height:740},
  const p=await c.newPage();try{await p.goto(L+u,{waitUntil:'domcontentloaded',timeout:20000});await p.waitForTimeout(2200);
   if(decodeURIComponent(new URL(p.url()).pathname)!==u.split('?')[0]){SKIPPED.push(u);await c.close();return}   /* 다른 화면으로 넘겨 주는 옛 주소 · 그 화면에서 봄 */
   const seen=new Set();
-  for(const st of /^\/card\/make\.html\?one=1/.test(u)?['','sig','env']:['']){if(st){try{if(st==='sig'&&await p.locator('.oS.on button:visible',{hasText:'가족'}).count())await p.locator('.oS.on button:visible',{hasText:'가족'}).first().click();await ST2.go(p,st);if(st==='sig'){await p.fill('#from','김민수').catch(()=>{})}}catch(x){add(u,'149','카드 만들기에서 다음 칸으로 못 감',st)}}
-  const r=await p.evaluate(LOOK,/^\/card\/make\.html\?one=1/.test(u));
+  const mk=/^\/card\/make\.html\?one=1/.test(u);
+  for(const st of mk?['','sig','sign','env']:['']){if(st){let ok=false;try{
+    if(st==='sig'){await p.locator('.oS.on button:visible',{hasText:'가족'}).first().click({timeout:4000});await p.waitForTimeout(600);await p.locator('.oS.on input[type=text]:visible').first().fill('이정희',{timeout:4000});await p.waitForTimeout(400);await ST2.go(p,'sig');ok=await ST2.at(p)==='sig'}
+    if(st==='sign'){await p.locator('.oS.on button:visible',{hasText:'서명하기'}).first().click({timeout:4000});await p.waitForTimeout(900);ok=await p.evaluate(()=>[...document.querySelectorAll('canvas')].some(c=>c.getBoundingClientRect().height>40))}
+    if(st==='env'){await p.goBack({timeout:4000}).catch(()=>{});await p.waitForTimeout(900);await p.fill('#from','김민수',{timeout:4000});await p.waitForTimeout(300);await ST2.go(p,'env');ok=await ST2.at(p)==='env'}
+   }catch(x){ok=false}
+   if(!ok){add(u,'149','카드 만들기에서 다음 칸으로 못 감',st);break}}
+  const r=await p.evaluate(LOOK,mk);
   for(const [no,what,saw] of r.o){const k=no+what+saw;if(!seen.has(k)){seen.add(k);add(u,no,what,saw)}}
   for(const [no,re,to,only] of W){if(only&&!only.test(u))continue;const g=new RegExp(re.source,'g');const s=new Set((r.text.match(g)||[]));for(const x of s)add(u,no,'쓰지 않기로 한 말',x.replace(/\s+/g,' '),to)}
   for(const [no,w,a,z] of DATE)if(Date.now()>=a&&Date.now()<z&&r.text.includes(w)&&u==='/')add(u,no,'철 지난 말',w);
