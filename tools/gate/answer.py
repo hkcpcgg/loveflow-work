@@ -29,8 +29,9 @@ def check(t, win, left, nxt):
     S = [re.sub(r'[^가-힣0-9]', '', x) for x in re.split(r'(?<=[.?!])\s|\n', b)]; S = [x for x in S if len(x) > 14]
     for x in {x for x in S if S.count(x) > 1}: bad.append((98, '같은 말을 두 번', x[:30]))
     if win != '0':
+        q = re.sub(r'「[^」\n]*」', ' ', b)   # 버튼 이름과 대표 말씀을 옮긴 것은 다른 창 일이 아님(그때-0101-18 ⑤)
         for k, o in OTHER.items():
-            if o != win and k in b: bad.append((250, '다른 창 일을 꺼냄', k)); break
+            if o != win and k in q: bad.append((250, '다른 창 일을 꺼냄', k)); break
     for s in re.split(r'(?<=[.?!])\s|\n', b):
         if re.search(r'(이상 없|문제 없|모두 정상|다 됐|완료했)', s) and not re.search(r'(걸|열어|돌려|봤|보니|확인|통과|시험)', b): bad.append((59, '「이상 없음」에 무엇을 봤는지가 없음', s.strip()[:40])); break
         if re.search(r'(안 됩니다|못 합니다|[가-힣]*[을할칠릴킬] 수 없습니다|막혀 있습니다)', s) and not re.search(r'(대신|그래서|하면 됩|풀|길은|방법|드리겠|해 주시면|하시면)', b): bad.append((183, '안 된다면서 푸는 길이 없음', s.strip()[:40])); break
