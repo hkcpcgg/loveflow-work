@@ -17,6 +17,7 @@
   {"no": "명함-1", "say": "명함은 소개와 연락처 다음, 맨 끝에 저장과 보내기", "src": "대표 12/2 18:47 · 19:17 (우리-0101-07 ②)", "repo": "uriyagi",
    "test": {"kind": "order", "file": "card/look/look.js", "marks": ["h+=nav(d,T)", "T.intro:'소개'", "data-fold=\"'+CT", "data-lk=\"save\"", "data-lk=\"send\""]}},
   {"no": "명함-2", "say": "언어 단추는 한국어 · English · 中文 · 日本語 차례", "src": "D-16 · 대표 12/20 13:41", "repo": "uriyagi",
+   "wait": "같은 날 15:55 기록(look.js v13.1)에는 셋으로 적혀 있음. 1번 우리창이 어느 것이 뒤인지 확인한 뒤 고침",
    "test": {"kind": "order", "file": "card/lang.js", "marks": ["한국어", "English", "中文", "日本語"]}}
  ]
 }
