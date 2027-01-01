@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf-foot.js · v20 · 261219 · 총괄-1219-49 · 우리-1219-25 ④ㄴ 바닥 글자 흐림 — 글자색 #9d8f80 → #6b5e50(옅은 바탕 대비 2.75 → 5.5) · 굵은 글 #7d6f60 → #4f4438 · 글자 크기 · 자리는 그대로(표준 v2.1)
+   현재 버전 ▶ lf-foot.js · v21 · 270101 · 0번 총괄창 · [전수-10 · 11 · 대표 1/1 21:29] 화면마다 쓰는 꾸밈(.pv · a)이 바닥 링크에 옮아 「개인정보처리방침」이 큰 상자나 알약이 되던 것 막음 · 짙은 바탕이면 글을 밝게 · [무손] 글 · 링크 · 크기 맞춤은 v20 그대로
+  (이전) lf-foot.js · v20 · 261219 · 총괄-1219-49 · 우리-1219-25 ④ㄴ 바닥 글자 흐림 — 글자색 #9d8f80 → #6b5e50(옅은 바탕 대비 2.75 → 5.5) · 굵은 글 #7d6f60 → #4f4438 · 글자 크기 · 자리는 그대로(표준 v2.1)
   (이전) lf-foot.js · v19 · 261219 · 총괄-1219-36 · 모든 화면에 공통 길 부품(lf/route.js)을 붙임 — 판매용 주소(?sale=)로 어느 입구에 들어와도 그 창에서 결제 길이 이어짐 · [무손] 그 밖 v18 전부
   (이전) lf-foot.js · v18 · 261219 · [총괄 · 대표 13:54] 맨 아래 「패밀리 사이트 ▾」를 모든 화면에서 뺌 — 「서비스 고르기」 하나만(같은 이야기 두 개 · 광고처럼 보임) · [무손] 그 밖 v17 전부
   (이전) lf-foot.js · v17 · 261203 · [총괄 · 대표 14:25 「일곱 아이템 수정이 모든 링크에 반영 · 독립된 창으로 넘어가 낭떠러지」] 「패밀리 사이트」 목록을 상품 원장(lf/products.js)에서 읽음 · 사랑흐름 + 일곱 상품 · 같은 창으로 감(새 창 걷음) · 원장을 못 부르면 아래 FAM 그대로
@@ -49,7 +50,9 @@
     + ".lfft{padding:12px 16px 14px;margin:18px 0 0;border-top:1px solid #EFE7DA;font-family:inherit;color:#6b5e50}"
     + ".lfft-links{font-size:11px;line-height:1.8;text-align:center}"
     + ".lfft-links a{color:#6b5e50;text-decoration:none;cursor:pointer;margin:0 5px;white-space:nowrap}"
-    + ".lfft-links a.pv{font-weight:700;color:#4f4438}"
+    + ".lfft-links a.lfft-pv{font-weight:700;color:#4f4438}"
+    + ".lfft .lfft-links a,.lfft .lfft-biz a{display:inline!important;position:static!important;width:auto!important;height:auto!important;border:0!important;box-shadow:none!important;font-size:inherit!important}.lfft .lfft-links a:not(.kk),.lfft .lfft-biz a{padding:0!important;background:none!important;border-radius:0!important}.lfft a::before,.lfft a::after{content:none!important}"   /* ★v21 화면 꾸밈이 옮아오지 않게 */
+    + ".lfft.dk{border-top-color:rgba(255,255,255,.16);color:#C8D6E5}.lfft.dk .lfft-links a:not(.kk),.lfft.dk .lfft-biz a{color:#DCE6F0!important}.lfft.dk .lfft-links a.lfft-pv{color:#fff!important}"   /* ★v21 짙은 바탕 */
     + ".lfft-links a:hover{text-decoration:underline}"
     + ".lfft-links a.kk{background:#FEE500;color:#191919;font-weight:700;border-radius:999px;padding:2px 9px}"   /* ★v16 ② 카카오 노랑 */
     + ".lfft-biz{font-size:8.6px;line-height:1.75;margin-top:4px;text-align:left;word-break:keep-all}"
@@ -110,7 +113,7 @@
     +     '<a href="' + O + '/use/">서비스 고르기</a>'   /* ★v14 */
     +     '<a href="' + O + '/about.html">소개</a>'
     +     '<a href="' + (URI ? '/terms/' : O + '/trust.html#terms') + '">이용약관</a>'   /* ★v16 ③ */
-    +     '<a class="pv" href="' + (URI ? '/privacy/' : O + '/trust.html#privacy') + '">개인정보처리방침</a>'
+    +     '<a class="lfft-pv" href="' + (URI ? '/privacy/' : O + '/trust.html#privacy') + '">개인정보처리방침</a>'
     +     '<a href="' + O + '/trust.html#refund">환불정책</a>'
     +     '<a class="kk" href="' + KAKAO + '" target="_blank" rel="noopener">문의</a>'   /* ★v16 ② */
     +   (NOFAM ? '' : '<button type="button" class="fam">패밀리 사이트 ▾</button>')   /* ★v15 메인은 위에 다 있으니 뺌 */
@@ -132,6 +135,17 @@
     }
   }
 
+  /* ★v21 바닥이 놓인 자리의 바탕이 짙으면 글을 밝게 */
+  function dark(el) {
+    try {
+      for (var e = el; e; e = e.parentElement) {
+        var m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g); if (!m || (m.length > 3 && +m[3] < 0.5)) { continue; }
+        return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) < 110;
+      }
+    } catch (x) {}
+    return false;
+  }
+
   function css() {
     if (document.getElementById("lfftCss")) { return; }
     var st = document.createElement("style");
@@ -147,6 +161,7 @@
     for (var i = 0; i < hosts.length; i++) {
       if (!again && hosts[i].getAttribute("data-lfft") === "1") { continue; }
       hosts[i].innerHTML = HTML;
+      if (dark(hosts[i])) { hosts[i].firstChild.className += " dk"; }   /* ★v21 */
       /* ★v7 부르는 쪽이 data-refund="0" 이면 메뉴 줄의 「환불정책」을 뺌(파는 것이 없는 화면 · 우리 이야기) */
       if (hosts[i].getAttribute("data-refund") === "0") { var rf = hosts[i].querySelector('a[href$="/trust.html#refund"]'); if (rf) { rf.parentNode.removeChild(rf); } }
       hosts[i].setAttribute("data-lfft", "1");

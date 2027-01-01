@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v57.0 · 270101 · 0번 총괄창 · [상품-0101-13 ③ · 지적 247] 소리 버튼이 「내 서비스」 · 「로그인」을 덮던 것 고침 · [무손] 그 밖 v56.9 전부
+   현재 버전 ▶ lf/frame.js · v57.1 · 270101 · 0번 총괄창 · [전수-15 · 18 · 대표 1/1 21:29] 접어 둔 메뉴의 그림자가 화면 오른쪽 끝에 비치던 것 · 뒤로 단추가 두 개 나오던 것 고침 · [무손] 그 밖 v57.0 전부
+   (이전) lf/frame.js · v57.0 · 270101 · 0번 총괄창 · [상품-0101-13 ③ · 지적 247] 소리 버튼이 「내 서비스」 · 「로그인」을 덮던 것 고침 · [무손] 그 밖 v56.9 전부
    (이전) lf/frame.js · v56.9 · 261228 · 0번 총괄창 · [운영-1228-28 ② · 대표 12/28 23:18 · 23:21] 카톡 안에서 카드를 만든 분이 나중에 「내 카드」 · 카드 수정 · 손글씨 이름 · 옮기기를 새로 열어도 카톡 안에서 그대로(그 카드의 열쇠가 카톡 안에만 있어 바깥으로 넘기면 빈 화면이 됨) · [무손] 그 밖 v56.8 전부
    (이전) lf/frame.js · v56.8 · 261228 · 0번 총괄창 · [대표 12/28 21:52 · 운영-1228-20 ①] 새해 선물권으로 온 분은 카톡 안에서 그대로 카드를 만듦(「결제」 안내와 바깥으로 넘김이 뜨던 것) · 결제로 온 분은 전처럼 · [무손] 그 밖 v56.7 전부
    (이전) lf/frame.js · v56.7 · 261227 · 총괄-1227-03 · 「홈 화면에 추가」 띠가 「‹ 이전」 · 「구매하기」를 덮던 것 고침 · 큰 글씨에서 띠가 길어지던 것 고침 · 도화지 말 「손그림」(마케-1227-06) · [무손] 그 밖 v56.5 전부
@@ -288,9 +289,9 @@ window.LFKakaoOut = function (u, auto) {
     + '.lfx-ci{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;flex:0 0 34px}'
     + '.lfx-it.now{background:#FBF1E6;border-radius:12px}'
     /* ☰ 메뉴 */
-    + '.lfx-menu{position:fixed;top:0;right:0;z-index:1700;width:84%;max-width:330px;height:100%;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.18);'
+    + '.lfx-menu{position:fixed;top:0;right:0;z-index:1700;width:84%;max-width:330px;height:100%;background:#fff;'
     +   'transform:translateX(102%);transition:transform .24s;overflow-y:auto;padding:14px 14px 24px;box-sizing:border-box;font-family:inherit}'
-    + '.lfx-menu.on{transform:none}'
+    + '.lfx-menu.on{transform:none;box-shadow:-8px 0 30px rgba(0,0,0,.18)}'   /* 전수-15 접어 둔 메뉴의 그림자가 오른쪽 끝에 비치던 것 */
     + '.lfx-mh{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px;color:var(--lf-navy);margin:2px 2px 10px}'
     + '.lfx-mh button{width:34px;height:34px;border-radius:50%;border:0;background:#F4EEE4;color:var(--lf-navy);display:grid;place-items:center;cursor:pointer}'
     + '.lfx-grp{font-size:11.5px;font-weight:800;color:#8a7a68;margin:12px 4px 2px}'
@@ -551,7 +552,7 @@ window.LFKakaoOut = function (u, auto) {
       + (PV && !/^\/hq(\/|$)/.test(location.pathname) ? '<a class="lfx-pa" href="' + LFO + '/use/all/">전체 서비스</a><a class="lfx-pa lfx-me" href="' + LFO + '/mine/">' + (meIn() ? '내 서비스' : '로그인') + '</a>' : '<button class="lfx-burger" aria-label="메뉴">' + svg('menu', 18) + '</button>');
     document.body.insertBefore(top, document.body.firstChild);
     if (/^work\./.test(location.hostname)) { top.style.display = 'none'; document.documentElement.classList.add('lfx-notop'); var nt = document.createElement('style'); nt.textContent = 'html.lfx-notop body{padding-top:0!important}'; document.head.appendChild(nt); }   /* ★v53 통합 솔루션은 앱 자기 위 띠(로고 · 화면 이름 · ☰)가 있어 두 벌 막음 · 아래 띠만 같게 */
-    if (PV && !/^\/(index\.html)?$/.test(location.pathname)) { var kb = document.createElement('button'); kb.type = 'button'; kb.className = 'lfx-bk'; kb.setAttribute('aria-label', '뒤로'); kb.textContent = '‹'; kb.onclick = function () { try { if (window.LF_WAY && LF_WAY.back && LF_WAY.back()) { return; } } catch (eW) { } var r = document.referrer || ''; if (history.length > 1 && r) { history.back(); } else { try { if (window.LF_WAY && LF_WAY.home && LF_WAY.home()) { return; } } catch (eH) { } location.href = LFO + '/'; } };   /* v56.4 총괄-1219-43 위 「‹」 = 그 화면 앞 단계 먼저 · 들어온 흔적 없으면 그 상품 입구(LF_WAY.home) · 메인으로 빠지지 않음 */ top.insertBefore(kb, top.firstChild); }   /* ★v53 위 띠 왼쪽 ‹ 뒤로(GPT 회신 1 · 일반 앱처럼) */
+    if (PV && !/^\/(index\.html)?$/.test(location.pathname)) { var kb = document.createElement('button'); kb.type = 'button'; kb.className = 'lfx-bk'; kb.setAttribute('aria-label', '뒤로'); kb.textContent = '‹'; kb.onclick = function () { try { if (window.LF_WAY && LF_WAY.back && LF_WAY.back()) { return; } } catch (eW) { } var r = document.referrer || '', b6 = document.body.getAttribute('data-lf-back'); if (b6) { if (r.indexOf(location.origin) === 0 && history.length > 1) { history.back(); } else { location.href = b6; } return; } if (history.length > 1 && r) { history.back(); } else { try { if (window.LF_WAY && LF_WAY.home && LF_WAY.home()) { return; } } catch (eH) { } location.href = LFO + '/'; } };   /* v56.4 총괄-1219-43 위 「‹」 = 그 화면 앞 단계 먼저 · 들어온 흔적 없으면 그 상품 입구(LF_WAY.home) · 메인으로 빠지지 않음 */ top.insertBefore(kb, top.firstChild); }   /* ★v53 위 띠 왼쪽 ‹ 뒤로(GPT 회신 1 · 일반 앱처럼) */
     /* ★v56.2 경로 있는 화면은 「전체 서비스」 글을 숨겨 단계 이름까지 보이게(상품-1214-40 ③) · ★v56.1 261214 대표 19:46 · 20:01 「위 띠 경로는 한 줄 나란히 · 같은 크기 · 굵지 않게 · 단계 안 세부 위치는 알맹이」(v56 두 줄을 바꿈) · body data-lf-crumb="메인 타이틀" + data-lf-title="단계 이름" 이 있는 화면만 — 로고 자리에 「메인 타이틀 › 단계 이름」 한 줄 · 없는 화면은 그대로 */
     var CR = document.body.getAttribute('data-lf-crumb');
     if (PV && CR) { top.className += ' cr'; var t2 = top.querySelector('.lfx-title'); if (t2) { t2.textContent = CR + ' › ' + titleOf(); } var crs = document.createElement('style'); crs.textContent = '.lfx-top.pv.cr .lfx-logo,.lfx-top.pv.cr .lfx-pa:not(.lfx-me){display:none!important}.lfx-top.pv.cr .lfx-title{display:block!important;flex:1;min-width:0;text-align:left;font:500 14px/1.3 "Noto Sans KR",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'; document.head.appendChild(crs); }
@@ -559,7 +560,7 @@ window.LFKakaoOut = function (u, auto) {
     if (PV) { top.className += ' pv'; var pvs = document.createElement('style'); pvs.textContent = '.lfx-way,.way3,.lfx-fab,.lfbk{display:none!important}.lfx-tab.pv3 button.on{color:#F2D58A;box-shadow:inset 0 3px 0 #F2D58A}.lfx-top.pv .lfx-bk{flex:0 0 auto;width:30px;height:36px;margin:0 2px 0 -6px;border:0;background:none;color:#fff;font:400 30px/1 sans-serif;cursor:pointer}.lfx-tab.pv3 button{flex:1;font:700 15px/1 "Noto Sans KR",sans-serif;color:#fff;background:none;border:0;padding:14px 0}.lfx-tab.pv3 button i{display:none}.lfx-top.pv .lfx-ll,.lfx-top.pv .lfx-title{display:none}.lfx-top.pv .lfx-logo{margin-right:auto}.lfx-top.pv .lfx-pa{flex:0 0 auto;margin-left:14px;padding:4px 0;color:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;text-decoration:none;white-space:nowrap}.lfx-top.pv .lfx-slot{position:static;transform:none;flex:0 0 auto;margin-left:10px}.lfx-top.pv.has-slot .lfx-me{order:2}.lfx-top.pv .lfx-me{background:#F2D58A;color:#1E2A3A;border-radius:999px;padding:7px 13px}'; document.head.appendChild(pvs); }
     /* ★v6 화면 안 「‹ 이전」 */
     var bk = document.body.getAttribute('data-lf-back');
-    if (bk) {
+    if (bk && !top.querySelector('.lfx-bk')) {   /* 전수-18 위 띠에 「‹」가 있으면 「‹ 이전」 줄을 또 깔지 않음 · 가는 곳은 같음 */
       var bb = document.createElement('div'); bb.className = 'lfx-back';
       bb.innerHTML = '<button type="button" aria-label="이전 화면으로">‹ 이전</button>';
       top.parentNode.insertBefore(bb, top.nextSibling); document.documentElement.classList.add('lfx-hasback');
