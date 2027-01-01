@@ -15,7 +15,8 @@ g(D, 'init', '-q', '-b', 'main', C); w(C, 'index.html', H % '1\n2\n3\n4\n5\n6\n7
 g(C, 'add', '-A'); g(C, 'commit', '-qm', '0'); g(C, 'push', '-q', M, 'main'); g(C, 'push', '-q', S, 'main'); BASE = g(C, 'rev-parse', 'HEAD')
 def br(n, f, base='main'):
     g(C, 'checkout', '-qfB', n, base); g(C, 'clean', '-fdq'); f(); g(C, 'add', '-A'); g(C, 'commit', '-qm', n, '--allow-empty'); g(C, 'push', '-qf', S, n); return g(C, 'rev-parse', 'HEAD')
-def it(b, s, r='5운영-1227-38', t='시험', by='0', **k): return {'branch': b, 'sha': s, 'review': r, 'title': t, 'by': by, **k}
+N5 = {'say': '1/1 21:58 「셋이서 확인하고 올려야지」', 'base': '총괄-0101-28 과 std/decisions.md', 'reuse': 'lf 폴더의 보내기 창을 그대로 씀', 'past': [43, 182], 'unseen': '실제 휴대폰과 실제 카카오톡'}
+def it(b, s, r='5운영-1227-38', t='시험', by='0', **k): return {'branch': b, 'sha': s, 'review': r, 'title': t, 'by': by, 'note': N5, **k}
 def form(items):   # 넓은 검토 빈 표를 받음(못 받으면 None)
     put({'queue.json': json.dumps({'items': items}, ensure_ascii=False)}); R = D + '/f'; shutil.rmtree(R, ignore_errors=True); g(D, 'clone', '-q', M, R)
     r = sh([sys.executable, '-I', T, 'ways', R, S], D); return json.loads(r.stdout) if r.returncode == 0 and r.stdout.startswith('{') else None
@@ -50,6 +51,12 @@ t('파일 삼백 · 이름 바꾸기 · 지우기', True, [it('many', N)], more=
 first = []; t('다시 돌려도 같은 이름 1', True, [it('fix-a', A)], more=lambda R, b: first.append(b) or True); t('다시 돌려도 같은 이름 2', True, [it('fix-a', A)], more=lambda R, b: b == first[0])
 t('같은 줄을 고친 둘 = 부딪침', False, [it('fix-a', A), it('fix-x', X)], '부딪침')
 t('낼 것 없음', True, [], 'NOTHING')
+# 다섯 칸 (대표 1/1 00:19)
+n5 = lambda **k: [it('fix-a', A, note={**N5, **k})]
+t('다섯 칸이 아예 없음', False, [{k: v for k, v in it('fix-a', A).items() if k != 'note'}], '다섯 칸', wide=None); t('다섯 칸이 요청 글에 보임', True, n5(), more=lambda R, b: all(x in open(D + '/body').read() for x in ('대표 말씀: 1/1 21시 58', '대 본 지적: 43, 182', '못 본 것: 실제 휴대폰')))
+for nk, nw in (('say', '대표 말씀'), ('base', '근거'), ('reuse', '있는 것에서'), ('unseen', '못 본 것')):
+    for nv in ('', '없음', '........................', '가가가가가가가가가가가', None): t('칸 %s 에 %r' % (nw, nv), False, n5(**{nk: nv}), nw, wide=None)
+t('대표 말씀에 시각이 없음', False, n5(say='대표께서 그렇게 하라고 하심 정말로'), '시각', wide=None); t('근거에 찾아볼 자리가 없음', False, n5(base='전에 정한 대로 그대로 지었음'), '찾아볼', wide=None); t('지적을 하나만 대 봄', False, n5(past=[43]), '둘 이상', wide=None); t('같은 지적 두 번', False, n5(past=[43, 43]), '둘 이상', wide=None); t('지적 번호가 글', False, n5(past=['43', '44']), '둘 이상', wide=None)
 t('검수 뒤 바뀐 가지', False, [it('fix-a', B)], '검수한 판')
 t('검수 번호 없음', False, [it('fix-a', A, '')], '검수 번호')
 t('없는 가지', False, [it('nope', A)], 'fetch')

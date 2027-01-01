@@ -28,7 +28,7 @@ run(){ # $1 가지 · $2 판 · $3 낸 이 · $4 bot · $5 다른 저장소
 push(){ git push -q origin "$1:refs/heads/$2"; }
 # 묶음
 git checkout -q -b fix main; echo new > n.txt; git add -A; git commit -qm fix; F=$(git rev-parse HEAD); git push -q work fix
-git checkout -q --orphan sub; git rm -rfq . ; printf '{"items":[{"branch":"fix","sha":"%s","review":"5운영-1228-01","by":"0","title":"고침"}]}' $F > queue.json; git add queue.json; git commit -qm q; git push -q work sub:submit; git checkout -q -f main
+git checkout -q --orphan sub; git rm -rfq . ; printf '{"items":[{"branch":"fix","sha":"%s","review":"5운영-1228-01","by":"0","title":"고침","note":{"say":"1/1 21:58 셋이서 확인하고 올려야지","base":"총괄-0101-28","reuse":"있는 보내기 창을 그대로 씀","past":[43,182],"unseen":"실제 휴대폰과 카카오톡"}}]}' $F > queue.json; git add queue.json; git commit -qm q; git push -q work sub:submit; git checkout -q -f main
 python3 -I tools/gate/intake.py ways . "$SRC" | jq '.by="6"|.no="마케-1229-50"|.ways|=with_entries(.value+={result:"ok",saw:(.key+" 눌러 보니 앞과 같음")})' > "$W/wide.json"; git checkout -q -f sub; cp "$W/wide.json" .; git add wide.json; git commit -qm w; git push -q work sub:submit; git checkout -q -f main   # 넓은 검토
 BR=$(python3 -I tools/gate/intake.py . "$SRC" "$W/b"); H=$(git rev-parse $BR); push $BR $BR; git branch -qD $BR
 t "상품 시험 결과가 없으면 묶음은 실패" failure "$(run $BR $H)"

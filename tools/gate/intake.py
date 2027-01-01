@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ★ 현재 버전 ▶ tools/gate/intake.py · v0.7 시험판 · 270101 · 0번 총괄창 · [대표 1/1 21:58 「2번이 검수를 해. 3번이 포괄적 확인을 해서 1번으로 다시 돌려주면」 · 20:31 「다른 노는 창에서 바로 받아」] 창 셋이 서로 달라야 함: 만든 창 › 검수 창 › 포괄 확인 창 › 만든 창이 올림 · 둘은 손이 빈 창 아무나 · 결제와 개인정보도 셋이 보고 승인 요청에 표시 · 부품 판 번호(?v=)만 바뀐 줄은 결제로 안 침 · 검수 번호가 늘어도 길 표를 다시 안 올림
+# ★ 현재 버전 ▶ tools/gate/intake.py · v0.8 시험판 · 270101 · 0번 총괄창 · [대표 1/1 00:19 「시스템으로 막아버릴 수 있는 방안」 · 22:52] 다섯 칸(대표 말씀 · 근거 · 있는 것에서 찾음 · 대 본 지적 · 못 본 것)이 비면 못 냄 · [대표 1/1 21:58 「2번이 검수를 해. 3번이 포괄적 확인을 해서 1번으로 다시 돌려주면」 · 20:31 「다른 노는 창에서 바로 받아」] 창 셋이 서로 달라야 함: 만든 창 › 검수 창 › 포괄 확인 창 › 만든 창이 올림 · 둘은 손이 빈 창 아무나 · 결제와 개인정보도 셋이 보고 승인 요청에 표시 · 부품 판 번호(?v=)만 바뀐 줄은 결제로 안 침 · 검수 번호가 늘어도 길 표를 다시 안 올림
 #   (이전) tools/gate/intake.py · v0.5 시험판 · 261230 · [5번 운영창 운영-1229-16 ② ③] 정한 검수 창과 넓게 볼 창만 받음(owners.json 의 duty) · 결제와 개인정보는 검수 번호 둘 · 넓게 볼 창이 다른 것은 한 묶음에 못 넣음 · (이전) v0.4 · [대표 12/29 16:35 「검수 끝난 거를 포괄적 개념에서 한 번 더 확인하고 승인을 내는 장치」] 만든 창 · 검수한 창 · 넓게 본 창이 모두 달라야 하고, 고친 것이 닿는 길(wide.py)마다 답이 있어야 묶음 · (이전) v0.3 · [대표 12/29 10:54 「담당이 정해지면 시스템화」] 만든 창(by)과 파일 담당(owners.json)이 다르면 멈춤 · 담당 창의 대장 번호(ok)가 있으면 그 창 몫까지 받음 · (이전) v0.2 · 261228 · 0번 총괄창 · 막는 시험 3 · 5단계 · 목록 지문 더함(본판이 바뀌어도 닫은 것 · 합친 것을 알아보게)
 # 하는 일: 작업용 저장소에 올라온 것 가운데 「낼 것 목록」에 적힌 가지만 가져와, 지금 main 위에 하나로 묶어 변경안 가지를 만듦.
 # 안 하는 일: main 에 올리지 않음 · 가져온 파일을 실행하지 않음 · 허락 안 된 자리는 하나라도 있으면 통째로 멈춤.
@@ -67,6 +67,7 @@ def queue():
         r2 = i.get('review2')
         if r2 is not None and (not isinstance(r2, str) or not re.fullmatch(r'[0-9]?[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}', r2) or who(r2) in (None, i['by'], who(r))):   # 더 보고 싶을 때만 적는 칸
             raise Stop('%s: 두 번째 검수(review2)는 만든 창도 첫 검수 창도 아닌 창의 번호여야 함' % b)
+        note5(i)
         o = i.get('ok', [])
         if not isinstance(o, list) or len(o) > 6 or not all(isinstance(x, str) and re.fullmatch(r'(%s)-[0-9]{4}-[0-9]{2,3}' % '|'.join(OWN['names'].values()), x) for x in o):
             raise Stop('%s: 담당 창의 대장 번호(ok)가 이상함' % b)
@@ -76,6 +77,27 @@ def queue():
             raise Stop('%s: 두 번 적힘' % b)
         seen.add(b)
     return L, q
+
+
+FIVE = (('say', '대표 말씀'), ('base', '근거'), ('reuse', '있는 것에서 찾음'), ('past', '대 본 지적'), ('unseen', '못 본 것'))
+
+
+def note5(i):   # 빈칸이면 못 내는 표 · 지적 모음의 「시험으로 못 막는 것」 가운데 짓기 앞에 찾아볼 것들 · 대표 1/1 00:19 「시스템으로 막아버릴 수 있는 방안」
+    b, n = i['branch'], i.get('note')
+    if not isinstance(n, dict):
+        raise Stop('%s: 다섯 칸(note)이 없음 · %s' % (b, ' · '.join(k for _, k in FIVE)))
+    for k, nm in FIVE[:3] + FIVE[4:]:
+        v = n.get(k)
+        t = re.sub(r'[^0-9A-Za-z가-힣]', '', v) if isinstance(v, str) else ''
+        if len(t) < 8 or len(set(t)) < 5 or len(v) > 400:
+            raise Stop('%s: 「%s」 칸이 비었거나 너무 짧음' % (b, nm))
+    if not re.search(r'[0-9]{1,2}(월 ?|/)[0-9]{1,2}일? ?[0-9]{1,2}(:|시 ?)[0-9]{1,2}', n['say']):
+        raise Stop('%s: 「대표 말씀」에 날짜와 시각이 없음 · 보기: 1/1 21:58 「…」' % b)
+    if not re.search(r'[가-힣A-Za-z]{2,6}-[0-9]{4}-[0-9]{2,3}|[A-Za-z0-9_./가-힣-]+\.(md|js|json|html|py)|D-[0-9]+|지적 ?[0-9]+', n['base']):
+        raise Stop('%s: 「근거」에 찾아볼 수 있는 자리가 없음 · 대장 번호 · 문서 이름 · 결정 번호 가운데 하나' % b)
+    p = n.get('past')
+    if not isinstance(p, list) or not 2 <= len(p) <= 30 or not all(type(x) is int and 0 < x < 2000 for x in p) or len(set(p)) != len(p):
+        raise Stop('%s: 「대 본 지적」은 서로 다른 지적 번호 둘 이상' % b)
 
 
 def who(no):   # 대장 번호 › 창 번호
@@ -251,6 +273,8 @@ def main():
         f.write('| 무엇 | 만든 창 | 가지 | 판 | 검수 | 바뀐 파일 |\n|---|---|---|---|---|---|\n')
         for i, c, d in rows:
             f.write('| %s | %s번 | %s | %s | %s | %d%s |\n' % (clean(i['title'], 80), i['by'], clean(i['branch'], 80), i['sha'][:8], clean(i['review'] + (' + ' + i['review2'] if i.get('review2') else ''), 50), c, ' (지움 %d)' % d if d else ''))
+        for i, _, _ in rows:
+            f.write('\n**%s**\n' % clean(i['title'], 80) + ''.join('+ %s: %s\n' % (nm, clean(', '.join(map(str, i['note'][k])) if k == 'past' else re.sub(r'([0-9]):([0-9])', r'\1시 \2', i['note'][k]), 300)) for k, nm in FIVE))
         f.write('\n넓은 검토: %s번 창 · %s · 닿는 길 %d개를 모두 봄\n\n| 닿는 길 | 넓게 본 창이 적은 것 |\n|---|---|\n' % (wb, clean(wn, 24), len(W)))
         f.write(''.join('| %s | %s |\n' % (clean(x, 100), clean(('상관없음 · ' if wa[x]['result'] == 'none' else '') + wa[x]['saw'], 120)) for x in sorted(W)[:80]))
         f.write('\n시작한 main: %s\n묶은 내용 지문: %s\n목록 지문: %s\n' % (main_sha[:12], git('rev-parse', head + '^{tree}')[:12], list_id(L)))
