@@ -78,7 +78,7 @@ h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
 .gp.open .mo{display:none}
 .mine2{display:flex;align-items:center;gap:12px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px}
 .mine2 .t{flex:1}.mine2 b{display:block;font-size:15.5px}.mine2 small{display:block;font-size:13px;color:var(--sub);margin-top:2px}.mine2 .rv{font-size:20px;font-weight:800;color:var(--navy)}
-.pgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.pgs{display:flex;align-items:flex-start;transition:height .2s;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;margin:0 -16px;padding:0 16px}
 .pgs::-webkit-scrollbar{display:none}
 .pg{flex:0 0 100%;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px 12px}
 .pg h3{display:flex;align-items:baseline;gap:6px;margin:0 4px 12px;font-size:16px}.pg h3 small{font-size:12.5px;font-weight:600;color:var(--sub)}.pg h3 em{margin-left:auto;font-style:normal;font-size:12.5px;font-weight:800;color:var(--navy)}
@@ -104,7 +104,7 @@ h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
   <div class="nav"><button type="button" id="pv">‹ 앞 장</button><button type="button" class="nx" id="nx">다음 여섯 가지 ›</button></div>
   <p class="note">그림을 누르면 다복 견본 놀이판에서 그 놀이가 바로 열려요.</p>
 
-  <a class="mine2" href="/mine/"><span class="t"><b>이미 놀이판을 여신 분 · 내 서비스 ›</b><small>선물 · 쿠폰 · 오늘 몇 명 · 관리</small></span><span class="rv" aria-hidden="true">›</span></a>
+  <a class="mine2" href="/mine/"><span class="t"><b>이미 놀이판을 여신 분 · 내 서비스</b><small>선물 · 쿠폰 · 오늘 몇 명 · 관리</small></span><span class="rv" aria-hidden="true">›</span></a>
 
   <a class="first" href="/nori/about/">처음이세요? 안내 보기 ›</a>
   <a class="make" href="https://pf.kakao.com/_ExndxfX/chat">그때 그 놀이 신청 상담 ›</a>
@@ -112,11 +112,11 @@ h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
 <script>
 (function(){ var w=document.getElementById('pgs'), ps=w.children, dw=document.getElementById('dots'); dw.innerHTML=new Array(ps.length+1).join('<i></i>'); var ds=dw.children, pv=document.getElementById('pv'), nx=document.getElementById('nx'), n=ps.length, cur=0;
   function at(){ return Math.round(w.scrollLeft/(ps[0].offsetWidth+12)); }
-  function paint(){ cur=Math.max(0,Math.min(n-1,at())); for(var i=0;i<n;i++) ds[i].className=i===cur?'on':''; pv.disabled=cur===0; nx.textContent=cur===n-1?'처음 장으로 ›':'다음 여섯 가지 ›'; }
+  function paint(){ cur=Math.max(0,Math.min(n-1,at())); for(var i=0;i<n;i++) ds[i].className=i===cur?'on':''; /* 키가 큰 장(놀이공원) 때문에 다른 장 아래가 비지 않게 지금 장 높이로(전수-30) */ w.style.height=ps[cur].offsetHeight+'px'; pv.disabled=cur===0; nx.textContent=cur===n-1?'처음 장으로 ›':'다음 여섯 가지 ›'; }
   function go(i){ w.scrollTo({left:i*(ps[0].offsetWidth+12),behavior:'smooth'}); }
   w.addEventListener('scroll',function(){ clearTimeout(w._t); w._t=setTimeout(paint,60); });
   pv.onclick=function(){ go(cur-1); }; nx.onclick=function(){ go(cur===n-1?0:cur+1); };
-  paint(); })();
+  window.addEventListener('resize',paint); window.addEventListener('load',paint); paint(); })();
 </script>
 <div id="lfFoot"></div>
 <script src="/lf-foot.js?v=18" defer></script>
