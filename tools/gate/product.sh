@@ -16,7 +16,7 @@ while IFS=$'\t' read -r num b h _; do
     if [ ! -f "$w/$t" ]; then r="시험이 없어짐 · $(basename "$t")"; break; fi
     if git cat-file -e "origin/main:$t" 2>/dev/null && ! git diff --quiet origin/main "$h" -- "$t"; then note=" · 시험도 바뀜"; fi
     if (cd "$w" && env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 NODE_PATH="${NODE_PATH:-}" ${PLAYWRIGHT_BROWSERS_PATH:+PLAYWRIGHT_BROWSERS_PATH="$PLAYWRIGHT_BROWSERS_PATH"} LF_ROOT="$w" timeout 420 node "$t") > "$T/log" 2>&1 < /dev/null; then echo "- 요청 $num · $(basename "$t") · 통과" >> "$SUM"
-    else r="상품 시험 틀림 · $(basename "$t") · $(grep -m1 '✗\|Error' "$T/log" | sed 's/^✗ 틀림 | //' | cut -c1-70 || true)"; { echo "- 요청 $num · $r"; echo '```'; grep '✗\|틀림\|Error' "$T/log" | head -20; echo '```'; } >> "$SUM"; break; fi
+    else r="상품 시험 틀림 · $(basename "$t") · $(grep -m1 '✗\|Error' "$T/log" | sed 's/^✗ 틀림 | //' | python3 -IXutf8 -c 'import sys;print(sys.stdin.buffer.read().decode("utf-8","ignore").split(chr(10))[0][:70])' || true)"; { echo "- 요청 $num · $r"; echo '```'; grep '✗\|틀림\|Error' "$T/log" | head -20; echo '```'; } >> "$SUM"; break; fi
   done
   echo "$r$([ "$r" = ok ] && echo "$note")" > "$OUT/$h"
   git worktree remove --force "$w"

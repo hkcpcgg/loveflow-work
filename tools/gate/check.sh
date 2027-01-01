@@ -41,7 +41,7 @@ n=0
 while IFS=$'\t' read -r num b h who bot fork; do
   if [[ ! "$b" =~ ^bot/(release|rollback|rooms)-[A-Za-z0-9-]+$ ]] || [ "$who" != "app/github-actions" ] || [ "$bot" != true ] || [ "$fork" != false ] || [[ ! "$h" =~ ^[0-9a-f]{40}$ ]]; then echo "- 요청 $num · 안 붙임(자동 작업이 낸 것이 아님)" >> "$SUM"; continue; fi
   if d="$(judge "$b" "$h" < /dev/null)"; then st=success; else st=failure; fi
-  d="$(printf '%s' "$d" | tail -1 | cut -c1-120)"
+  d="$(printf '%s' "$d" | tail -1 | python3 -IXutf8 -c 'import sys;print(sys.stdin.buffer.read().decode("utf-8","ignore").split(chr(10))[0][:120])')"
   gh api "repos/$GH_REPO/statuses/$h" -f state="$st" -f context=gate-check -f description="$d" > /dev/null
   echo "- 요청 $num · $st · $d" >> "$SUM"; n=$((n+1))
 done < "$T/list"
