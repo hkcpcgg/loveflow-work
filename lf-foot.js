@@ -51,7 +51,7 @@
     + ".lfft-links{font-size:11px;line-height:1.8;text-align:center}"
     + ".lfft-links a{color:#6b5e50;text-decoration:none;cursor:pointer;margin:0 5px;white-space:nowrap}"
     + ".lfft-links a.lfft-pv{font-weight:700;color:#4f4438}"
-    + ".lfft .lfft-links a,.lfft .lfft-biz a{display:inline!important;position:static!important;width:auto!important;height:auto!important;border:0!important;box-shadow:none!important;font-size:inherit!important}.lfft .lfft-links a:not(.kk),.lfft .lfft-biz a{padding:0!important;background:none!important;border-radius:0!important}.lfft a::before,.lfft a::after{content:none!important}"   /* ★v21 화면 꾸밈이 옮아오지 않게 */
+    + ".lfft .lfft-links a,.lfft .lfft-biz a{display:inline!important;position:static!important;width:auto!important;height:auto!important;border:0!important;box-shadow:none!important;font-size:inherit!important}.lfft .lfft-biz a{margin:0!important}.lfft .lfft-links a:not(.kk),.lfft .lfft-biz a{padding:0!important;background:none!important;border-radius:0!important}.lfft a::before,.lfft a::after{content:none!important}"   /* ★v21 화면 꾸밈이 옮아오지 않게 */
     + ".lfft.dk{border-top-color:rgba(255,255,255,.16);color:#C8D6E5}.lfft.dk .lfft-links a:not(.kk),.lfft.dk .lfft-biz a{color:#DCE6F0!important}.lfft.dk .lfft-links a.lfft-pv{color:#fff!important}"   /* ★v21 짙은 바탕 */
     + ".lfft-links a:hover{text-decoration:underline}"
     + ".lfft-links a.kk{background:#FEE500;color:#191919;font-weight:700;border-radius:999px;padding:2px 9px}"   /* ★v16 ② 카카오 노랑 */

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v57.1 · 270101 · 0번 총괄창 · [전수-15 · 18 · 대표 1/1 21:29] 접어 둔 메뉴의 그림자가 화면 오른쪽 끝에 비치던 것 · 뒤로 단추가 두 개 나오던 것 고침 · [무손] 그 밖 v57.0 전부
+   현재 버전 ▶ lf/frame.js · v57.1 · 270101 · 0번 총괄창 · [전수-15 · 18 · 대표 1/1 21:29] 접어 둔 메뉴의 그림자가 화면 오른쪽 끝에 비치던 것 · 뒤로 단추가 두 개 나오던 것 고침 · [우리-0101-14 ③] 새 판을 알아보는 부품을 v3 으로 부름(2027년 날짜) · [무손] 그 밖 v57.0 전부
    (이전) lf/frame.js · v57.0 · 270101 · 0번 총괄창 · [상품-0101-13 ③ · 지적 247] 소리 버튼이 「내 서비스」 · 「로그인」을 덮던 것 고침 · [무손] 그 밖 v56.9 전부
    (이전) lf/frame.js · v56.9 · 261228 · 0번 총괄창 · [운영-1228-28 ② · 대표 12/28 23:18 · 23:21] 카톡 안에서 카드를 만든 분이 나중에 「내 카드」 · 카드 수정 · 손글씨 이름 · 옮기기를 새로 열어도 카톡 안에서 그대로(그 카드의 열쇠가 카톡 안에만 있어 바깥으로 넘기면 빈 화면이 됨) · [무손] 그 밖 v56.8 전부
    (이전) lf/frame.js · v56.8 · 261228 · 0번 총괄창 · [대표 12/28 21:52 · 운영-1228-20 ①] 새해 선물권으로 온 분은 카톡 안에서 그대로 카드를 만듦(「결제」 안내와 바깥으로 넘김이 뜨던 것) · 결제로 온 분은 전처럼 · [무손] 그 밖 v56.7 전부
@@ -111,7 +111,7 @@ window.LFKakaoOut = function (u, auto) {
 };
 /* ★v40 늘 새 화면 — 모든 화면 */
 (function () { try { if (localStorage.getItem('lf_pv') !== '0') { return; } if (!window.LFBack && !document.getElementById('lfBackJs')) { var b = document.createElement('script'); b.id = 'lfBackJs'; b.src = 'https://www.loveflow.ai.kr/lf/back.js?v=1'; b.async = true; (document.head || document.documentElement).appendChild(b); } } catch (e) {} })();   /* ★v47 돌아가는 길(대표 12/12 08:59) */
-(function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr') + '/lf/fresh.js?v=2'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
+(function () { try { if (!window.LF_FRESH && !document.getElementById('lfFreshJs')) { var f = document.createElement('script'); f.id = 'lfFreshJs'; f.src = (/^(www\.)?loveflow\.ai\.kr$/.test(location.hostname) || /^(127\.0\.0\.1|localhost)$/.test(location.hostname) ? '' : 'https://www.loveflow.ai.kr') + '/lf/fresh.js?v=3'; f.async = true; (document.head || document.documentElement).appendChild(f); } } catch (e) {} })();
 /* ★v18 533 카톡 안에서 열리면 바로 바깥 브라우저로 — 한 창에 한 번 · ?kk=0 이면 안 넘김 */
 (function () {
   try {
