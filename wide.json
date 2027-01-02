@@ -1,0 +1,138 @@
+{
+ "by": "0",
+ "no": "",
+ "list": "7c3bfca9afd2dd6e",
+ "seal": "cc1ea2a36e4e5626",
+ "ways": {
+  "길 못 찾음 card/video/nori-ttak.jpg": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: card/video/nori-ttak.jpg, card/video/nori-ttak.mp4",
+   "result": "",
+   "saw": ""
+  },
+  "길 못 찾음 card/video/nori-ttak.mp4": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: card/video/nori-ttak.jpg, card/video/nori-ttak.mp4",
+   "result": "",
+   "saw": ""
+  },
+  "길 못 찾음 nori/src/pre.js": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/pre.js",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 index.html?xpop=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 nori/index.html?c=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 nori/index.html?edu=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 nori/index.html?look=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/count.js": {
+   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/look.js": {
+   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/index.html": {
+   "why": "이 화면으로 잇는 파일 62개: index.html, lf-foot.js, lf/frame.js, lf/products.js, lf/svc-strip.js, memoir/ask.html, mine/index.html, nori/about/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/tower/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/ttang/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "조건 두 번째로 열 때": {
+   "why": "처음과 다르게 보이거나 비지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 철이나 행사가 끝난 뒤": {
+   "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 카카오톡 안에서 열 때": {
+   "why": "손님 대부분이 이 길로 옴",
+   "result": "",
+   "saw": ""
+  },
+  "함께 고친 짝 nori/play/tower/engine.js": {
+   "why": "같은 화면(nori/play/tower/index.html)이 씀 · 같은 뜻으로 고쳤는지",
+   "result": "",
+   "saw": ""
+  },
+  "화면 index.html": {
+   "why": "lf/banner.json 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/index.html": {
+   "why": "nori/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/tower/index.html": {
+   "why": "nori/play/tower/engine.js 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/ttang/index.html": {
+   "why": "nori/play/ttang/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/src/proto/plan.html": {
+   "why": "nori/src/mknori.py 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/src/t020.html": {
+   "why": "nori/src/t020.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/src/t022.html": {
+   "why": "nori/src/t022.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/src/t024.html": {
+   "why": "nori/src/t024.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/src/그때그놀이-015_오목·알까기시험판_261121.html": {
+   "why": "nori/src/그때그놀이-015_오목·알까기시험판_261121.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 rec/lab/383.html": {
+   "why": "lf/banner.json 를 씀",
+   "result": "",
+   "saw": ""
+  }
+ }
+}
