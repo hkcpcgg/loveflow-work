@@ -1,273 +1,273 @@
 {
  "by": "6",
- "no": "",
+ "no": "마케-0103-06",
  "list": "b9fc9e77fb5db9aa",
  "seal": "749cbb4e84f336cc",
  "ways": {
   "길 못 찾음 hq/index.html": {
    "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: hq/index.html, hq/work.html",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "본부 화면. 바뀐 줄을 읽음: 오늘에 「작업 관리 ›」 버튼, 방문 통계 제목과 「시험 섞임」 표시. 로그인 뒤라 실제로는 안 열어 봄. 손님 화면 아님"
   },
   "길 못 찾음 hq/work.html": {
    "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: hq/index.html, hq/work.html",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "가짜 서버로 폭 320 · 1280 에서 엶. 로그인 없음 · 서버 됨(세 칸 모두) · 서버가 모름 · 끊김 넷에서 오류 0 · 넘침 0. 서버가 아직이면 안내 글만 나옴"
   },
   "들어오는 길 lf/device.html?c=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?c=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?dk=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?dk=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?ev=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?ev=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?id=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?id=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?kk=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?kk=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?lf=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?lf=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?m=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?m=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?p=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?p=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?pp=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?pp=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?pv=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?pv=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "들어오는 길 lf/device.html?sale=": {
    "why": "이 꼬리로 열리는 화면",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf/device.html?sale=1 로 열어 앞 판과 견줌. 글과 링크가 같고 오류 0"
   },
   "묶음 card": {
    "why": "lf/frame.js 를 쓰는 화면 17개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "card 화면 17개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0(card/sample.html 의 오류 하나는 앞 판에도 있던 것)"
   },
   "묶음 d": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "d 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 draw": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "draw 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 find": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "find 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 g": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "g 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 gift": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "gift 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 guide": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "guide 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 hanmadi": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "hanmadi 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 item": {
    "why": "lf/frame.js 를 쓰는 화면 5개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "item 화면 5개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 journey": {
    "why": "lf/frame.js 를 쓰는 화면 2개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "journey 화면 2개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 kit": {
    "why": "lf/frame.js 를 쓰는 화면 5개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "kit 화면 5개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 l": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "l 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 lab": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lab 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 letter": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "letter 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 lf": {
    "why": "lf/frame.js 를 쓰는 화면 2개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "lf 화면 2개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 m": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "m 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 memoir": {
    "why": "lf/frame.js 를 쓰는 화면 9개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "memoir 화면 9개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 mine": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "mine 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 my": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "my 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 newyear": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "newyear 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 nori": {
    "why": "lf/frame.js 를 쓰는 화면 38개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "nori 화면 38개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 p": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "p 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 poster": {
    "why": "lf/frame.js 를 쓰는 화면 3개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "poster 화면 3개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 promo": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "promo 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 rec": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "rec 화면 2개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 settle": {
    "why": "lf/frame.js 를 쓰는 화면 2개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "settle 화면 2개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 travel": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "travel 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 use": {
    "why": "lf/frame.js 를 쓰는 화면 4개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "use 화면 4개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 v": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "v 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 youth": {
    "why": "lf/frame.js 를 쓰는 화면 1개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "youth 화면 1개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "묶음 첫 화면 자리": {
    "why": "lf/frame.js 를 쓰는 화면 26개",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "첫 화면 자리 화면 27개를 보통 · 카카오톡 · 두 번째 · 3월 넷으로 열어 앞 판과 견줌. 글 · 링크 · 넘침 같음 · 새 오류 0"
   },
   "우리 이야기 lf-foot.js": {
    "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "uriyagi 사본에 새 부품을 끼워 이 바닥을 쓰는 명함 · 홈 · 이야기방 안내를 엶. 앞 판과 글과 링크가 같음 · 오류 0"
   },
   "우리 이야기 lf/frame.js": {
    "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "uriyagi 화면 84곳을 앞 부품과 새 부품으로 견줌. 글과 링크 같음(둘은 링크 차례가 앞 판끼리도 바뀜). env-name 5 · card-back 40 틀림 0"
   },
   "우리 이야기 lf/intro.js": {
    "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "이 부품을 쓰는 card/my · home · room/about 세 곳을 엶. 소개 창의 글이 앞 판과 같고 오류 0"
   },
   "우리 이야기 lf/notice.js": {
    "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "이 부품은 card/send.js 가 부름. 파일은 안 바뀌었고 보내기 화면의 카카오 시험(card-kakao)은 새 명함 그림에서 따로 통과. 새 띠 부품으로 명함을 연 것도 오류 0"
   },
   "우리 이야기 lf/svc-strip.js": {
    "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "서비스 줄이 나오는 404 와 무료 명함 견본들을 새 부품으로 엶. 줄의 글과 갈 곳이 앞 판과 같음"
   },
   "조건 두 번째로 열 때": {
    "why": "처음과 다르게 보이거나 비지 않나",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "133 화면을 한 번 연 뒤 같은 기기에서 다시 엶. 글 · 링크 · 넘침이 앞 판과 같고 빈 화면 0"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "시계를 2027년 3월 15일로 두고 133 화면을 엶. 앞 판과 같음. 손님 화면에서 바뀐 것은 방문을 세는 세 줄뿐이라 철 글이 새로 안 생김"
   },
   "조건 카카오톡 안에서 열 때": {
    "why": "손님 대부분이 이 길로 옴",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "카카오톡 안드로이드로 흉내 내 133 화면을 엶. 바깥으로 넘기는 안내까지 앞 판과 같음. 진짜 카카오톡은 안 봄"
   },
   "화면 rec/lab/383.html": {
    "why": "lf/screens.json 를 씀",
-   "result": "",
-   "saw": ""
+   "result": "ok",
+   "saw": "본부 시험 화면. 화면 목록(screens.json)에 「작업 관리」 한 칸이 더해져도 네 조건에서 앞 판과 같게 열림 · 오류 0"
   }
  }
 }
