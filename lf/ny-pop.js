@@ -440,7 +440,7 @@
     if (today) { set(KEY, kday()); tag('nypop_today'); } else { tag('nypop_close'); }   /* v0.7.1 하루 보지 않기는 손님이 고를 때만 · 그냥 닫으면 작은 팝업으로 */
     w.classList.remove('on'); setTimeout(function () { if (w.parentNode) { w.parentNode.removeChild(w); } }, 260);
     document.removeEventListener('keydown', esc);
-    if (today) { free(); } else { setTimeout(mini, 300); }
+    if (today) { free(); } else { setTimeout(function () { list(mini); }, 300); }
   }
   function esc(e) { if (e.key === 'Escape') { hide(false); } }
 
