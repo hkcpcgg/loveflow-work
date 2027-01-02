@@ -6628,7 +6628,7 @@ function dkToday(){
     var h=dkHead('오늘',tot?'처리할 일 <b>'+tot+'</b>건 — 숫자를 누르면 바로 그 일로 갑니다':'오늘 처리할 일이 없습니다 ✓','<span class="dk-me">'+dkMeTx(d.me)+'</span>');
     h+='<form class="dk-find" id="dkTF"><input id="dkTQ" type="search" placeholder="방 이름 · 번호 · 관리자 이름으로 찾기" autocomplete="off"><button type="submit">찾기</button></form>';
     h+='<div class="dk-cards">'+CN.map(function(c){ return '<button type="button" class="dk-n'+(c[1]?' hot':' zero')+'" data-tn="'+c[0]+'"><b>'+c[1]+'</b><span>'+esc(c[2])+'</span></button>'; }).join('')+'</div>';   /* ★v85 446 「입금 확인」 카드는 바로 가기 「주문 · 발급」과 겹쳐 뺌 */
-    if(dkCan('workBoard')){ h+='<div class="dk-go"><button type="button" class="sbtn" id="dkWk">작업 관리 ›</button></div>'; }   /* ★270102 0번 총괄창 · 대표 1/2 2:00 — 품질 관리 · 창고와 백업 · 지금 하는 일(hq/work.html). 바깥 현황판 링크는 그 화면 맨 아래로 옮김 */
+    if(dkCan('workBoard')&&!(HQD.me.scope&&HQD.me.scope!=='전체')){ h+='<div class="dk-go"><button type="button" class="sbtn" id="dkWk">작업 관리 ›</button></div>'; }   /* ★270102 0번 총괄창 · 대표 1/2 2:00 — 품질 관리 · 창고와 백업 · 지금 하는 일(hq/work.html). 바깥 현황판 링크는 그 화면 맨 아래로 옮김 */
     h+='<div class="dk-go"><button type="button" class="sbtn pc" data-tp="pay">입금 · 발급</button><button type="button" class="sbtn pc" id="dkTsc">화면 목록</button><button type="button" class="sbtn" data-tg="rooms">방 찾기</button><button type="button" class="sbtn pc" data-tg="sales">판매 · 발급</button><button type="button" class="sbtn pc" data-tg="svc">서비스</button><button type="button" class="sbtn pc" data-tg="ppl">사람 · 권한</button><button type="button" class="sbtn pc" data-tg="ops">운영 · 설정</button></div>';
     h+='<p class="note dk-pcnote">판매 · 발급 · 사람 · 권한 · 운영 · 설정은 컴퓨터에서 엽니다.</p>';
     G.forEach(function(g){ var a=d[g[0]]||[]; if(!a.length){ return; }
