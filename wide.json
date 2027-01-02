@@ -1,52 +1,112 @@
 {
  "by": "0",
- "no": "총괄-0102-39",
- "list": "a3d325a51e6fae77",
- "seal": "4cb4a5e924ea4d06",
+ "no": "총괄-0103-03",
+ "list": "7c3bfca9afd2dd6e",
+ "seal": "cc1ea2a36e4e5626",
  "ways": {
-  "들어오는 길 poster/index.html?p=": {
+  "길 못 찾음 card/video/nori-ttak.jpg": {
    "result": "ok",
-   "saw": "?p= 에 exshop · exclass · experform · exnotice · loveflow 를 넣어 새 본판과 견줌. 글이 같고 오류 0. 세 칸 모두 뒤로 누르면 접히고 한 번 더 누르면 나감. 앞 판은 셋 다 나감"
+   "saw": "배너의 첫 그림 720x1280. 메인에서 이 그림이 불려 나오는 것을 봄"
   },
-  "들어오는 길 poster/index.html?pv=": {
+  "길 못 찾음 card/video/nori-ttak.mp4": {
    "result": "ok",
-   "saw": "?p=exshop&pv=1 로 엶. 글 169자가 앞 판과 같고 세 칸이 뒤로 접힘"
+   "saw": "배너 영상 22.4초 3.9MB. 파일을 열어 길이를 쟀고 banner.js 가 통과함. 소리는 안 들음"
   },
-  "들어오는 길 poster/make.html?cpay=": {
+  "길 못 찾음 nori/src/pre.js": {
    "result": "ok",
-   "saw": "make.html?cpay=1 로 엶. 글 624자 같음 · 오류 0. 만드는 화면은 손님 결과물 표시가 없어 뒤로 단추를 안 건드림"
+   "saw": "놀이판을 짓는 재료. 지은 결과인 nori/index.html 에서 새 글 프로그램이 대신 겨뤄요 가 나오는 것을 봄"
   },
-  "들어오는 길 poster/make.html?p=": {
+  "들어오는 길 index.html?xpop=": {
    "result": "ok",
-   "saw": "make.html?p=ex-shop 로 엶. 글 530자가 앞 판과 같고 오류 0"
+   "saw": "메인을 ?xpop=1 로 엶. 차례를 고정해 견주니 글 1247자가 앞 판과 같고 오류 0"
   },
-  "들어오는 길 poster/make.html?pay=": {
+  "들어오는 길 nori/index.html?c=": {
    "result": "ok",
-   "saw": "make.html?pay=1 로 엶. 글 521자가 앞 판과 같고 오류 0"
+   "saw": "놀이판을 가게 번호 ?c=101 로 엶. 글 145자가 앞 판과 같고 오류 0 · 넘침 0"
   },
-  "우리 이야기 lf/fold.js": {
+  "들어오는 길 nori/index.html?edu=": {
    "result": "ok",
-   "saw": "명함 C-1001 과 C-1002 를 봉투의 바로 보기부터 눌러 봄. 펼친 칸이 뒤로 모두 접힘(앞 판은 모두 나감). lf/fold.js 는 앞서 본 5984d39f 와 글자까지 같아 모바일 홈과 이야기방은 총괄-0102-36 에서 본 것과 같음"
+   "saw": "놀이판을 ?edu=1 로 엶. 글 842자가 앞 판과 같고 오류 0"
+  },
+  "들어오는 길 nori/index.html?look=": {
+   "result": "ok",
+   "saw": "놀이판을 ?look=1 로 엶. 글 493자가 앞 판과 같고 오류 0"
+  },
+  "안 고친 짝 nori/count.js": {
+   "result": "ok",
+   "saw": "방문을 세는 프로그램. 이번에 바뀐 글이나 멈춤과 상관없어 고칠 것 없음"
+  },
+  "안 고친 짝 nori/look.js": {
+   "result": "ok",
+   "saw": "가게 색과 사진을 입히는 프로그램. 옛말이 없는 것을 찾아 봄 · 고칠 것 없음"
+  },
+  "여는 곳 nori/index.html": {
+   "result": "ok",
+   "saw": "메인 배너의 한 판 하기를 눌러 놀이판에서 놀이 창이 열리는 것을 봄. 나머지 이어 주는 화면은 안 눌러 봄, 주소는 그대로"
+  },
+  "여는 곳 nori/play/tower/index.html": {
+   "result": "ok",
+   "saw": "전체 놀이 화면과 놀이판의 글이 앞 판과 같음. 주소가 그대로라 나무 탑 화면을 바로 열어 봄"
+  },
+  "여는 곳 nori/play/ttang/index.html": {
+   "result": "ok",
+   "saw": "전체 놀이 화면과 놀이판의 글이 앞 판과 같음. 주소가 그대로라 땅따먹기 화면을 바로 열어 봄"
   },
   "조건 두 번째로 열 때": {
    "result": "ok",
-   "saw": "exshop 을 열고 다시 불러온 뒤 세 칸을 펼쳐 뒤로 누름. 모두 접히고 그 뒤에 나감"
+   "saw": "놀이판을 열고 다시 불러옴. 글 493자가 앞 판과 같고 오류 0"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "result": "ok",
-   "saw": "날짜를 2027-03-15 로 두고 exshop 을 엶. 글이 같고 세 칸이 그대로 접힘"
+   "saw": "날짜를 2027-03-15 로 두고 메인과 놀이판을 엶. 배너에서 놀이 창까지 열리고 오류 0"
   },
   "조건 카카오톡 안에서 열 때": {
    "result": "ok",
-   "saw": "카카오톡 안드로이드와 아이폰의 이름표로 exshop 을 엶. 세 칸이 뒤로 접힘. 실제 카카오톡은 안 봄"
+   "saw": "안드로이드와 아이폰의 카카오톡 이름표로 배너를 눌러 놀이 창까지 열림. 실제 카카오톡은 안 봄"
   },
-  "화면 poster/index.html": {
+  "함께 고친 짝 nori/play/tower/engine.js": {
    "result": "ok",
-   "saw": "견본 다섯과 꼬리 없는 주소를 엶. 글이 모두 앞 판과 같고 오류 0"
+   "saw": "나무 탑을 폭 0 틀에서 390 으로 넓힘. 앞 판은 오류 1 에 빈 그림, 새 판은 오류 0 에 탑이 그려짐"
   },
-  "화면 poster/make.html": {
+  "화면 index.html": {
    "result": "ok",
-   "saw": "make.html 을 그냥 엶. 글 590자가 앞 판과 같고 오류 0"
+   "saw": "메인 배너에 딱지치기가 나오고 버튼 한 판 하기가 놀이 창을 엶. 다른 글은 배너 차례와 메뉴가 뜨는 때만 다름"
+  },
+  "화면 nori/index.html": {
+   "result": "ok",
+   "saw": "열린 놀이 창에서 새 글 프로그램이 대신 겨뤄요 를 봄. 놀이판 첫 화면의 글은 앞 판과 같음"
+  },
+  "화면 nori/play/tower/index.html": {
+   "result": "ok",
+   "saw": "나무 탑을 폭 390 에서 엶. 글 294자가 앞 판과 같고 오류 0 · 넘침 0"
+  },
+  "화면 nori/play/ttang/index.html": {
+   "result": "ok",
+   "saw": "땅따먹기 글 305자가 같음. 폭 0 에서 넓히면 앞 판은 오류 1, 새 판은 오류 0"
+  },
+  "화면 nori/src/proto/plan.html": {
+   "result": "ok",
+   "saw": "안에서만 보는 계획 화면. 글 2862자가 앞 판과 같고 오류 0"
+  },
+  "화면 nori/src/t020.html": {
+   "result": "ok",
+   "saw": "짓기 앞의 재료 파일. 따로 열면 앞 판과 똑같이 오류 1(소리 자리가 빈 탓). 손님은 지은 놀이판으로 봄"
+  },
+  "화면 nori/src/t022.html": {
+   "result": "ok",
+   "saw": "짓기 앞의 재료 파일. 글 24자가 같고 오류도 앞 판과 같은 하나. 손님 화면이 아님"
+  },
+  "화면 nori/src/t024.html": {
+   "result": "ok",
+   "saw": "짓기 앞의 재료 파일. 오류 여섯이 앞 판에도 그대로 있음. 손님 화면이 아님"
+  },
+  "화면 nori/src/그때그놀이-015_오목·알까기시험판_261121.html": {
+   "result": "ok",
+   "saw": "오목 재료 화면. 바뀐 곳은 겨루기 글 한 줄뿐이고 오류 0"
+  },
+  "화면 rec/lab/383.html": {
+   "result": "ok",
+   "saw": "시험용 화면. 글 561자가 앞 판과 같고 오류 0"
   }
  }
 }
