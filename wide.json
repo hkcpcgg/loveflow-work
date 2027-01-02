@@ -1,36 +1,518 @@
 {
  "by": "0",
- "no": "총괄-0102-07",
- "list": "46a712d19000d507",
- "seal": "5b7ae09603e8bfa2",
+ "no": "총괄-0102-09",
+ "list": "a4ab56e47aa4799b",
+ "seal": "b7bb774cadcd4fd7",
  "ways": {
-  "들어오는 길 index.html?xpop=": {
+  "길 못 찾음 nori/src/nav.js": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/nav.js, nori/src/playcard.js",
    "result": "ok",
-   "saw": "앞 판 79e1fb11 과 나란히 엶. 둘 다 다복 크리스마스 창이 크게 뜨고 작은 창은 그 뒤에 있음. 같은 모습이라 이 묶음이 만든 것 아님. 새해에 크리스마스 창이 나오는 것은 따로 고칠 것. ?nypop=1 과 ?nypop=0 도 앞 판과 같음"
+   "saw": "쓰는 곳은 만드는 프로그램(build017 · mk022 · mkall · mknori)과 놀이 파일. 벌칙 글씨 색만 빨강에서 먹색"
   },
-  "안 고친 짝 lf-foot.js": {
+  "길 못 찾음 nori/src/playcard.js": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: nori/src/nav.js, nori/src/playcard.js",
    "result": "ok",
-   "saw": "새해 창을 부르거나 쓰는 줄이 없음. 창을 끄고 연 메인 글이 앞 판과 같음(들어올 때마다 바뀌는 옛 사진 글 한 줄만 다름, 앞 판끼리도 다름). 고칠 것 없음"
+   "saw": "쓰는 곳은 만드는 프로그램(build017 · mk022 · mkall · mknori)과 놀이 파일. 끝 판 「놀이판으로」가 이 놀이 창을 닫게 한 것. nori-back.js 놀이 27 · 289가지 통과"
   },
-  "여는 곳 index.html": {
+  "들어오는 길 nori/guide/index.html?c=": {
+   "why": "이 꼬리로 열리는 화면",
    "result": "ok",
-   "saw": "화면 13개(apply enter find gate hanmadi home-new journey journey/result l letter pay reenter showroom)를 연 뒤 메인으로 옴: 모두 창이 뜸. 이 가운데 열하나는 뒤로 한 번에 창이 닫히고 또 뒤로에 온 곳으로 감. home-new 와 showroom 은 창이 뜨는 것만 봄. 나머지 셋은 공통 부품(frame pass step)이 같은 주소 / 로 잇는 것"
+   "saw": "nori/guide/index.html?c= 꼬리로 직접 엶. 360과 1366에서 오류 0 · 넘침 0"
+  },
+  "들어오는 길 nori/index.html?c=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "nori/index.html?c= 꼬리로 직접 엶. 360과 1366에서 오류 0 · 넘침 0"
+  },
+  "들어오는 길 nori/index.html?edu=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "nori/index.html?edu= 꼬리로 직접 엶. 360과 1366에서 오류 0 · 넘침 0"
+  },
+  "들어오는 길 nori/index.html?look=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "ok",
+   "saw": "nori/index.html?look= 꼬리로 직접 엶. 360과 1366에서 오류 0 · 넘침 0"
+  },
+  "묶음 nori": {
+   "why": "nori/play/out.js 를 쓰는 화면 28개",
+   "result": "ok",
+   "saw": "놀이 27개와 놀이판을 모두 엶. 네 크기(카카오톡 이름 360 · 320 · 390 · 1366)에서 시작 판까지 앞 판과 견줌: 넘침 0 · 오류 0 · 없는 파일 0"
+  },
+  "안 고친 짝 nori/count.js": {
+   "why": "nori/index.html 와 같은 화면(nori/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "세는 글만 하는 파일. 모양을 고친 이번 것과 상관없음"
+  },
+  "안 고친 짝 nori/play/bike/engine.js": {
+   "why": "nori/play/bike/index.html 와 같은 화면(nori/play/bike/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 페달을 누르니 시속 49까지 오르고 감을 먹어 +20이 뜸 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/board/engine.js": {
+   "why": "nori/play/board/index.html 와 같은 화면(nori/play/board/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 누르니 「앗, 너무 일찍 눌렀어요」가 뜨고 점프대로 미끄러짐 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/coaster/engine.js": {
+   "why": "nori/play/coaster/index.html 와 같은 화면(nori/play/coaster/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 오르막 46km/h 꼭대기로 올라감 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/dive/engine.js": {
+   "why": "nori/play/dive/index.html 와 같은 화면(nori/play/dive/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 높이 18m 발판에 둘이 서고 「뛸 준비 됐어요」로 바뀜 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/flume/engine.js": {
+   "why": "nori/play/flume/index.html 와 같은 화면(nori/play/flume/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 속도를 누르니 시속 61, 별을 먹어 10점 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/kite/engine.js": {
+   "why": "nori/play/kite/index.html 와 같은 화면(nori/play/kite/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 감기를 누르니 내 연 높이 18m, 시계가 1분 56초로 줄어듦 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/neol/engine.js": {
+   "why": "nori/play/neol/index.html 와 같은 화면(nori/play/neol/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 널 위에서 짝꿍이 날아오르고 「뛰기」가 켜짐 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/pipe/engine.js": {
+   "why": "nori/play/pipe/index.html 와 같은 화면(nori/play/pipe/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 벽 위로 3.8m 떠서 「지금 돌기」가 뜸 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/rope/engine.js": {
+   "why": "nori/play/rope/index.html 와 같은 화면(nori/play/rope/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 줄에 걸려 「0번 넘었어요」가 뜨고 차례가 넘어감 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/ski/engine.js": {
+   "why": "nori/play/ski/index.html 와 같은 화면(nori/play/ski/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 점프대를 타고 내려가 버튼이 켜짐 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/sled/engine.js": {
+   "why": "nori/play/sled/index.html 와 같은 화면(nori/play/sled/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 둔덕으로 20km/h로 내려가고 「속도」가 켜짐 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/swing/engine.js": {
+   "why": "nori/play/swing/index.html 와 같은 화면(nori/play/swing/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 그네가 1.1m까지 오르고 방울 세 개가 보임 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/tower/engine.js": {
+   "why": "nori/play/tower/index.html 와 같은 화면(nori/play/tower/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 나무 탑과 양쪽 돌리기 버튼이 나오고 토막 줄이 바뀜 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/tramp/engine.js": {
+   "why": "nori/play/tramp/index.html 와 같은 화면(nori/play/tramp/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 판 위에서 내려앉으며 「지금 뛰기」가 켜짐 › 고칠 것 없음"
+  },
+  "안 고친 짝 nori/play/vault/engine.js": {
+   "why": "nori/play/vault/index.html 와 같은 화면(nori/play/vault/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "none",
+   "saw": "움직임 파일은 그대로. 새 화면 틀에서 3단 뜀틀 위에 앉아 「앗, 뜀틀 위에 앉았어요」가 뜸 › 고칠 것 없음"
+  },
+  "여는 곳 nori/about/index.html": {
+   "why": "이 화면으로 잇는 파일 9개: index.html, lf/frame.js, lf/intro-demo/nori.html, lf/products.js, mine/index.html, nori/all/index.html, nori/lab/about/index.html, nori/lab/sample/index.html",
+   "result": "ok",
+   "saw": "nori/about/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
+  },
+  "여는 곳 nori/all/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/about/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "nori/all/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
+  },
+  "여는 곳 nori/buy/index.html": {
+   "why": "이 화면으로 잇는 파일 6개: lf/intro-demo/nori.html, lf/products.js, nori/about/index.html, nori/index.html, nori/src/gift.js, use/v1.html",
+   "result": "ok",
+   "saw": "nori/buy/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
+  },
+  "여는 곳 nori/guide/index.html": {
+   "why": "이 화면으로 잇는 파일 6개: lf/intro-demo/nori.html, nori/about/index.html, nori/index.html, nori/lab/about/index.html, nori/lab/c2/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "nori/guide/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
+  },
+  "여는 곳 nori/index.html": {
+   "why": "이 화면으로 잇는 파일 62개: index.html, lf-foot.js, lf/frame.js, lf/products.js, lf/svc-strip.js, memoir/ask.html, mine/index.html, nori/about/index.html",
+   "result": "ok",
+   "saw": "nori/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
+  },
+  "여는 곳 nori/play/bike/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 bike 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/biseok/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 biseok 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/board/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 board 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/bob/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 bob 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/coaster/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 coaster 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/disc/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 disc 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/dive/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 dive 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/flume/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 flume 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/jachi/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 jachi 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/jjim/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 jjim 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/kite/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 kite 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/neol/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 neol 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/pipe/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 pipe 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/plane/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 plane 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/rope/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 rope 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/ski/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 ski 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/skip/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 skip 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/slalom/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 slalom 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/sled/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 sled 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/srace/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 srace 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/swing/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 swing 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/top/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 top 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/tower/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 tower 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/tramp/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 tramp 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/ttang/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 ttang 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/vault/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 vault 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/play/viking/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "ok",
+   "saw": "놀이판과 전체 보기의 viking 칸이 이 놀이로 이어짐"
+  },
+  "여는 곳 nori/sample/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/about/index.html, nori/lab/about/index.html",
+   "result": "ok",
+   "saw": "nori/sample/index.html 로 잇는 곳의 주소가 맞고 열림. 오류 0 · 넘침 0"
   },
   "조건 두 번째로 열 때": {
+   "why": "처음과 다르게 보이거나 비지 않나",
    "result": "ok",
-   "saw": "다시 열어도 뜸. 「오늘 하루 보지 않기」를 누르면 그날은 안 뜨고 다음 날 0시 1분에 다시 뜸. 영상은 5초마다 셋이 차례로 이어짐"
+   "saw": "카카오톡 이름 360에서 놀이 27개와 안내 다섯 화면을 두 번씩 엶. 비는 것 없음. 놀이 차례만 들어올 때마다 섞임"
   },
   "조건 철이나 행사가 끝난 뒤": {
+   "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
    "result": "ok",
-   "saw": "시계를 옮겨 봄: 1월 15일 23:50 뜸 · 1월 16일 0시 30초 안 뜸 · 1월 20일 안 뜸 · 2월 8일 안 뜸. 옛 맨 위 띠도 안 나옴"
+   "saw": "놀이판 · 전체 보기 · 소개에 크리스마스 글 없음. 이 묶음에 철 따라 나오는 것 없음"
   },
   "조건 카카오톡 안에서 열 때": {
+   "why": "손님 대부분이 이 길로 옴",
    "result": "ok",
-   "saw": "카카오톡 이름으로 크기 일곱: 넘침 0 오류 0. 영상 셋 모두 소리와 함께 재생. 메인으로 바로 오면 「휴대폰 기본 앱에서 열어요」가 먼저 나오고(앞 판과 같음) 「계속 보기」 뒤 작은 창이 보이며 눌림. 「카드 만들기」는 /newyear/ 로 가고 뒤로 가면 메인. 실제 카카오톡은 안 봄"
+   "saw": "카카오톡 이름으로 놀이 27개와 안내 화면을 엶. 오류 0 · 넘침 0. 실제 카카오톡은 안 봄"
   },
-  "화면 index.html": {
+  "함께 고친 짝 nori/look.js": {
+   "why": "같은 화면(nori/index.html)이 씀 · 같은 뜻으로 고쳤는지",
    "result": "ok",
-   "saw": "320x568 360x640 390x780 412x915 740x360 1366x768 1920x1080: 창이 화면 안, 그림 셋 다 나옴, 가로 넘침 0, 오류 0. 영상을 키웠다가 뒤로 가면 작은 창, 또 뒤로 가면 닫힘. 390 과 1366 은 눈으로 봄"
+   "saw": "놀이판 모양 글. 본부에서 연 가게 놀이판의 「소리」가 띠에 덮이던 것이 새 판에서는 눌림"
+  },
+  "함께 고친 짝 nori/play/bob/engine.js": {
+   "why": "같은 화면(nori/play/bob/index.html)이 씀 · 같은 뜻으로 고쳤는지",
+   "result": "ok",
+   "saw": "봅슬레이 시작 글 위에 겹치던 🎧가 시작 뒤에만 나옴. 넷이 썰매 뒤에 서고 「밀기」가 켜짐"
+  },
+  "함께 고친 짝 nori/play/slalom/engine.js": {
+   "why": "같은 화면(nori/play/slalom/index.html)이 씀 · 같은 뜻으로 고쳤는지",
+   "result": "ok",
+   "saw": "스키 활강 시작 글 위에 겹치던 🎧가 시작 뒤에만 나옴. 「출발」이 켜지고 셋을 세는 숫자가 나옴"
+  },
+  "함께 고친 짝 nori/play/srace/engine.js": {
+   "why": "같은 화면(nori/play/srace/index.html)이 씀 · 같은 뜻으로 고쳤는지",
+   "result": "ok",
+   "saw": "눈썰매 경주 시작 글 위에 겹치던 🎧가 시작 뒤에만 나옴. 둘이 나란히 서고 「출발」이 켜짐"
+  },
+  "함께 고친 짝 nori/play/viking/engine.js": {
+   "why": "같은 화면(nori/play/viking/index.html)이 씀 · 같은 뜻으로 고쳤는지",
+   "result": "ok",
+   "saw": "바이킹 그림과 밀기 · 만세 버튼이 이어지고 글이 안 겹침. 배가 10m까지 흔들리고 「살살 흔들흔들」이 뜸"
+  },
+  "화면 lf/intro-demo/nori.html": {
+   "why": "lf/intro-demo/nori.html 를 고침",
+   "result": "ok",
+   "saw": "소개 견본의 첫 그림이 놀이 장면으로 바뀌고 나머지 둘은 v=2. 360과 1366에서 그림이 모두 나오고 넘침 0 · 오류 0"
+  },
+  "화면 nori/about/index.html": {
+   "why": "nori/about/img/k_admin.jpg 를 씀",
+   "result": "ok",
+   "saw": "소개 화면을 앞 판과 견줌. 관리 견본 그림에 「음료 한 잔」과 11.28 날짜가 남음(지어낸 견본) · 오류 0"
+  },
+  "화면 nori/all/index.html": {
+   "why": "nori/about/img/k_play2.jpg 를 씀",
+   "result": "ok",
+   "saw": "전체 보기에 놀이 27개가 모두 있고 장마다 비던 아래 자리가 없어짐 · 오류 0"
+  },
+  "화면 nori/buy/index.html": {
+   "why": "nori/about/img/k_play2.jpg 를 씀",
+   "result": "ok",
+   "saw": "신청 화면의 글 수와 버튼이 앞 판과 같고 공유 그림만 v=3 · 오류 0"
+  },
+  "화면 nori/guide/index.html": {
+   "why": "nori/about/img/k_play2.jpg 를 씀",
+   "result": "ok",
+   "saw": "안내 화면과 가게 번호 101로 연 것을 봄. 2140자 그대로, 공유 그림만 v=3 · 오류 0"
+  },
+  "화면 nori/index.html": {
+   "why": "nori/index.html 를 고침",
+   "result": "ok",
+   "saw": "놀이판에서 놀이 27개로 이어지고 본부에서 연 가게 놀이판의 「소리」가 눌림 · 오류 0"
+  },
+  "화면 nori/lab/about/index.html": {
+   "why": "nori/about/img/k_admin.jpg 를 씀",
+   "result": "ok",
+   "saw": "옛 소개 화면도 열림. 같은 관리 견본 그림이 나옴 · 오류 0"
+  },
+  "화면 nori/play/bike/index.html": {
+   "why": "nori/play/bike/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 페달을 누르니 시속 49까지 오르고 감을 먹어 +20이 뜸. 맨 아래 버튼 끝 628(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/biseok/index.html": {
+   "why": "nori/play/biseok/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 던지러 가기 뒤 골목과 비석 다섯 단이 나오고 「뒤로 쭉 당겼다 놓아요」가 뜸. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/board/index.html": {
+   "why": "nori/play/board/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 누르니 「앗, 너무 일찍 눌렀어요」가 뜨고 점프대로 미끄러짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/bob/index.html": {
+   "why": "nori/play/bob/engine.js 를 씀",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 넷이 썰매 뒤에 서고 「밀기」가 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/coaster/index.html": {
+   "why": "nori/play/coaster/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 오르막 46km/h 꼭대기로 올라감. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/disc/index.html": {
+   "why": "nori/play/disc/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 당겼다 놓으니 원반이 날아가 「0점 조금 모자라요」. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/dive/index.html": {
+   "why": "nori/play/dive/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 높이 18m 발판에 둘이 서고 「뛸 준비 됐어요」로 바뀜. 맨 아래 버튼 끝 628(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/flume/index.html": {
+   "why": "nori/play/flume/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 속도를 누르니 시속 61, 별을 먹어 10점. 맨 아래 버튼 끝 628(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/jachi/index.html": {
+   "why": "nori/play/jachi/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 채를 휘둘러 「헛방이다 하하」와 0자가 뜸. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/jjim/index.html": {
+   "why": "nori/play/jjim/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 야구장에 수비가 서고 「동그라미 한가운데 올 때 톡」이 뜸. 맨 아래 버튼 끝 626(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/kite/index.html": {
+   "why": "nori/play/kite/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 감기를 누르니 내 연 높이 18m, 시계가 1분 56초로 줄어듦. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/neol/index.html": {
+   "why": "nori/play/neol/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 널 위에서 짝꿍이 날아오르고 「뛰기」가 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/pipe/index.html": {
+   "why": "nori/play/pipe/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 벽 위로 3.8m 떠서 「지금 돌기」가 뜸. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/plane/index.html": {
+   "why": "nori/play/plane/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 다 접었어요를 누르니 비행기를 들고 던지는 자리로 감. 홈 화면 띠가 뜬 360에서 「날개 끝」 세 버튼이 아래 큰 버튼 뒤에 걸리나 판을 밀면 보임. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/rope/index.html": {
+   "why": "nori/play/rope/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 줄에 걸려 「0번 넘었어요」가 뜨고 차례가 넘어감. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/ski/index.html": {
+   "why": "nori/play/ski/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 점프대를 타고 내려가 버튼이 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/skip/index.html": {
+   "why": "nori/play/skip/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 물가에서 돌을 당기는 화살표가 나옴. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/slalom/index.html": {
+   "why": "nori/play/slalom/engine.js 를 씀",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 「출발」이 켜지고 셋을 세는 숫자가 나옴. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/sled/index.html": {
+   "why": "nori/play/sled/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 둔덕으로 20km/h로 내려가고 「속도」가 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/srace/index.html": {
+   "why": "nori/play/srace/engine.js 를 씀",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 둘이 나란히 서고 「출발」이 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/swing/index.html": {
+   "why": "nori/play/swing/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 그네가 1.1m까지 오르고 방울 세 개가 보임. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/top/index.html": {
+   "why": "nori/play/top/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 팽이가 2.5초 돌고 「아직 빨라요」가 뜸. 맨 아래 버튼 끝 622(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/tower/index.html": {
+   "why": "nori/play/tower/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 나무 탑과 양쪽 돌리기 버튼이 나오고 토막 줄이 바뀜. 맨 아래 버튼 끝 467(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/tramp/index.html": {
+   "why": "nori/play/tramp/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 판 위에서 내려앉으며 「지금 뛰기」가 켜짐. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/ttang/index.html": {
+   "why": "nori/play/ttang/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 돌이 튕겨 「바위에 탁 멈췄어요」, 땅 4%. 맨 아래 버튼 끝 626(화면 640) · 오류 0. 320에서는 아래 판 버튼이 조금 내려가나 앞 판도 같고 판을 밀면 보임"
+  },
+  "화면 nori/play/vault/index.html": {
+   "why": "nori/play/vault/index.html 를 고침",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 3단 뜀틀 위에 앉아 「앗, 뜀틀 위에 앉았어요」가 뜸. 맨 아래 버튼 끝 630(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/play/viking/index.html": {
+   "why": "nori/play/viking/engine.js 를 씀",
+   "result": "ok",
+   "saw": "띠가 뜬 360에서 시작까지 누름: 배가 10m까지 흔들리고 「살살 흔들흔들」이 뜸. 맨 아래 버튼 끝 628(화면 640) · 오류 0. 320에서도 안 잘림"
+  },
+  "화면 nori/sample/index.html": {
+   "why": "nori/about/img/k_play2.jpg 를 씀",
+   "result": "ok",
+   "saw": "견본 화면의 이름이 먹색이고 787자 그대로 · 오류 0"
+  },
+  "화면 nori/src/proto/plan.html": {
+   "why": "nori/src/build017.py 를 씀",
+   "result": "ok",
+   "saw": "기획 그림 화면이 열리고 앞 판과 같음 · 오류 0"
+  },
+  "화면 rec/lab/383.html": {
+   "why": "lf/screens.json 를 씀",
+   "result": "ok",
+   "saw": "화면 목록 표가 360과 1366에서 열림. 이번에 바뀐 것은 판 번호와 날짜뿐 · 오류 0"
+  },
+  "화면 s/g/index.html": {
+   "why": "nori/about/img/k_play2.jpg 를 씀",
+   "result": "ok",
+   "saw": "짧은 주소는 소개 화면(/nori/about/)으로 넘어가고 판매 꼬리표를 붙임. 바뀐 것은 공유 그림 · 글 줄이고 「이기면 음료 한 잔」 없음 · 오류 0"
   }
  }
 }
