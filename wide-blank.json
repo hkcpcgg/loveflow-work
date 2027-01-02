@@ -1,0 +1,423 @@
+{
+ "by": "0",
+ "no": "",
+ "list": "fda29e90e35fbf8d",
+ "seal": "986065dbebd0cb8a",
+ "ways": {
+  "묶음 nori": {
+   "why": "nori/play/out.js 를 쓰는 화면 28개",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/bike/engine.js": {
+   "why": "nori/play/bike/index.html 와 같은 화면(nori/play/bike/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/board/engine.js": {
+   "why": "nori/play/board/index.html 와 같은 화면(nori/play/board/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/bob/engine.js": {
+   "why": "nori/play/bob/index.html 와 같은 화면(nori/play/bob/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/coaster/engine.js": {
+   "why": "nori/play/coaster/index.html 와 같은 화면(nori/play/coaster/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/dive/engine.js": {
+   "why": "nori/play/dive/index.html 와 같은 화면(nori/play/dive/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/flume/engine.js": {
+   "why": "nori/play/flume/index.html 와 같은 화면(nori/play/flume/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/kite/engine.js": {
+   "why": "nori/play/kite/index.html 와 같은 화면(nori/play/kite/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/neol/engine.js": {
+   "why": "nori/play/neol/index.html 와 같은 화면(nori/play/neol/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/pipe/engine.js": {
+   "why": "nori/play/pipe/index.html 와 같은 화면(nori/play/pipe/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/rope/engine.js": {
+   "why": "nori/play/rope/index.html 와 같은 화면(nori/play/rope/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/ski/engine.js": {
+   "why": "nori/play/ski/index.html 와 같은 화면(nori/play/ski/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/slalom/engine.js": {
+   "why": "nori/play/slalom/index.html 와 같은 화면(nori/play/slalom/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/sled/engine.js": {
+   "why": "nori/play/sled/index.html 와 같은 화면(nori/play/sled/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/srace/engine.js": {
+   "why": "nori/play/srace/index.html 와 같은 화면(nori/play/srace/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/swing/engine.js": {
+   "why": "nori/play/swing/index.html 와 같은 화면(nori/play/swing/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/tower/engine.js": {
+   "why": "nori/play/tower/index.html 와 같은 화면(nori/play/tower/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/tramp/engine.js": {
+   "why": "nori/play/tramp/index.html 와 같은 화면(nori/play/tramp/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/vault/engine.js": {
+   "why": "nori/play/vault/index.html 와 같은 화면(nori/play/vault/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "안 고친 짝 nori/play/viking/engine.js": {
+   "why": "nori/play/viking/index.html 와 같은 화면(nori/play/viking/index.html)이 씀 · 여기도 고쳐야 하는지",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/about/index.html": {
+   "why": "이 화면으로 잇는 파일 9개: index.html, lf/frame.js, lf/intro-demo/nori.html, lf/products.js, mine/index.html, nori/all/index.html, nori/lab/about/index.html, nori/lab/sample/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/bike/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/biseok/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/board/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/bob/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/coaster/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/disc/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/dive/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/flume/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/jachi/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/jjim/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/kite/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/neol/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/pipe/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/plane/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/rope/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/ski/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/skip/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/slalom/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/sled/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/srace/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/swing/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/top/index.html": {
+   "why": "이 화면으로 잇는 파일 3개: nori/all/index.html, nori/index.html, nori/lab/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/tower/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/tramp/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/ttang/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/vault/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/play/viking/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/all/index.html, nori/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "여는 곳 nori/sample/index.html": {
+   "why": "이 화면으로 잇는 파일 2개: nori/about/index.html, nori/lab/about/index.html",
+   "result": "",
+   "saw": ""
+  },
+  "조건 두 번째로 열 때": {
+   "why": "처음과 다르게 보이거나 비지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 철이나 행사가 끝난 뒤": {
+   "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 카카오톡 안에서 열 때": {
+   "why": "손님 대부분이 이 길로 옴",
+   "result": "",
+   "saw": ""
+  },
+  "화면 lf/intro-demo/nori.html": {
+   "why": "lf/intro-demo/nori.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/about/index.html": {
+   "why": "nori/about/img/k_admin.jpg 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/lab/about/index.html": {
+   "why": "nori/about/img/k_admin.jpg 를 씀",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/bike/index.html": {
+   "why": "nori/play/bike/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/biseok/index.html": {
+   "why": "nori/play/biseok/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/board/index.html": {
+   "why": "nori/play/board/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/bob/index.html": {
+   "why": "nori/play/bob/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/coaster/index.html": {
+   "why": "nori/play/coaster/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/disc/index.html": {
+   "why": "nori/play/disc/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/dive/index.html": {
+   "why": "nori/play/dive/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/flume/index.html": {
+   "why": "nori/play/flume/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/jachi/index.html": {
+   "why": "nori/play/jachi/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/jjim/index.html": {
+   "why": "nori/play/jjim/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/kite/index.html": {
+   "why": "nori/play/kite/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/neol/index.html": {
+   "why": "nori/play/neol/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/pipe/index.html": {
+   "why": "nori/play/pipe/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/plane/index.html": {
+   "why": "nori/play/plane/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/rope/index.html": {
+   "why": "nori/play/rope/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/ski/index.html": {
+   "why": "nori/play/ski/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/skip/index.html": {
+   "why": "nori/play/skip/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/slalom/index.html": {
+   "why": "nori/play/slalom/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/sled/index.html": {
+   "why": "nori/play/sled/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/srace/index.html": {
+   "why": "nori/play/srace/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/swing/index.html": {
+   "why": "nori/play/swing/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/top/index.html": {
+   "why": "nori/play/top/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/tower/index.html": {
+   "why": "nori/play/tower/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/tramp/index.html": {
+   "why": "nori/play/tramp/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/ttang/index.html": {
+   "why": "nori/play/ttang/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/vault/index.html": {
+   "why": "nori/play/vault/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/play/viking/index.html": {
+   "why": "nori/play/viking/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 nori/sample/index.html": {
+   "why": "nori/sample/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  }
+ }
+}
