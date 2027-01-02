@@ -1,0 +1,273 @@
+{
+ "by": "",
+ "no": "",
+ "list": "",
+ "seal": "b478ba4f1af0105b",
+ "ways": {
+  "길 못 찾음 hq/index.html": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: hq/index.html, hq/work.html",
+   "result": "",
+   "saw": ""
+  },
+  "길 못 찾음 hq/work.html": {
+   "why": "어느 화면이 쓰는지 프로그램이 못 찾음 · 사람이 볼 것: hq/index.html, hq/work.html",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?c=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?dk=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?ev=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?id=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?kk=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?lf=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?m=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?p=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?pp=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?pv=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "들어오는 길 lf/device.html?sale=": {
+   "why": "이 꼬리로 열리는 화면",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 card": {
+   "why": "lf/frame.js 를 쓰는 화면 17개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 d": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 draw": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 find": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 g": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 gift": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 guide": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 hanmadi": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 item": {
+   "why": "lf/frame.js 를 쓰는 화면 5개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 journey": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 kit": {
+   "why": "lf/frame.js 를 쓰는 화면 5개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 l": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 lab": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 letter": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 lf": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 m": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 memoir": {
+   "why": "lf/frame.js 를 쓰는 화면 9개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 mine": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 my": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 newyear": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 nori": {
+   "why": "lf/frame.js 를 쓰는 화면 38개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 p": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 poster": {
+   "why": "lf/frame.js 를 쓰는 화면 3개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 promo": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 rec": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 settle": {
+   "why": "lf/frame.js 를 쓰는 화면 2개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 travel": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 use": {
+   "why": "lf/frame.js 를 쓰는 화면 4개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 v": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 youth": {
+   "why": "lf/frame.js 를 쓰는 화면 1개",
+   "result": "",
+   "saw": ""
+  },
+  "묶음 첫 화면 자리": {
+   "why": "lf/frame.js 를 쓰는 화면 26개",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf-foot.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf/frame.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf/intro.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf/notice.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
+  },
+  "우리 이야기 lf/svc-strip.js": {
+   "why": "lf/frame.js 를 고침 · uriyagi.kr 의 명함 · 모바일 홈 · 이야기방이 이 부품을 씀",
+   "result": "",
+   "saw": ""
+  },
+  "조건 두 번째로 열 때": {
+   "why": "처음과 다르게 보이거나 비지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 철이나 행사가 끝난 뒤": {
+   "why": "지난 철의 글 · 그림 · 창이 다시 나오지 않나",
+   "result": "",
+   "saw": ""
+  },
+  "조건 카카오톡 안에서 열 때": {
+   "why": "손님 대부분이 이 길로 옴",
+   "result": "",
+   "saw": ""
+  },
+  "화면 rec/lab/383.html": {
+   "why": "lf/screens.json 를 씀",
+   "result": "",
+   "saw": ""
+  }
+ }
+}
