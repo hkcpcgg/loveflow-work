@@ -1,8 +1,8 @@
 {
  "by": "0",
  "no": "",
- "list": "fda29e90e35fbf8d",
- "seal": "986065dbebd0cb8a",
+ "list": "47e08e2f0d568d71",
+ "seal": "bdd47b69cf35a34b",
  "ways": {
   "묶음 nori": {
    "why": "nori/play/out.js 를 쓰는 화면 28개",
@@ -416,6 +416,11 @@
   },
   "화면 nori/sample/index.html": {
    "why": "nori/sample/index.html 를 고침",
+   "result": "",
+   "saw": ""
+  },
+  "화면 rec/lab/383.html": {
+   "why": "lf/screens.json 를 씀",
    "result": "",
    "saw": ""
   }
