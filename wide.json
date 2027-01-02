@@ -1,348 +1,52 @@
 {
  "by": "0",
- "no": "총괄-0102-33",
- "list": "e2570c5abd4a4816",
- "seal": "a9d59fc1e71d8ec1",
+ "no": "총괄-0102-36",
+ "list": "",
+ "seal": "132b03c8cee600ec",
  "ways": {
-  "들어오는 길 card/make.html?art=": {
+  "들어오는 길 poster/index.html?p=": {
    "result": "ok",
-   "saw": "/card/make.html?art=pn45 로 열어 앞 판과 견줌. /card/make.html?art=pn45 에 그대로 서고 글 770자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
+   "saw": "?p= 에 exshop · exclass · experform · exnotice · loveflow 를 넣어 엶. 세 칸 모두 뒤로 누르면 접히고 그 화면에 머묾. 앞 판은 셋 다 나가 버림"
   },
-  "들어오는 길 card/make.html?biz=": {
+  "들어오는 길 poster/index.html?pv=": {
    "result": "ok",
-   "saw": "/card/make.html?biz=1 로 열어 앞 판과 견줌. /card/make.html?biz=1 에 그대로 서고 글 1013자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?cpay=": {
-   "result": "ok",
-   "saw": "/card/make.html?cpay=1 로 열어 앞 판과 견줌. /card/make.html 에 그대로 서고 글 692자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?demo=": {
-   "result": "ok",
-   "saw": "/card/make.html?demo=1 로 열어 앞 판과 견줌. /card/make.html?demo=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?draft=": {
-   "result": "ok",
-   "saw": "/card/make.html?draft=1 로 열어 앞 판과 견줌. /card/make.html?draft=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?edit=": {
-   "result": "ok",
-   "saw": "/card/make.html?edit=testcard01 로 열어 앞 판과 견줌. /card/make.html?edit=testcard01 에 그대로 서고 글 662자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?ev=": {
-   "result": "ok",
-   "saw": "/card/make.html?ev=gift26 로 열어 앞 판과 견줌. /newyear/?ev=gift26 에 그대로 서고 글 593자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?gfail=": {
-   "result": "ok",
-   "saw": "/card/make.html?gfail=1 로 열어 앞 판과 견줌. /card/make.html 에 그대로 서고 글 665자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?gk=": {
-   "result": "ok",
-   "saw": "/card/make.html?gk=x 로 열어 앞 판과 견줌. /card/make.html?gk=x 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?gno=": {
-   "result": "ok",
-   "saw": "/card/make.html?gno=1 로 열어 앞 판과 견줌. /card/make.html 에 그대로 서고 글 662자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?my=": {
-   "result": "ok",
-   "saw": "/card/make.html?my=1 로 열어 앞 판과 견줌. /card/make.html?my=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?name=": {
-   "result": "ok",
-   "saw": "/card/make.html?name=1 로 열어 앞 판과 견줌. /card/make.html?name=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?occ=": {
-   "result": "ok",
-   "saw": "/card/make.html?occ=bday 로 열어 앞 판과 견줌. /card/make.html?occ=bday 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?old=": {
-   "result": "ok",
-   "saw": "/card/make.html?old=1 로 열어 앞 판과 견줌. /card/make.html?old=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?one=": {
-   "result": "ok",
-   "saw": "/card/make.html?one=1 로 열어 앞 판과 견줌. /newyear/ 에 그대로 서고 글 593자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?orderId=": {
-   "result": "ok",
-   "saw": "/card/make.html?orderId=LF-TEST 로 열어 앞 판과 견줌. /card/make.html?orderId=LF-TEST 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?pay=": {
-   "result": "ok",
-   "saw": "/card/make.html?pay=1 로 열어 앞 판과 견줌. /card/make.html?pay=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?q=": {
-   "result": "ok",
-   "saw": "/card/make.html?q=1 로 열어 앞 판과 견줌. /card/make.html?q=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?resume=": {
-   "result": "ok",
-   "saw": "/card/make.html?resume=1 로 열어 앞 판과 견줌. /card/make.html?resume=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?way=": {
-   "result": "ok",
-   "saw": "/card/make.html?way=kko 로 열어 앞 판과 견줌. /newyear/?way=kko 에 그대로 서고 글 593자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 card/make.html?wz=": {
-   "result": "ok",
-   "saw": "/card/make.html?wz=1 로 열어 앞 판과 견줌. /card/make.html?wz=1 에 그대로 서고 글 629자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?c=": {
-   "result": "ok",
-   "saw": "/lf/device.html?c=1 로 열어 앞 판과 견줌. /lf/device.html?c=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?dk=": {
-   "result": "ok",
-   "saw": "/lf/device.html?dk=1 로 열어 앞 판과 견줌. /lf/device.html?dk=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?ev=": {
-   "result": "ok",
-   "saw": "/lf/device.html?ev=gift26 로 열어 앞 판과 견줌. /lf/device.html?ev=gift26 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?id=": {
-   "result": "ok",
-   "saw": "/lf/device.html?id=1 로 열어 앞 판과 견줌. /lf/device.html?id=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?kk=": {
-   "result": "ok",
-   "saw": "/lf/device.html?kk=1 로 열어 앞 판과 견줌. /lf/device.html?kk=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?lf=": {
-   "result": "ok",
-   "saw": "/lf/device.html?lf=1 로 열어 앞 판과 견줌. /lf/device.html?lf=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?m=": {
-   "result": "ok",
-   "saw": "/lf/device.html?m=1 로 열어 앞 판과 견줌. /lf/device.html?m=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?p=": {
-   "result": "ok",
-   "saw": "/lf/device.html?p=testp1 로 열어 앞 판과 견줌. /lf/device.html?p=testp1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?pp=": {
-   "result": "ok",
-   "saw": "/lf/device.html?pp=1 로 열어 앞 판과 견줌. /lf/device.html?pp=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?pv=": {
-   "result": "ok",
-   "saw": "/lf/device.html?pv=1 로 열어 앞 판과 견줌. /lf/device.html?pv=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
-  },
-  "들어오는 길 lf/device.html?sale=": {
-   "result": "ok",
-   "saw": "/lf/device.html?sale=1 로 열어 앞 판과 견줌. /lf/device.html?sale=1 에 그대로 서고 글 572자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
+   "saw": "?p=exshop&pv=1 로 엶. 세 칸이 뒤로 접히고 글 230자가 앞 판과 같음"
   },
   "들어오는 길 poster/make.html?cpay=": {
    "result": "ok",
-   "saw": "/poster/make.html?cpay=1 로 열어 앞 판과 견줌. /poster/make.html 에 그대로 서고 글 832자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
+   "saw": "make.html?cpay=1 로 엶. 만드는 화면은 손님 결과물 표시가 없어 뒤로 단추를 안 건드림. 글 839자 같음"
   },
   "들어오는 길 poster/make.html?p=": {
    "result": "ok",
-   "saw": "/poster/make.html?p=testp1 로 열어 앞 판과 견줌. /poster/make.html?p=testp1 에 그대로 서고 글 702자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
+   "saw": "make.html?p=ex-shop 로 엶. 글 706자가 앞 판과 같고 오류 0"
   },
   "들어오는 길 poster/make.html?pay=": {
    "result": "ok",
-   "saw": "/poster/make.html?pay=1 로 열어 앞 판과 견줌. /poster/make.html?pay=1 에 그대로 서고 글 687자가 같음. 값 서버를 끊고 열어도 첫 화면은 같음"
+   "saw": "make.html?pay=1 로 엶. 글 691자가 앞 판과 같고 오류 0"
   },
-  "묶음 card": {
+  "우리 이야기 lf/fold.js": {
    "result": "ok",
-   "saw": "11곳을 앞 판과 견줌(/card/christmas/ ~ /card/send.html). 글 모두 5258자, 새로 난 오류 0"
-  },
-  "묶음 d": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/d/). 글 모두 156자, 새로 난 오류 0"
-  },
-  "묶음 draw": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/draw/). 글 모두 883자, 새로 난 오류 0"
-  },
-  "묶음 find": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/find/). 글 모두 667자, 새로 난 오류 0"
-  },
-  "묶음 g": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/g/). 글 모두 114자, 새로 난 오류 0"
-  },
-  "묶음 gift": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/gift/). 글 모두 578자, 새로 난 오류 0"
-  },
-  "묶음 guide": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/guide/). 글 모두 1563자, 새로 난 오류 0"
-  },
-  "묶음 hanmadi": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/hanmadi/). 글 모두 779자, 새로 난 오류 0"
-  },
-  "묶음 item": {
-   "result": "ok",
-   "saw": "5곳을 앞 판과 견줌(/item/life/ ~ /item/). 글 모두 3885자, 새로 난 오류 0"
-  },
-  "묶음 journey": {
-   "result": "ok",
-   "saw": "2곳을 앞 판과 견줌(/journey/ ~ /journey/result.html). 글 모두 1860자, 새로 난 오류 0"
-  },
-  "묶음 kit": {
-   "result": "ok",
-   "saw": "5곳을 앞 판과 견줌(/kit/brief.html ~ /kit/qr.html). 글 모두 11414자, 새로 난 오류 0"
-  },
-  "묶음 l": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/l/). 글 모두 721자, 새로 난 오류 0"
-  },
-  "묶음 letter": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/letter/). 글 모두 930자, 새로 난 오류 0"
-  },
-  "묶음 lf": {
-   "result": "ok",
-   "saw": "2곳을 앞 판과 견줌(/lf/kakao-link.html ~ /lf/me.html). 글 모두 141자, 새로 난 오류 0"
-  },
-  "묶음 m": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/m/). 글 모두 122자, 새로 난 오류 0"
-  },
-  "묶음 memoir": {
-   "result": "ok",
-   "saw": "8곳을 앞 판과 견줌(/memoir/voice.html ~ /memoir/friends.html). 글 모두 9068자, 새로 난 오류 0"
-  },
-  "묶음 my": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/my/). 글 모두 597자, 새로 난 오류 0"
-  },
-  "묶음 newyear": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/newyear/). 글 모두 593자, 새로 난 오류 0"
-  },
-  "묶음 nori": {
-   "result": "ok",
-   "saw": "8곳을 앞 판과 견줌(/nori/all/ ~ /nori/play/dive/). 글 모두 4419자, 새로 난 오류 0"
-  },
-  "묶음 p": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/p/). 글 모두 543자, 새로 난 오류 0"
-  },
-  "묶음 poster": {
-   "result": "ok",
-   "saw": "5곳을 앞 판과 견줌(/poster/design/xmas-da.html ~ /poster/loveflow.html). 글 모두 1779자, 새로 난 오류 0"
-  },
-  "묶음 promo": {
-   "result": "ok",
-   "saw": "2곳을 앞 판과 견줌(/promo/ ~ /promo/flow.html). 글 모두 3271자, 새로 난 오류 0. 열 때마다 바뀌는 첫 인사 한 줄만 다름"
-  },
-  "묶음 rec": {
-   "result": "ok",
-   "saw": "7곳을 앞 판과 견줌(/rec/?plaza=1 ~ /rec/?hq=1). 글 모두 1500자, 새로 난 오류 0"
-  },
-  "묶음 settle": {
-   "result": "ok",
-   "saw": "4곳을 앞 판과 견줌(/settle/ ~ /settle/reg.html). 글 모두 1290자, 새로 난 오류 0"
-  },
-  "묶음 travel": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/travel/). 글 모두 1122자, 새로 난 오류 0"
-  },
-  "묶음 use": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/use/all/). 글 모두 1408자, 새로 난 오류 0"
-  },
-  "묶음 v": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/v/). 글 모두 749자, 새로 난 오류 0"
-  },
-  "묶음 youth": {
-   "result": "ok",
-   "saw": "1곳을 앞 판과 견줌(/youth/). 글 모두 1445자, 새로 난 오류 0"
-  },
-  "묶음 첫 화면 자리": {
-   "result": "ok",
-   "saw": "41곳을 앞 판과 견줌(/404.html ~ /showcase_v5-28.html). 글 모두 52909자, 새로 난 오류 0. 열 때마다 바뀌는 첫 인사 한 줄만 다름"
-  },
-  "안 고친 짝 card/art.js": {
-   "result": "ok",
-   "saw": "그림 목록이라 값을 안 물음 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/env-sign.js": {
-   "result": "ok",
-   "saw": "봉투 서명만 그림 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/icons.js": {
-   "result": "ok",
-   "saw": "아이콘 그림만 듦 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/list.js": {
-   "result": "ok",
-   "saw": "명단 읽기만 하고 결제를 안 부름 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/make-one.js": {
-   "result": "ok",
-   "saw": "결제 상자가 떴는지(PD0)만 봄. 「다시 해 보기」에서 멈춘 화면도 가리지 않음 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/make-wiz.js": {
-   "result": "ok",
-   "saw": "값을 물어 「얼마예요」 한 줄만 보임. 답을 못 받으면 그 줄이 안 나올 뿐, 완성과 무료를 가르지 않음 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/pack.js": {
-   "result": "ok",
-   "saw": "봉투와 우표 고르기. 값과 상관없음 › 고칠 것 없음"
-  },
-  "안 고친 짝 card/ways.js": {
-   "result": "ok",
-   "saw": "보내는 길 버튼. 결제가 끝나야 나옴 › 고칠 것 없음"
-  },
-  "안 고친 짝 poster/art.js": {
-   "result": "ok",
-   "saw": "홍보 페이지 그림 목록. 값을 안 물음 › 고칠 것 없음"
-  },
-  "여는 곳 card/make.html": {
-   "result": "ok",
-   "saw": "잇는 23곳의 주소가 안 바뀜. 메인 · 새해 화면 · 사진 카드에서 오는 꼬리 21가지를 위에서 하나씩 엶"
-  },
-  "여는 곳 nori/buy/index.html": {
-   "result": "ok",
-   "saw": "놀이 소개와 놀이판에서 오는 길. 주소 그대로이고 상담 버튼만 보이는 것도 그대로"
-  },
-  "여는 곳 poster/make.html": {
-   "result": "ok",
-   "saw": "홍보 페이지 입구와 내 서비스에서 오는 길. p · pay · cpay 꼬리 셋을 엶, 모두 앞 판과 같음"
-  },
-  "우리 이야기 lf-foot.js": {
-   "result": "ok",
-   "saw": "바닥 줄은 이 결제 상자를 부르지 않고 안 바뀜. uriyagi 저장소를 찾아보니 명함은 따로 지은 card/pay.js 를 쓰고 이 파일은 안 부름"
-  },
-  "우리 이야기 lf/route.js": {
-   "result": "ok",
-   "saw": "무료와 유료를 가르는 글은 한 줄도 안 바뀜. 선물권으로 온 분은 값 서버가 끊겨도 무료 그대로(pay-hold 시험)"
+   "saw": "명함 C-1001 · 1003 · 1005 와 견본 둘에서 모든 칸이 뒤로 접힘(앞 판은 모두 나감). 모바일 홈 셋과 이야기방은 앞 판과 같음. 서버에서 글을 받는 명함은 1번이 실제 사이트로 봄"
   },
   "조건 두 번째로 열 때": {
    "result": "ok",
-   "saw": "카드 만들기 · 홍보 페이지 · 놀이 구매 · 메인을 다시 불러 봄. 기억해 둔 값으로 같은 화면. 메인의 첫 인사만 열 때마다 다름"
+   "saw": "exshop 을 열고 다시 불러와 펼치고 뒤로 누름. 접힘. 펼쳤다 접은 뒤에는 뒤로 한 번에 나감"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "result": "ok",
-   "saw": "시계를 2월 10일로. 카드 만들기가 평소 화면으로 열리고 지난 철 글이 새로 나오지 않음"
+   "saw": "날짜를 2027-03-15 로 두고 exshop 을 엶. 글 230자가 같고 칸 셋이 그대로"
   },
   "조건 카카오톡 안에서 열 때": {
    "result": "ok",
-   "saw": "카카오톡 이름으로 네 화면을 엶. 앞 판과 같고 오류 0. 실제 카카오톡 앱은 안 봄"
+   "saw": "카카오톡 안드로이드와 아이폰의 이름표로 exshop 을 엶. 세 칸이 뒤로 접힘. 실제 카카오톡은 안 봄"
   },
-  "함께 고친 짝 card/make-edit.js": {
+  "화면 poster/index.html": {
    "result": "ok",
-   "saw": "결제만 남은 카드를 다시 여는 길. 판매 중이면 결제, 끔이면 완성, 답이 없으면 4초 뒤 멈춤. 셋 모두 시험에서 봄"
-  },
-  "화면 card/make.html": {
-   "result": "ok",
-   "saw": "pay-hold 13가지 틀림 0. 값 서버가 끊김 · 틀림 · 빈 값 · 답 없음 · 결제 파일 못 받음에서 모두 「다시 해 보기」로 멈추고 이어지면 결제. 앞 판은 여기서 결제 없이 완성됨"
-  },
-  "화면 nori/buy/index.html": {
-   "result": "ok",
-   "saw": "320 · 390 · 1366 에서 값이 올 때 · 끊길 때 · 0 일 때 아홉 번 엶. 구매 버튼은 전처럼 안 나오고 넘침 0"
+   "saw": "견본 다섯을 앞 판과 견줌. 보이는 글이 같고 오류 0. 영상이 든 칸은 없음"
   },
   "화면 poster/make.html": {
    "result": "ok",
-   "saw": "같은 아홉 번을 엶. 첫 화면 같음, 오류 0. 결제 상자 자리는 값을 모르면 빈칸 대신 「결제 화면을 열지 못했어요」가 나오게 바뀐 글을 읽음"
+   "saw": "make.html 을 그냥 엶. 글 795자가 앞 판과 같고 오류 0"
   }
  }
 }
