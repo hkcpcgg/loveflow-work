@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261226 · [총괄 · 대표 21:38 「본부 화면에서 확인할 수 있게」] ① 오늘 맨 위에 「✅ 검수 · 승인 · 게시 현황판」 링크 하나(대표에게만) · REC_VER 182 · [무손] 그 밖 전부 -->
+<!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 270102 · [0번 총괄창 · 대표 1/2 1:56 · 2:00] ① 오늘에 「작업 관리 ›」(hq/work.html) — 바깥 현황판 링크를 갈음 · [무손] 그 밖 전부 -->
+<!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261226 · [총괄 · 대표 21:38 「본부 화면에서 확인할 수 있게」] ① 오늘 맨 위에 「✅ 검수 · 승인 · 게시 현황판」 링크 하나(대표에게만) · REC_VER 182 · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261219 · [총괄 · 대표 09:13 · 10:31 · D-08 · D-10] ③ 판매 · 발급 칩 「🎁 일곱 상품 발급」(시험판 give.html) → 「📋 발급 원장」(hq/issue.html · 서버 본부 v46 issue*) · [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261214 · [총괄 · 운영-1213-07 크로스 점검 ①] 본부 주소로 그냥 들어오면 늘 ?hq=1 본부 입구로(손님 모드 · 다복 이야기방이 뜨던 것 막음) · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261206 · [총괄 · 대표 12월 6일 15시 49분 「무슨 말인지 모르겠어」] ④ 서비스 › 화면 목록 말 고침: 「게시물에 아직 안 넣은 화면」 › 「아직 묶음을 안 정한 새 화면」 · 「화면을 올리면 저절로 바뀝니다」 › 「누가 화면을 새로 올리면 이 목록이 저절로 다시 만들어져요」 · REC_VER 181 -->
@@ -6607,7 +6608,7 @@ function hqDesk(sec){
   each(el,'[data-dk]',function(b){ b.onclick=function(){ hqDesk(b.getAttribute('data-dk')); }; });
   $('dkX').onclick=function(){ tkSet(HTK,''); location.href=location.pathname; };
   hqWay();
-  if(HQD.sub){ ({ap:dkAp,ck:dkCk,pl:dkPl,bs:dkBoss,sc:dkSc,gd:dkGuide}[HQD.sub]||dkToday)(); return; }   /* ★v89 386 gd 운영 안내 */   /* ★v88 450 old 뺌 · 430 bs 대표 전용   /* ★v84 441 */
+  if(HQD.sub){ ({ap:dkAp,ck:dkCk,pl:dkPl,bs:dkBoss,sc:dkSc,gd:dkGuide,wk:dkWork}[HQD.sub]||dkToday)(); return; }   /* ★v89 386 gd 운영 안내 */   /* ★v88 450 old 뺌 · 430 bs 대표 전용   /* ★v84 441 */
   ({today:dkToday,rooms:dkRooms,sales:dkSales,svc:dkSvc,ppl:dkPeople,ops:dkOps}[HQD.sec]||dkToday)();
 }
 function dkCan(a){ var m=HQD.me; if(!m){ return false; } return m.boss||m.acts==='*'||(Array.isArray(m.acts)&&m.acts.indexOf(a)>-1); }   /* ★v82 */
@@ -6627,7 +6628,7 @@ function dkToday(){
     var h=dkHead('오늘',tot?'처리할 일 <b>'+tot+'</b>건 — 숫자를 누르면 바로 그 일로 갑니다':'오늘 처리할 일이 없습니다 ✓','<span class="dk-me">'+dkMeTx(d.me)+'</span>');
     h+='<form class="dk-find" id="dkTF"><input id="dkTQ" type="search" placeholder="방 이름 · 번호 · 관리자 이름으로 찾기" autocomplete="off"><button type="submit">찾기</button></form>';
     h+='<div class="dk-cards">'+CN.map(function(c){ return '<button type="button" class="dk-n'+(c[1]?' hot':' zero')+'" data-tn="'+c[0]+'"><b>'+c[1]+'</b><span>'+esc(c[2])+'</span></button>'; }).join('')+'</div>';   /* ★v85 446 「입금 확인」 카드는 바로 가기 「주문 · 발급」과 겹쳐 뺌 */
-    if(d.me&&d.me.boss){ h+='<div class="dk-go"><a class="sbtn" id="dkGuard" href="https://claude.ai/artifact/2FDyyLg7eQ5NLrypMapuWC" target="_blank" rel="noopener" style="text-decoration:none">✅ 검수 · 승인 · 게시 현황판 ↗</a></div>'; }   /* ★261226 총괄 · 대표 21:38 — GPT 이사 판을 잇기만 함 · 대표에게만 · 내용은 여기 싣지 않음 */
+    if(dkCan('workBoard')&&!(HQD.me.scope&&HQD.me.scope!=='전체')){ h+='<div class="dk-go"><button type="button" class="sbtn" id="dkWk">작업 관리 ›</button></div>'; }   /* ★270102 0번 총괄창 · 대표 1/2 2:00 — 품질 관리 · 창고와 백업 · 지금 하는 일(hq/work.html). 바깥 현황판 링크는 그 화면 맨 아래로 옮김 */
     h+='<div class="dk-go"><button type="button" class="sbtn pc" data-tp="pay">입금 · 발급</button><button type="button" class="sbtn pc" id="dkTsc">화면 목록</button><button type="button" class="sbtn" data-tg="rooms">방 찾기</button><button type="button" class="sbtn pc" data-tg="sales">판매 · 발급</button><button type="button" class="sbtn pc" data-tg="svc">서비스</button><button type="button" class="sbtn pc" data-tg="ppl">사람 · 권한</button><button type="button" class="sbtn pc" data-tg="ops">운영 · 설정</button></div>';
     h+='<p class="note dk-pcnote">판매 · 발급 · 사람 · 권한 · 운영 · 설정은 컴퓨터에서 엽니다.</p>';
     G.forEach(function(g){ var a=d[g[0]]||[]; if(!a.length){ return; }
@@ -6648,6 +6649,7 @@ function dkToday(){
       else if(k==='cert'){ jump('dkGcert'); } else if(k==='flag'){ jump('dkGflag'); } else if(k==='err'){ hqDesk('ops'); } else if(k==='pay'){ SLS.tab='pay'; hqDesk('sales'); } }; });
     each($('dkB'),'[data-tg]',function(b){ b.onclick=function(){ hqDesk(b.getAttribute('data-tg')); }; });
     each($('dkB'),'[data-tp]',function(b){ b.onclick=function(){ SLS.tab=b.getAttribute('data-tp'); hqDesk('sales'); }; });   /* ★v95 칸 3-나 — 본부 안 「입금 · 발급」 */
+    if($('dkWk')){ $('dkWk').onclick=function(){ hqGo(HQD.sec,'wk'); }; }
     if($('dkTsc')){ $('dkTsc').onclick=hqScreens; }   /* ★v86 428 */
     each($('dkB'),'[data-ct]',function(b){ b.onclick=function(){ hqCertView(b.getAttribute('data-ct')); }; });
     each($('dkB'),'[data-fq]',function(b){ b.onclick=function(){ hqFlagView(fll[+b.getAttribute('data-fq')]); }; });
@@ -6879,6 +6881,7 @@ function dkAsk(what,cb){
 }
 /* ⑥ 운영 · 설정 — 화면 기록 · 속도 · 감사 기록 · 살펴보기 · 예전 화면 */
 /* ══ ★v89 386 운영 안내 — 고정 아티팩트 「본부 운영 길잡이」(rec v64 때 글)에서 지금도 맞는 것만 옮김 ══ */
+function dkWork(){ var M=$('dkB'); if(!M){ return; } M.innerHTML=dkSubHead('작업 관리')+'<iframe class="dk-fr" src="/hq/work.html?in=hq&v=1" title="작업 관리"></iframe>'; dkSubWire(); }   /* ★270102 */
 function dkGuide(){ var M=$('dkB'); if(!M){ return; }
   function g(t,rows){ return '<div class="dk-grp"><h2>'+t+'</h2>'+rows.map(function(r){ return '<p style="margin:4px 0;font-size:14px;line-height:1.6">'+r+'</p>'; }).join('')+'</div>'; }
   M.innerHTML=dkHead('운영 안내','본부 · 방 관리 · 비상 스위치 — 막힐 때 여기부터')+

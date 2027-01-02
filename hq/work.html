@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- ★ 현재 버전 ▶ hq/work.html · v1.0 · 270102 · 0번 총괄창 · [대표 1/2 1:56 「본부 관리자 모드에 이 창이 달려야」 · 2:00 「권고대로 진행」] 본부 「작업 관리」: 품질 관리 · 창고와 백업 · 지금 하는 일
+     본부 틀(hq/index.html) 안에서 엶 · 본부 로그인(lf_rec_ht) 그대로 · 읽기만 함(서버 본부 v52 act workBoard) · 대표와 운영만 · noindex
+     © 2026 사랑흐름 · LFRI™ -->
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>작업 관리 · 사랑흐름 본부</title>
+<style>
+:root{--bg:#FFFCF7;--ink:#2E3A46;--sub:#4A525C;--line:#E6DDCF;--navy:#1E4A76;--ok:#14593A;--okb:#E3EFE7;--wa:#5C4300;--wab:#FFF1BF;--er:#8E1B14;--erb:#F8E4E1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:860px;margin:0 auto;padding:12px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px}h1{font-size:20px;margin:0}.top small{font-size:13px;color:var(--sub)}
+.top button{min-height:44px;border:1.5px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:700;padding:0 14px;cursor:pointer;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.tabs button{min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;padding:4px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}.tabs em{font-style:normal;display:inline-block;min-width:22px;margin-left:5px;padding:0 6px;border-radius:11px;background:var(--er);color:#fff;font-size:13px}
+h2{font-size:16px;margin:20px 0 8px}h2:first-child{margin-top:0}h2 small{font-weight:400;font-size:13px;color:var(--sub);margin-left:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.card.hot{background:var(--erb);border-color:#E4B9B4}.card b{font-size:16px;display:block}.card p{margin:4px 0 0;font-size:14.5px;color:var(--sub)}.card.hot b,.card.hot p{color:var(--er)}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tag{flex:none;font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;background:#EFEAE0;color:var(--sub);white-space:nowrap}
+.tag.o{background:var(--okb);color:var(--ok)}.tag.w{background:var(--wab);color:var(--wa)}.tag.e{background:var(--erb);color:var(--er)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:12px 0 2px;text-align:center;font-size:13px}
+.five i{display:block;width:18px;height:18px;border-radius:50%;margin:0 auto 4px;border:2px solid #C9C0B0;background:#fff}.five .on i{background:var(--ok);border-color:var(--ok)}.five .now i{background:#fff;border:5px solid #C98A00}
+.five span{display:block;font-weight:700}.five small{display:block;font-size:12px;color:var(--sub);line-height:1.35}
+.bar{height:12px;border-radius:6px;background:#EFEAE0;overflow:hidden;margin:8px 0 6px}.bar i{display:block;height:100%;background:var(--ok)}
+.r{display:grid;grid-template-columns:1.25fr .8fr 1.2fr 1.1fr;gap:8px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;color:inherit;text-align:left;padding:11px 0;min-height:48px}
+button.r{cursor:pointer}.r.h{font-size:13px;color:var(--sub);border:0;min-height:0;padding:0 0 4px}.r .tag{justify-self:start}
+.docs{padding:2px 0 10px}.docs div{font-size:14px;padding:6px 0 6px 10px;border-left:3px solid var(--line);margin:4px 0}.docs small{display:block;color:var(--sub);font-size:13px}
+.lg{display:grid;grid-template-columns:104px 92px minmax(0,1fr);gap:8px;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}.lg span:first-child{color:var(--sub)}
+.find{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;background:#fff;margin:0 0 6px}
+.more{display:block;width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;color:var(--navy);margin:8px 0 0;cursor:pointer}
+.lg:first-child{border-top:0}body.in .top h1{display:none}
+.empty{text-align:center;color:var(--sub);padding:24px 0}.old{display:inline-block;margin:22px 0 0;font-size:14px;color:var(--sub)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7FB0E0;outline-offset:2px}
+@media(max-width:480px){.r{grid-template-columns:1.15fr .7fr 1.1fr;font-size:14.5px}.r>:nth-child(4){grid-column:1/-1}.r.h>:nth-child(4){display:none}.lg{grid-template-columns:96px minmax(0,1fr)}.lg span:nth-child(3){grid-column:1/-1}.tabs button{font-size:14px}}
+</style></head><body>
+<main>
+<div class="top"><div><h1>작업 관리</h1><small id="at">불러오는 중입니다</small></div><button type="button" id="re">새로 보기</button></div>
+<div class="tabs" id="tabs"></div>
+<div id="v" aria-live="polite"><p class="empty">불러오는 중입니다</p></div>
+</main>
+<script src="/lf/config.js?v=5"></script>
+<script>
+(function(){
+if(/[?&]in=hq/.test(location.search)){ document.body.className='in'; }
+var GAS=(window.LF_CONFIG&&LF_CONFIG.gas&&LF_CONFIG.gas.rec)||'', D=null, tab='q', open='', q='', all=0;
+function $(i){ return document.getElementById(i); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+/* 대표가 보시는 글에서는 가지 이름과 판 번호를 뺌 */
+function cl(s){ return esc(String(s||'').replace(/\s*\[답 [^\]]*\]?/g,'').replace(/\s*[a-z][a-z0-9]*(-[a-z0-9]+)*-\d{4}(?![\d-])(\s+[0-9a-f]{7,40})?/g,'').replace(/\s*\((?:총괄|우리|상품|그때|AI|운영|마케|깃|출고)-[^)]*\)/g,'').replace(/\s+[0-9a-f]{8}(?=\s|$)/g,'').replace(/\s*·\s*(·|$)/g,' $1').replace(/^\s*·\s*/,'').trim()); }
+function ht(){ var k='lf_rec_ht',v=null; try{ v=sessionStorage.getItem(k)||localStorage.getItem(k); }catch(e){} try{ var o=JSON.parse(v||'null'); return o&&o.v&&o.e>Date.now()?o.v:''; }catch(e2){ return ''; } }
+function say(t){ $('at').textContent=''; $('tabs').innerHTML=''; $('v').innerHTML='<p class="empty">'+esc(t)+'</p>'; }
+function load(fresh){ var h=ht(); if(!h){ say('본부로 다시 들어와 주십시오'); return; } $('re').disabled=true; if(D){ $('at').textContent='새로 보는 중입니다'; }
+  fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recHq',act:'workBoard',ht:h,fresh:fresh?'1':''})}).then(function(r){ return r.json(); }).then(function(d){ $('re').disabled=false;
+    if(!d||d.reason==='NO_HQ'){ say('본부로 다시 들어와 주십시오'); return; } if(d.status!=='ok'){ say(d.msg||'불러오지 못했습니다'); return; } D=d; draw(); })['catch'](function(){ $('re').disabled=false; if(D){ $('at').textContent='지금은 연결되지 않습니다. 앞서 본 것을 보여 드립니다 · '+D.at; } else { say('지금은 연결되지 않습니다. 잠시 후 「새로 보기」를 눌러 주십시오'); } }); }
+function mine(t){ return /대표/.test(t.who); }
+function bads(){ if(!D.store||D.store.err){ return []; } return D.store.rooms.filter(function(r){ return r.wait||(!r.none&&!r.book&&!r.files); }); }
+function draw(){ $('at').textContent=D.at+' 기준'; var n=D.quality&&!D.quality.err?D.quality.turn.filter(mine).length:0, b=bads().length, k=D.work&&!D.work.err?D.work.now.filter(function(x){ return x.stuck&&!/^없음/.test(x.stuck); }).length:0;
+  $('tabs').innerHTML=[['q','품질 관리',n],['s','창고와 백업',b],['w','지금 하는 일',k]].map(function(t){ return '<button type="button" data-t="'+t[0]+'" aria-pressed="'+(tab===t[0])+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<em>'+t[2]+'</em>':'')+'</button>'; }).join('');
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(x){ x.onclick=function(){ tab=x.getAttribute('data-t'); open=''; all=0; draw(); }; });
+  ({q:dq,s:ds,w:dw}[tab])(); }
+function err(x){ if(x&&!x.err){ return false; } $('v').innerHTML='<div class="card hot"><b>이 칸을 못 읽었습니다</b><p>'+esc(x&&x.err||'')+'</p></div>'; return true; }
+function five(t){ var N=['만듦','검수','포괄 확인','대표 OK','올림']; if(!t.five.join('')){ return ''; } var cur=-1; t.five.forEach(function(v,i){ if(!v&&cur<0){ cur=i; } });
+  return '<div class="five">'+N.map(function(n,i){ var v=t.five[i].split(' · '); return '<div class="'+(t.five[i]?'on':i===cur?'now':'')+'"><i></i><span>'+n+'</span><small>'+(t.five[i]?esc(v[0])+(v[1]?'<br>'+esc(v[1]):''):i===cur?'기다림':'')+'</small></div>'; }).join('')+'</div>'; }
+function hrs(s){ var m=/(\d+)시간/.exec(s||''); return m?+m[1]:0; }
+function dq(){ var x=D.quality; if(err(x)){ return; } var me=x.turn.filter(mine), ot=x.turn.filter(function(t){ return !mine(t); }), h='';
+  h+='<h2>대표께서 하실 것 '+me.length+'</h2>'+(me.length?me.map(function(t){ return '<div class="card hot"><div class="hd"><b>'+cl(t.what)+'</b>'+(t.since?'<span class="tag e">'+esc(t.since)+'부터</span>':'')+'</div><p>'+cl(t.todo)+'</p>'+five(t)+'</div>'; }).join(''):'<div class="card"><b>없습니다</b></div>');
+  h+='<h2>방들이 하는 중 '+ot.length+'</h2>'+ot.sort(function(a,b){ return hrs(b.stop)-hrs(a.stop); }).slice(0,all?99:6).map(function(t){ var s=hrs(t.stop); return '<div class="card"><div class="hd"><b>'+cl(t.what)+'</b><span class="tag '+(s>=3?'e':'w')+'">'+esc(t.who)+'</span></div><p>'+cl(t.todo)+(t.stop?' · 넘어온 지 '+esc(t.stop.replace(/^0시간 /,'')):'')+'</p>'+five(t)+'</div>'; }).join('')+(!all&&ot.length>6?'<button type="button" class="more" id="mo">나머지 '+(ot.length-6)+'건 보기</button>':'');
+  h+='<h2>최근 올린 것</h2>'+x.up.slice(0,5).map(function(u){ var no=!u.chk||/^없음/.test(u.chk); return '<div class="card"><div class="hd"><b>'+cl(u.what)+'</b><span class="tag '+(no?'e':'o')+'">'+(no?'검수 없이 올림':'검수함')+'</span></div><p>'+esc(u.at)+' · '+esc(u.who)+(no?'':' · 검수 '+esc(u.chk))+(u.live?' · 확인 '+esc(u.live):' · 실제 사이트 확인 기록 없음')+'</p></div>'; }).join('');
+  var n=x.n, p=x.all?Math.round(n['끝']/x.all*100):0;
+  h+='<h2>품질 관리 만들기 <small>공정표</small></h2><div class="card"><b>'+x.all+'가지 가운데 '+n['끝']+'가지 끝</b><div class="bar"><i style="width:'+p+'%"></i></div><p>하는 중 '+n['하는 중']+' · 아직 '+n['아직']+' · 막힘 '+n['막힘']+'</p></div>'+x.steps.map(function(s){ return '<div class="card"><div class="hd"><b>'+esc(s.what)+'</b><span class="tag '+(s.st==='막힘'?'e':s.st==='하는 중'?'w':'')+'">'+esc(s.st)+'</span></div><p>'+esc(s.who)+'</p></div>'; }).join('');
+  h+=D.boss?'<a class="old" href="https://claude.ai/artifact/2FDyyLg7eQ5NLrypMapuWC" target="_blank" rel="noopener">앞서 쓰던 현황판 보기</a>':'';
+  $('v').innerHTML=h; if($('mo')){ $('mo').onclick=function(){ all=1; dq(); }; } }
+function ds(){ var x=D.store; if(err(x)){ return; } var h='', bad=bads();
+  bad.forEach(function(r){ h+='<div class="card hot"><b>'+esc(r.room)+(r.wait?': 원문이 아직 창고에 없는 것 '+r.wait+'건':'이 창고에 안 넣음')+'</b></div>'; });
+  x.rooms.forEach(function(r){ if(r.files!==null&&r.files!==r.book){ h+='<div class="card hot"><b>'+esc(r.room)+': 창고 '+r.files+'장, 대장 '+r.book+'장. 수가 다름</b></div>'; } });
+  if(x.rooms.some(function(r){ return r.err; })){ h+='<div class="card hot"><b>창고 폴더를 직접 못 봄</b><p>대장에 적힌 수만 보여 드립니다</p></div>'; }
+  h+='<h2>방마다</h2><div class="card"><div class="r h"><span>누가</span><span>창고</span><span>백업</span><span></span></div>'+x.rooms.map(function(r){ var n=r.files===null?r.book:r.files, left=r.bak===null?r.noBak:Math.max(0,n-r.bak), s=r.wait?['w','원문 아직 '+r.wait+'건']:!n?(r.none?['o','넣을 것 없음']:['e','안 넣음']):left?['w','백업 '+left+'장 남음']:['o','백업 끝'];
+    return '<button type="button" class="r" data-r="'+esc(r.room)+'" aria-expanded="'+(open===r.room)+'"><b style="font-size:15px">'+esc(r.room)+'</b><span>'+n+'장</span><span>'+(r.bak===null?(n-r.noBak)+'장':r.bak+'장')+(r.bakAt?'<br><small>'+esc(r.bakAt)+'</small>':'')+'</span><span class="tag '+s[0]+'">'+s[1]+'</span></button>'+(open===r.room?'<div class="docs">'+(r.docs.length?r.docs.map(function(d){ return '<div>'+esc(d.n)+'<small>'+esc(d.t)+(d.b?'':' · 백업 전')+(d.x?' · '+esc(d.x)+' 지움':'')+'</small></div>'; }).join(''):'<div>아직 없음</div>')+'</div>':''); }).join('')+'</div>';
+  var lg=x.log.filter(function(l){ return !q||(l.at+l.who+l.n+l.t).indexOf(q)>-1; });
+  h+='<h2>언제 누가 무엇을 <small>창고에 실제로 들어온 시각</small></h2><input class="find" id="f" type="search" placeholder="날짜나 방 이름으로 찾기 (예: 1월 2일)" aria-label="날짜나 방 이름으로 찾기" value="'+esc(q)+'"><div class="card">'+(lg.length?lg.map(function(l){ return '<div class="lg"><span>'+esc(l.at)+'</span><span>'+esc(l.who)+'</span><span>'+esc(l.t)+' · '+esc(l.n.replace(/^[0-6]번 [가-힣]+창_/,'').replace(/\.md$/,''))+'</span></div>'; }).join(''):'<p class="empty">맞는 것이 없습니다</p>')+'</div>';
+  $('v').innerHTML=h; [].forEach.call(document.querySelectorAll('[data-r]'),function(b){ b.onclick=function(){ var k=b.getAttribute('data-r'); open=open===k?'':k; ds(); var e=document.querySelector('[data-r="'+k+'"]'); if(e){ e.focus(); } }; });
+  $('f').onchange=function(){ q=$('f').value.trim(); ds(); }; }
+function dw(){ var x=D.work; if(err(x)){ return; }
+  $('v').innerHTML='<h2>방마다 지금</h2>'+x.now.map(function(r){ var st=r.stuck&&!/^없음/.test(r.stuck); return '<div class="card"><div class="hd"><b>'+esc(r.room)+'</b><span class="tag'+(st?' e':'')+'">'+esc(r.at||'시각 없음')+'</span></div><p>'+cl(r.doing)+'</p>'+(st?'<p style="color:var(--er)">막힌 것: '+cl(r.stuck)+'</p>':'')+(r.ask&&!/^없음/.test(r.ask)?'<p>대표께 여쭐 것: '+cl(r.ask)+'</p>':'')+'</div>'; }).join('')+
+  '<h2>방들이 주고받은 것</h2><div class="card">'+x.talk.map(function(t){ return '<div class="lg"><span>'+esc(t.at)+'</span><span>'+esc(t.who)+'</span><span>'+cl(t.t)+'</span></div>'; }).join('')+'</div>'; }
+$('re').onclick=function(){ load(1); };
+load();
+})();
+</script>
+</body></html>
