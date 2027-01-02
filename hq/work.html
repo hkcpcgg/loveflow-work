@@ -53,7 +53,7 @@ function load(fresh){ var h=ht(); if(!h){ say('본부로 다시 들어와 주십
   fetch(GAS,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'recHq',act:'workBoard',ht:h,fresh:fresh?'1':''})}).then(function(r){ return r.json(); }).then(function(d){ $('re').disabled=false;
     if(!d||d.reason==='NO_HQ'){ say('본부로 다시 들어와 주십시오'); return; } if(d.status!=='ok'){ say(d.msg||'불러오지 못했습니다'); return; } D=d; draw(); })['catch'](function(){ $('re').disabled=false; if(D){ $('at').textContent='지금은 연결되지 않습니다. 앞서 본 것을 보여 드립니다 · '+D.at; } else { say('지금은 연결되지 않습니다. 잠시 후 「새로 보기」를 눌러 주십시오'); } }); }
 function mine(t){ return /대표/.test(t.who); }
-function bads(){ if(!D.store||D.store.err){ return []; } return D.store.rooms.filter(function(r){ return !r.none&&!r.book&&!r.files; }); }
+function bads(){ if(!D.store||D.store.err){ return []; } return D.store.rooms.filter(function(r){ return r.wait||(!r.none&&!r.book&&!r.files); }); }
 function draw(){ $('at').textContent=D.at+' 기준'; var n=D.quality&&!D.quality.err?D.quality.turn.filter(mine).length:0, b=bads().length, k=D.work&&!D.work.err?D.work.now.filter(function(x){ return x.stuck&&!/^없음/.test(x.stuck); }).length:0;
   $('tabs').innerHTML=[['q','품질 관리',n],['s','창고와 백업',b],['w','지금 하는 일',k]].map(function(t){ return '<button type="button" data-t="'+t[0]+'" aria-pressed="'+(tab===t[0])+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<em>'+t[2]+'</em>':'')+'</button>'; }).join('');
   [].forEach.call(document.querySelectorAll('[data-t]'),function(x){ x.onclick=function(){ tab=x.getAttribute('data-t'); open=''; all=0; draw(); }; });
@@ -71,10 +71,10 @@ function dq(){ var x=D.quality; if(err(x)){ return; } var me=x.turn.filter(mine)
   h+=D.boss?'<a class="old" href="https://claude.ai/artifact/2FDyyLg7eQ5NLrypMapuWC" target="_blank" rel="noopener">앞서 쓰던 현황판 보기</a>':'';
   $('v').innerHTML=h; if($('mo')){ $('mo').onclick=function(){ all=1; dq(); }; } }
 function ds(){ var x=D.store; if(err(x)){ return; } var h='', bad=bads();
-  bad.forEach(function(r){ h+='<div class="card hot"><b>'+esc(r.room)+'이 창고에 안 넣음</b></div>'; });
+  bad.forEach(function(r){ h+='<div class="card hot"><b>'+esc(r.room)+(r.wait?': 원문이 아직 창고에 없는 것 '+r.wait+'건':'이 창고에 안 넣음')+'</b></div>'; });
   x.rooms.forEach(function(r){ if(r.files!==null&&r.files!==r.book){ h+='<div class="card hot"><b>'+esc(r.room)+': 창고 '+r.files+'장, 대장 '+r.book+'장. 수가 다름</b></div>'; } });
   if(x.rooms.some(function(r){ return r.err; })){ h+='<div class="card hot"><b>창고 폴더를 직접 못 봄</b><p>대장에 적힌 수만 보여 드립니다</p></div>'; }
-  h+='<h2>방마다</h2><div class="card"><div class="r h"><span>누가</span><span>창고</span><span>백업</span><span></span></div>'+x.rooms.map(function(r){ var n=r.files===null?r.book:r.files, left=r.bak===null?r.noBak:Math.max(0,n-r.bak), s=!n?(r.none?['o','넣을 것 없음']:['e','안 넣음']):left?['w','백업 '+left+'장 남음']:['o','백업 끝'];
+  h+='<h2>방마다</h2><div class="card"><div class="r h"><span>누가</span><span>창고</span><span>백업</span><span></span></div>'+x.rooms.map(function(r){ var n=r.files===null?r.book:r.files, left=r.bak===null?r.noBak:Math.max(0,n-r.bak), s=r.wait?['w','원문 아직 '+r.wait+'건']:!n?(r.none?['o','넣을 것 없음']:['e','안 넣음']):left?['w','백업 '+left+'장 남음']:['o','백업 끝'];
     return '<button type="button" class="r" data-r="'+esc(r.room)+'" aria-expanded="'+(open===r.room)+'"><b style="font-size:15px">'+esc(r.room)+'</b><span>'+n+'장</span><span>'+(r.bak===null?(n-r.noBak)+'장':r.bak+'장')+(r.bakAt?'<br><small>'+esc(r.bakAt)+'</small>':'')+'</span><span class="tag '+s[0]+'">'+s[1]+'</span></button>'+(open===r.room?'<div class="docs">'+(r.docs.length?r.docs.map(function(d){ return '<div>'+esc(d.n)+'<small>'+esc(d.t)+(d.b?'':' · 백업 전')+(d.x?' · '+esc(d.x)+' 지움':'')+'</small></div>'; }).join(''):'<div>아직 없음</div>')+'</div>':''); }).join('')+'</div>';
   var lg=x.log.filter(function(l){ return !q||(l.at+l.who+l.n+l.t).indexOf(q)>-1; });
   h+='<h2>언제 누가 무엇을 <small>창고에 실제로 들어온 시각</small></h2><input class="find" id="f" type="search" placeholder="날짜나 방 이름으로 찾기 (예: 1월 2일)" aria-label="날짜나 방 이름으로 찾기" value="'+esc(q)+'"><div class="card">'+(lg.length?lg.map(function(l){ return '<div class="lg"><span>'+esc(l.at)+'</span><span>'+esc(l.who)+'</span><span>'+esc(l.t)+' · '+esc(l.n.replace(/^[0-6]번 [가-힣]+창_/,'').replace(/\.md$/,''))+'</span></div>'; }).join(''):'<p class="empty">맞는 것이 없습니다</p>')+'</div>';
