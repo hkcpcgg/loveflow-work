@@ -1,304 +1,40 @@
 {
  "by": "0",
- "no": "총괄-0102-22",
- "list": "cfdbd1eb059c4c47",
- "seal": "11fa376c25943f7a",
+ "no": "총괄-0102-27",
+ "list": "218f57121207d15f",
+ "seal": "ebf43cdf4bf28879",
  "ways": {
-  "길 못 찾음 card/home-v2.html": {
+  "길 못 찾음 card/video/card-snap.jpg": {
    "result": "ok",
-   "saw": "옛 소개 화면. /card/home-v2.html 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home-v2.html) / 2/8 /card/home-v2.html 결제. 오류 0. 사이트 안에서 부르는 곳은 없고 주소를 직접 친 분만 옴"
+   "saw": "메인 배너의 명함 첫 장면. lf/banner.json 이 부름. 390 에서 눈으로 봄: 「내 종이 명함 찰칵!」 글과 꽃집 명함이 잘리지 않고, 왼쪽 위에 「견본 · AI 생성」 표시가 있음. 맨 아래 「전화」 글씨가 재생 버튼에 가려지나 막을 일은 아님"
   },
-  "들어오는 길 card/gift/index.html?go=": {
+  "길 못 찾음 card/video/card-snap.mp4": {
    "result": "ok",
-   "saw": "꼬리 go=: /card/gift/?go=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/gift/?go=1 결제 / 1/20 /card/gift/?go=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?go=1 결제 「기간이 끝났어요」. 오류 0"
+   "saw": "명함 배너일 때 재생을 누르니 이 영상을 받기 시작함. 누르기 앞에는 받은 영상 0. 48.7초 6.7MB 세로. 장면 여덟을 뽑아 봄: 견본 번호는 010-0000-0000, 끝은 지역 리더와 금융 컨설턴트. 시험 브라우저라 소리는 못 들음"
   },
-  "들어오는 길 card/gift/index.html?open=": {
+  "들어오는 길 index.html?xpop=": {
    "result": "ok",
-   "saw": "꼬리 open=: /card/gift/?open=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/gift/?open=1 결제 / 1/20 /card/gift/?open=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?open=1 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "들어오는 길 card/howto/index.html?embed=": {
-   "result": "ok",
-   "saw": "꼬리 embed=: /card/howto/?embed=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/howto/?embed=1 / 1/20 /card/howto/?embed=1 / 2/8 /card/howto/?embed=1. 오류 0"
-  },
-  "들어오는 길 card/howto/index.html?shape=": {
-   "result": "ok",
-   "saw": "꼬리 shape=: /card/howto/?shape=a 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/howto/?shape=a 결제 / 1/20 /card/howto/?shape=a 결제 / 2/8 /card/howto/?shape=a 결제. 오류 0"
-  },
-  "들어오는 길 card/index.html?c=": {
-   "result": "ok",
-   "saw": "꼬리 c=: /card/?c=ynjsn2cmdc 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/?c=ynjsn2cmdc 결제 / 1/20 /card/?c=ynjsn2cmdc 결제 / 2/8 /card/?c=ynjsn2cmdc 결제. 오류 0"
-  },
-  "들어오는 길 card/index.html?n=": {
-   "result": "ok",
-   "saw": "꼬리 n=: /card/?n=C-1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/home.html?n=C-1 결제 / 1/20 /card/home.html?n=C-1 결제 / 2/8 /card/home.html?n=C-1 결제. 오류 0"
-  },
-  "들어오는 길 card/index.html?open=": {
-   "result": "ok",
-   "saw": "꼬리 open=: /card/?open=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/home.html?open=1 결제 / 1/20 /card/home.html?open=1 결제 / 2/8 /card/home.html?open=1 결제. 오류 0"
-  },
-  "들어오는 길 card/index.html?pv=": {
-   "result": "ok",
-   "saw": "꼬리 pv=: /card/?pv=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/home.html?pv=1 결제 / 1/20 /card/home.html?pv=1 결제 / 2/8 /card/home.html?pv=1 결제. 오류 0"
-  },
-  "들어오는 길 card/index.html?view=": {
-   "result": "ok",
-   "saw": "꼬리 view=: /card/?view=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/home.html?view=1 결제 / 1/20 /card/home.html?view=1 결제 / 2/8 /card/home.html?view=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?art=": {
-   "result": "ok",
-   "saw": "꼬리 art=: /card/make.html?art=pn45 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?art=pn45 결제 / 1/20 /card/make.html?art=pn45 결제 / 2/8 /card/make.html?art=pn45 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?biz=": {
-   "result": "ok",
-   "saw": "꼬리 biz=: /card/make.html?biz=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?biz=1 결제 / 1/20 /card/make.html?biz=1 결제 / 2/8 /card/make.html?biz=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?cpay=": {
-   "result": "ok",
-   "saw": "꼬리 cpay=: /card/make.html?cpay=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html 결제 / 1/20 /card/make.html 결제 / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?demo=": {
-   "result": "ok",
-   "saw": "꼬리 demo=: /card/make.html?demo=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?demo=1 결제 / 1/20 /card/make.html?demo=1 결제 / 2/8 /card/make.html?demo=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?draft=": {
-   "result": "ok",
-   "saw": "꼬리 draft=: /card/make.html?draft=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?draft=1 결제 / 1/20 /card/make.html?draft=1 결제 / 2/8 /card/make.html?draft=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?edit=": {
-   "result": "ok",
-   "saw": "꼬리 edit=: /card/make.html?edit=abc 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html 결제 / 1/20 /card/make.html 결제 / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?ev=": {
-   "result": "ok",
-   "saw": "꼬리 ev=: /card/make.html?ev=gift26 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /newyear/?ev=gift26 결제 (앞 판은 /card/make.html?ev=gift26) / 2/8 /card/make.html?ev=gift26 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?gfail=": {
-   "result": "ok",
-   "saw": "꼬리 gfail=: /card/make.html?gfail=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html 결제 / 1/20 /card/make.html 결제 / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?gk=": {
-   "result": "ok",
-   "saw": "꼬리 gk=: /card/make.html?gk=abc&gno=A-1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html 결제 / 1/20 /card/make.html 결제 / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?gno=": {
-   "result": "ok",
-   "saw": "꼬리 gno=: /card/make.html?gk=abc&gno=A-1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html 결제 / 1/20 /card/make.html 결제 / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?my=": {
-   "result": "ok",
-   "saw": "꼬리 my=: /card/make.html?my=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?my=1 결제 / 1/20 /card/make.html?my=1 결제 / 2/8 /card/make.html?my=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?name=": {
-   "result": "ok",
-   "saw": "꼬리 name=: /card/make.html?name=%EA%B9%80%EB%AF%BC%EC%88%98 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?name=%EA%B9%80%EB%AF%BC%EC%88%98 결제 / 1/20 /card/make.html?name=%EA%B9%80%EB%AF%BC%EC%88%98 결제 / 2/8 /card/make.html?name=%EA%B9%80%EB%AF%BC%EC%88%98 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?occ=": {
-   "result": "ok",
-   "saw": "꼬리 occ=: /card/make.html?occ=ny 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?occ=ny 결제 / 1/20 /card/make.html?occ=ny 결제 / 2/8 /card/make.html?occ=ny 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?old=": {
-   "result": "ok",
-   "saw": "꼬리 old=: /card/make.html?old=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?old=1 결제 / 1/20 /card/make.html?old=1 결제 / 2/8 /card/make.html?old=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?one=": {
-   "result": "ok",
-   "saw": "꼬리 one=: /card/make.html?one=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/make.html?one=1) / 2/8 /card/make.html?one=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?orderId=": {
-   "result": "ok",
-   "saw": "꼬리 orderId=: /card/make.html?orderId=x1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?orderId=x1 결제 / 1/20 /card/make.html?orderId=x1 결제 / 2/8 /card/make.html?orderId=x1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?pay=": {
-   "result": "ok",
-   "saw": "꼬리 pay=: /card/make.html?pay=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?pay=1 결제 / 1/20 /card/make.html?pay=1 결제 / 2/8 /card/make.html?pay=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?q=": {
-   "result": "ok",
-   "saw": "꼬리 q=: /card/make.html?q=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?q=1 결제 / 1/20 /card/make.html?q=1 결제 / 2/8 /card/make.html?q=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?resume=": {
-   "result": "ok",
-   "saw": "꼬리 resume=: /card/make.html?resume=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?resume=1 결제 / 1/20 /card/make.html?resume=1 결제 / 2/8 /card/make.html?resume=1 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?way=": {
-   "result": "ok",
-   "saw": "꼬리 way=: /card/make.html?way=home 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?way=home 결제 / 1/20 /newyear/?way=home 결제 (앞 판은 /card/make.html?way=home) / 2/8 /card/make.html?way=home 결제. 오류 0"
-  },
-  "들어오는 길 card/make.html?wz=": {
-   "result": "ok",
-   "saw": "꼬리 wz=: /card/make.html?wz=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?wz=1 결제 / 1/20 /card/make.html?wz=1 결제 / 2/8 /card/make.html?wz=1 결제. 오류 0"
-  },
-  "들어오는 길 newyear/index.html?ev=": {
-   "result": "ok",
-   "saw": "꼬리 ev=: /newyear/?ev=gift26 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /newyear/?ev=gift26 결제 / 2/8 /newyear/?ev=gift26 결제. 오류 0"
-  },
-  "들어오는 길 newyear/index.html?one=": {
-   "result": "ok",
-   "saw": "꼬리 one=: /newyear/?one=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?one=1 결제 / 1/20 /newyear/?one=1 결제 / 2/8 /newyear/?one=1 결제. 오류 0"
-  },
-  "들어오는 길 newyear/index.html?way=": {
-   "result": "ok",
-   "saw": "꼬리 way=: /newyear/?way=home 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?way=home 결제 / 1/20 /newyear/?way=home 결제 / 2/8 /newyear/?way=home 결제. 오류 0"
-  },
-  "들어오는 길 use/pack/index.html?c=": {
-   "result": "ok",
-   "saw": "꼬리 c=: /use/pack/?c=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /use/pack/?c=1 결제 / 1/20 /use/pack/?c=1 결제 / 2/8 /use/pack/?c=1 결제. 오류 0"
-  },
-  "안 고친 짝 card/art.js": {
-   "result": "ok",
-   "saw": "그림 목록만 있는 파일. 글에 나오는 2027 은 그림 이름이고 무료나 끝나는 날을 가르는 곳이 없음(찾아봄). 고칠 것 없음"
-  },
-  "안 고친 짝 card/env-sign.js": {
-   "result": "ok",
-   "saw": "봉투 서명 그리는 부품. 2027 · newyear · 1월 15일이 한 번도 안 나옴. 날짜를 안 쓰니 그대로가 맞음"
-  },
-  "안 고친 짝 card/howto.js": {
-   "result": "ok",
-   "saw": "쓰는 법 그림 차례만 그림. 새해 화면 주소나 날짜가 없고, 잇는 주소는 부르는 화면(home.html)이 넘겨 주며 그쪽은 설날로 고쳐짐"
-  },
-  "안 고친 짝 card/icons.js": {
-   "result": "ok",
-   "saw": "아이콘 그림 모음. 날짜와 주소를 가르는 줄이 0. 함께 고칠 것 없음"
-  },
-  "안 고친 짝 card/list.js": {
-   "result": "ok",
-   "saw": "카드 목록 부품. 날짜를 보는 줄이 없음을 찾아봄. 받은 카드에서 새로 만들기는 card/index.html 이 정함"
-  },
-  "안 고친 짝 card/make-edit.js": {
-   "result": "ok",
-   "saw": "카드 수정. /card/make.html?edit= 로만 이어지고 문(ny-door)은 edit 이 붙으면 안 옮김. 1/20 에 ?edit=abc 로 열어 수정 화면에 그대로 머무는 것을 봄"
-  },
-  "안 고친 짝 card/make-wiz.js": {
-   "result": "ok",
-   "saw": "사업용 여섯 걸음. ?biz=1 로 1/20 에 열면 그 화면 그대로(앞 판과 글자 수까지 같음). 1월 15일은 할인 글 주석 한 곳뿐이고 무료 날짜라 그대로가 맞음"
-  },
-  "안 고친 짝 card/pack.js": {
-   "result": "ok",
-   "saw": "봉투와 우표 그림. 2027 은 우표에 그린 글씨 두 곳이고 날짜 비교가 아님"
-  },
-  "안 고친 짝 card/ways.js": {
-   "result": "ok",
-   "saw": "보내는 길 버튼. 날짜도 새해 화면 주소도 없음. 카톡 · 문자 버튼에 영향 없음"
-  },
-  "여는 곳 card/gift/index.html": {
-   "result": "ok",
-   "saw": "짧은 주소로 들어옴: /c/g/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?from=gift&ev=gift26 무료 / 1/20 /card/gift/?from=gift 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=gift 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "여는 곳 card/gift/ny/index.html": {
-   "result": "ok",
-   "saw": "나눔 글의 주소로 들어옴: /card/gift/ny/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/?from=gift 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=gift 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "여는 곳 card/gift/open/index.html": {
-   "result": "ok",
-   "saw": "나눔 글의 주소로 들어옴: /card/gift/open/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "여는 곳 card/gift/open/ny/index.html": {
-   "result": "ok",
-   "saw": "밴드 나눔 주소로 들어옴: /card/gift/open/ny/?from=band 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?from=band&ev=gift26 무료 / 1/20 /card/gift/?from=band&open=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=band&open=1 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "여는 곳 card/home.html": {
-   "result": "ok",
-   "saw": "광고가 쓰는 길로 들어옴: /card/go/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home.html) / 2/8 /card/home.html 결제. 오류 0"
-  },
-  "여는 곳 card/howto/index.html": {
-   "result": "ok",
-   "saw": "카드 소개 안에 끼워 넣는 꼴로 들어옴: /card/howto/?embed=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/howto/?embed=1 / 1/20 /card/howto/?embed=1 / 2/8 /card/howto/?embed=1. 오류 0"
-  },
-  "여는 곳 card/index.html": {
-   "result": "ok",
-   "saw": "짧은 주소로 들어옴: /c/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home.html) / 2/8 /card/home.html 결제. 오류 0"
-  },
-  "여는 곳 card/make.html": {
-   "result": "ok",
-   "saw": "그림을 고른 뒤의 주소로 들어옴: /card/make.html?one=1&art=pn45 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/make.html?one=1&art=pn45 결제 / 1/20 /card/make.html?one=1&art=pn45 결제 / 2/8 /card/make.html?one=1&art=pn45 결제. 오류 0"
-  },
-  "여는 곳 card/sample.html": {
-   "result": "ok",
-   "saw": "견본 카드 버튼의 주소로 들어옴: /card/sample.html 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/sample.html 결제 / 1/20 /card/sample.html 결제 / 2/8 /card/sample.html 결제. 오류는 앞 판과 같은 것뿐(시험 기계가 바깥 봉투 부품을 못 받음)"
-  },
-  "여는 곳 newyear/index.html": {
-   "result": "ok",
-   "saw": "받은 카드 짧은 주소로 들어옴: /c/n/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home.html) / 2/8 /card/home.html 결제. 오류 0"
-  },
-  "여는 곳 use/pack/index.html": {
-   "result": "ok",
-   "saw": "묶음 고르기 꼬리로 들어옴: /use/pack/?c=1 를 세 날짜로 열어 앞 판과 견줌: 1/10 /use/pack/?c=1 결제 / 1/20 /use/pack/?c=1 결제 / 2/8 /use/pack/?c=1 결제. 오류 0"
+   "saw": "이 꼬리로 열면 다복 크리스마스 창이 뜨고 명함 배너 그림은 부르지 않음. 본판에서도 같던 것"
   },
   "조건 두 번째로 열 때": {
    "result": "ok",
-   "saw": "같은 창에서 60개 주소를 한 번 더 열어 봄: 세 날짜 모두 첫 번째와 같은 화면으로 감. 무료 표시가 기억에 남아 1/16 뒤에 무료로 열리는 곳 0"
+   "saw": "✕ 로 닫고 다시 열면 배너가 다시 뜸. 「오늘 하루 보지 않기」 뒤에는 다시 열어도 안 뜸"
   },
   "조건 철이나 행사가 끝난 뒤": {
    "result": "ok",
-   "saw": "1/20: 문 모두 새해 화면이고 전부 결제, 선물권 봉투 여섯 주소만 「기간이 끝났어요」. 2/8: 60개 주소가 앞 판의 행사 뒤 모습과 같음(패키지 화면의 직업 말만 다름)"
+   "saw": "시계를 2월 8일 0시 5분으로 옮김: 새해 셋이 빠지고 명함과 통합 솔루션 둘만 점 두 개로 나옴. 이때 메인에 카드로 가는 버튼이 없어지는 것은 총괄-0102-26 ③ 으로 2번이 따로 고침"
   },
   "조건 카카오톡 안에서 열 때": {
    "result": "ok",
-   "saw": "카톡 이름으로 /card/ /newyear/ /c/n/ 와 만들기를 세 날짜로 엶: 가는 곳과 무료 · 결제가 보통 크롬과 같음. 결제로 온 분께 「휴대폰 기본 앱에서 열어요」 안내가 뜨는 것도 앞 판과 같음. 실제 카톡 앱은 안 봄"
+   "saw": "카카오톡 이름으로 엶: 배너가 뜨고 오류 0 넘침 0. 명함 그림도 받음. 실제 카카오톡은 안 봄"
   },
-  "함께 고친 짝 card/make-one.js": {
+  "화면 index.html": {
    "result": "ok",
-   "saw": "그림 다시 고르기와 새로 만들기 두 곳이 모두 2월 7일로 바뀜. 무료를 가르는 551줄의 1월 15일은 그대로 둔 것을 봄(무료는 1/15 에 끝나는 것이 정하신 것)"
-  },
-  "화면 card/christmas/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/christmas/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/christmas/) / 2/8 /card/christmas/ 결제. 오류 0"
-  },
-  "화면 card/dabok/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/dabok/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /?xpop=1) / 2/8 /?xpop=1 결제. 오류 0"
-  },
-  "화면 card/gift/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/gift/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/ 결제 「기간이 끝났어요」 / 2/8 /card/gift/ 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "화면 card/gift/ny/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/gift/ny/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/?from=gift 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=gift 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "화면 card/gift/open/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/gift/open/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "화면 card/gift/open/ny/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/gift/open/ny/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/?ev=gift26 무료 / 1/20 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」 / 2/8 /card/gift/?from=room&open=1 결제 「기간이 끝났어요」. 오류 0"
-  },
-  "화면 card/home.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/home.html 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home.html) / 2/8 /card/home.html 결제. 오류 0"
-  },
-  "화면 card/howto/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/howto/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/howto/ 결제 / 1/20 /card/howto/ 결제 / 2/8 /card/howto/ 결제. 오류 0"
-  },
-  "화면 card/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/home.html) / 2/8 /card/home.html 결제. 오류 0"
-  },
-  "화면 card/make.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/make.html 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/make.html) / 2/8 /card/make.html 결제. 오류 0"
-  },
-  "화면 card/photo/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/photo/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 (앞 판은 /card/photo/) / 2/8 /card/photo/ 결제. 오류 0"
-  },
-  "화면 card/sample.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /card/sample.html 를 세 날짜로 열어 앞 판과 견줌: 1/10 /card/sample.html 결제 / 1/20 /card/sample.html 결제 / 2/8 /card/sample.html 결제. 오류는 앞 판과 같은 것뿐(시험 기계가 바깥 봉투 부품을 못 받음)"
-  },
-  "화면 newyear/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /newyear/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /newyear/ 결제 / 1/20 /newyear/ 결제 / 2/8 /newyear/ 결제. 오류 0"
+   "saw": "새 본판 e511898b 에 합쳐 폭 320 390 1366 으로 엶: 오류 0 넘침 0, 점이 다섯. 명함 차례의 버튼은 「명함 만들기」이고 uriyagi.kr/card/my/ 로 감. 시험 banner 와 doors 틀림 0"
   },
   "화면 rec/lab/383.html": {
    "result": "ok",
-   "saw": "본부 시험 화면이 화면 목록(lf/screens.json)을 읽음. 바뀐 것은 첫 화면의 번호와 날짜 두 칸뿐이고 JSON 으로 잘 읽힘. 손님은 안 봄"
-  },
-  "화면 use/pack/index.html": {
-   "result": "ok",
-   "saw": "이 화면 바로: /use/pack/ 를 세 날짜로 열어 앞 판과 견줌: 1/10 /use/pack/ 결제 / 1/20 /use/pack/ 결제 / 2/8 /use/pack/ 결제. 오류 0. 「금융 컨설턴트」 「자동차 컨설턴트」가 보이고 옛말 0"
+   "saw": "옛 시험용 화면. 열어 보니 명함 배너를 부르지 않고 오류 0 넘침 0"
   }
  }
 }
