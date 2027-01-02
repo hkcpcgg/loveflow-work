@@ -1,6 +1,6 @@
 {
  "_": "자동으로 지은 파일 — 손으로 고치지 않음(설명은 lf/screens-notes.json)",
- "files": 222,
+ "files": 223,
  "groups": [
   {
    "title": "일곱 서비스 · ④ 마음 카드",
@@ -19,8 +19,8 @@
      "name": "만들기",
      "path": "/card/make.html",
      "file": "card/make.html",
-     "ver": "v7.16",
-     "day": "261231",
+     "ver": "v7.17",
+     "day": "270102",
      "noindex": 0,
      "title": "마음 카드 만들기 · 사랑흐름"
     },
@@ -1358,6 +1358,15 @@
    "day": "261220",
    "noindex": 1,
    "title": "포장대 · 사랑흐름 본부"
+  },
+  {
+   "name": "작업 관리 · 사랑흐름 본부",
+   "path": "/hq/work.html",
+   "file": "hq/work.html",
+   "ver": "v1.0",
+   "day": "270102",
+   "noindex": 1,
+   "title": "작업 관리 · 사랑흐름 본부"
   },
   {
    "name": "내 카카오에 잇기 · 사랑흐름",

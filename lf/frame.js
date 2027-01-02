@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
-   현재 버전 ▶ lf/frame.js · v57.0 · 270101 · 0번 총괄창 · [상품-0101-13 ③ · 지적 247] 소리 버튼이 「내 서비스」 · 「로그인」을 덮던 것 고침 · [무손] 그 밖 v56.9 전부
+   현재 버전 ▶ lf/frame.js · v57.2 · 270102 · 0번 총괄창 · [대표 1/2 12:27] 방문 통계에서 우리 시험 빼기: 시험 프로그램 · 내 컴퓨터(localhost) · 「내 기기」로 표시한 기기(lf/me.html)는 세지 않음 · v57.1 은 가지 look-fix-0101 이 쓰는 번호라 비움 · [무손] 그 밖 v57.0 전부
+   (이전) lf/frame.js · v57.0 · 270101 · 0번 총괄창 · [상품-0101-13 ③ · 지적 247] 소리 버튼이 「내 서비스」 · 「로그인」을 덮던 것 고침 · [무손] 그 밖 v56.9 전부
    (이전) lf/frame.js · v56.9 · 261228 · 0번 총괄창 · [운영-1228-28 ② · 대표 12/28 23:18 · 23:21] 카톡 안에서 카드를 만든 분이 나중에 「내 카드」 · 카드 수정 · 손글씨 이름 · 옮기기를 새로 열어도 카톡 안에서 그대로(그 카드의 열쇠가 카톡 안에만 있어 바깥으로 넘기면 빈 화면이 됨) · [무손] 그 밖 v56.8 전부
    (이전) lf/frame.js · v56.8 · 261228 · 0번 총괄창 · [대표 12/28 21:52 · 운영-1228-20 ①] 새해 선물권으로 온 분은 카톡 안에서 그대로 카드를 만듦(「결제」 안내와 바깥으로 넘김이 뜨던 것) · 결제로 온 분은 전처럼 · [무손] 그 밖 v56.7 전부
    (이전) lf/frame.js · v56.7 · 261227 · 총괄-1227-03 · 「홈 화면에 추가」 띠가 「‹ 이전」 · 「구매하기」를 덮던 것 고침 · 큰 글씨에서 띠가 길어지던 것 고침 · 도화지 말 「손그림」(마케-1227-06) · [무손] 그 밖 v56.5 전부
@@ -728,6 +729,9 @@ window.LFKakaoOut = function (u, auto) {
   var P = location.pathname, SCR = { '/': '첫 화면', '/index.html': '첫 화면', '/travel/': '사랑흐름 여행', '/travel/index.html': '사랑흐름 여행', '/showcase.html': '상품 진열', '/item/': '상품 진열', '/item/index.html': '상품 진열', '/item/map/': '상품 진열', '/item/set/': '상품 진열', '/item/memoir/': '상품 진열', '/item/life/': '상품 진열', '/pay.html': '결제 화면' }[P];   /* ★v17 458 — 상품 설명 화면은 서버 표의 「상품 진열」 칸으로 셈(서버 VIS_SCREENS 그대로) */
   if (!SCR) { return; }
   try { if (sessionStorage.getItem('lf_from_hq')) { return; } } catch (e0) { }
+  /* ★v57.2 우리 시험은 세지 않음 — 구글 애널리틱스에서 쓰는 표시(lf_me · webdriver)와 같음 */
+  if (navigator.webdriver || /HeadlessChrome/.test(navigator.userAgent || '') || /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) { return; }
+  try { if (localStorage.getItem('lf_me') === '1') { return; } } catch (e5) { }
   var Q = [], T = null, N = 0, CLK = 0, T0 = Date.now(), SID = '', FIRST = '처음', DEV = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent || '') ? '폰' : '컴', REF = '';
   try { SID = sessionStorage.getItem('lf_vsid') || ''; if (!SID) { SID = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('lf_vsid', SID); } } catch (e1) { SID = Math.random().toString(36).slice(2, 10); }
   try { if (localStorage.getItem('lf_vseen')) { FIRST = '다시'; } localStorage.setItem('lf_vseen', '1'); } catch (e2) { }

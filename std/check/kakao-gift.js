@@ -67,4 +67,5 @@ await b.close();
 const CP=require('child_process'),NB=path.join(__dirname,'nori-back.js'),gt=(...a)=>CP.spawnSync('git',a,{cwd:ROOT,encoding:'utf8'});
 const same=gt('rev-parse','HEAD').stdout===gt('rev-parse','origin/main').stdout, touch=gt('diff','--quiet','origin/main','--','nori','lf').status!==0;
 if(require('fs').existsSync(NB)&&(same||touch)){ if(CP.spawnSync(process.execPath,[NB],{stdio:'inherit',env:process.env}).status!==0)bad++; } else console.log('알림 | 놀이가 안 바뀜 › 나가는 길 시험은 쉼');
+/* ★ 270102 0번 총괄창 · [대표 1/2 20:48 · 22:53] 지난 사고 시험의 ① 놀이 시작 버튼 ② 카드 만들기 옆 넘침 */ if(CP.spawnSync(process.execPath,[path.join(__dirname,'again.js'),'nori','make'],{stdio:'inherit',env:process.env}).status!==0)bad++;
 console.log('틀림',bad); process.exit(bad?1:0);})();
