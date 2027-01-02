@@ -37,10 +37,10 @@ function man(cx,cy,s,o){const g=o.kind,hr=o.hair,m=o.mood||'calm',lx=(o.look||0)
 const hand=(a,b,r)=>C(a,b,r,SKIN);
 const arm=(a,b,c,w,k)=>{x.strokeStyle=k;x.lineWidth=w;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...a);x.quadraticCurveTo(...b,...c);x.stroke();C(c[0],c[1],w*.5,SKIN)};
 /* 휴대폰: 안에 그림 */
-function phone(a,b,w,q,im,scr){const h=w*2.04;at(a,b,q,1,()=>{RR(-w/2+10,-h/2+20,w,h,w*.13,'rgba(70,40,15,.2)');RR(-w/2,-h/2,w,h,w*.13,'#232932');const k=w*.035;x.save();x.beginPath();x.roundRect(-w/2+k,-h/2+k,w-2*k,h-2*k,w*.1);x.clip();x.fillStyle='#fff';x.fillRect(-w/2,-h/2,w,h);if(im&&IM[im]){const g=IM[im],s=Math.max((w-2*k)/g.width,(h-2*k)/g.height);x.drawImage(g,-g.width*s/2,-g.height*s/2,g.width*s,g.height*s);}if(scr)scr(w-2*k,h-2*k);x.restore();});}
+function phone(a,b,w,q,im,scr,rt){const h=w*(rt||2.04);at(a,b,q,1,()=>{RR(-w/2+10,-h/2+20,w,h,w*.13,'rgba(70,40,15,.2)');RR(-w/2,-h/2,w,h,w*.13,'#232932');const k=w*.035;x.save();x.beginPath();x.roundRect(-w/2+k,-h/2+k,w-2*k,h-2*k,w*.1);x.clip();x.fillStyle='#fff';x.fillRect(-w/2,-h/2,w,h);if(im&&IM[im]){const g=IM[im],s=Math.max((w-2*k)/g.width,(h-2*k)/g.height);x.drawImage(g,-g.width*s/2,-g.height*s/2,g.width*s,g.height*s);}if(scr)scr(w-2*k,h-2*k);x.restore();});}
 const pback=(a,b,w,q)=>at(a,b,q,1,()=>{RR(-w/2,-w*.95,w,w*1.9,w*.16,'#39424E');RR(-w*.36,-w*.8,w*.3,w*.3,w*.1,'#20262E');C(-w*.21,-w*.65,w*.07,'#6C7888')});
 function qr(a,b,w){const n=QR.length,u=w/(n+4);RR(a-w/2,b-w/2,w,w,w*.05,'#fff');x.fillStyle='#1B1B1B';QR.forEach((r,j)=>r.forEach((v,i)=>{if(v)x.fillRect(a-w/2+(i+2)*u,b-w/2+(j+2)*u,u+.6,u+.6)}))}
-const stand=(a,b,w)=>{RR(a-w*.56,b+w*.62,w*1.12,w*.14,w*.07,'#B98B5A');RR(a-w/2,b-w*.72,w,w*1.4,w*.09,'#fff');RR(a-w/2,b-w*.72,w,w*.34,w*.09,NAVY);x.fillStyle=NAVY;x.fillRect(a-w/2,b-w*.5,w,w*.12);TX('옛 놀이 한 판',a,b-w*.475,w*.15,'#fff');qr(a,b+w*.06,w*.78);TX('찰칵 찍어 보세요',a,b+w*.6,w*.1,INK)};
+const stand=(a,b,w)=>{RR(a-w*.56,b+w*.62,w*1.12,w*.14,w*.07,'#B98B5A');RR(a-w/2,b-w*.72,w,w*1.4,w*.09,'#fff');RR(a-w/2,b-w*.72,w,w*.34,w*.09,NAVY);x.fillStyle=NAVY;x.fillRect(a-w/2,b-w*.5,w,w*.12);TX('놀이 한 판',a,b-w*.475,w*.15,'#fff');qr(a,b+w*.06,w*.78);TX('찰칵 찍어 보세요',a,b+w*.6,w*.1,INK)};
 /* 식당 */
 function shop(ty,o={}){x.fillStyle='#FBEBCB';x.fillRect(0,0,W,H);if(o.bare)return;RR(60,ty-560,300,330,26,'#F4D8A4');RR(76,ty-544,268,298,18,'#BFE3EF');O(150,ty-330,120,60,'#A9D08B');O(290,ty-310,110,70,'#8FC07A');x.fillStyle='#F4D8A4';x.fillRect(204,ty-544,12,298);
  RR(720,ty-560,300,330,26,'#8A5A3A');RR(738,ty-542,264,294,16,'#3E5B4C');TX('오늘의 차림',870,ty-480,44,'#FFF3D0');[['떡볶이',-410],['해물찜',-350],['식혜',-290]].forEach(([n,d])=>TX(n,870,ty+d,38,'#E9F0DA'));
@@ -68,9 +68,9 @@ const S=[
 /* 마지막 장면 = 썸네일 */
 function poster(t,sq){const y=sq?800:1400;shop(y,{bare:sq});
  const sh=sq?1.05:1.2,xs=sq?XS:XS;FAM('laugh').forEach((o,i)=>man(xs[i],y-(sq?215:330)+YS[i]*.7,sh,{...o,look:[1,.7,-.7,-1][i],bob:-Math.abs(Math.sin(t*4+i*1.1))*14}));table(y);
- const pw=sq?230:330,py=sq?y+225:y+190;arm([xs[1]-110,y+20],[xs[1]-90,y+150],[540-pw/2-4,y+150],sq?50:64,'#F28BB4');arm([xs[2]+110,y+20],[xs[2]+90,y+150],[540+pw/2+4,y+150],sq?50:64,'#F2B94A');phone(540,py,pw,0,'neol');hand(540-pw/2+2,y+150,sq?25:32);hand(540+pw/2-2,y+150,sq?25:32);
+ const pw=sq?290:390,py=sq?y+215:y+205;arm([xs[1]-110,y+20],[xs[1]-90,y+150],[540-pw/2-4,y+150],sq?50:64,'#F28BB4');arm([xs[2]+110,y+20],[xs[2]+90,y+150],[540+pw/2+4,y+150],sq?50:64,'#F2B94A');play(540,py,pw,0,'viking',2);hand(540-pw/2+2,y+150,sq?25:32);hand(540+pw/2-2,y+150,sq?25:32);
  if(!sq){cup(110,y+190);cup(980,y+200);}
  if(sq){x.fillStyle='rgba(255,246,224,.93)';x.fillRect(0,0,W,400);TX('다시 찾는 우리 가게',540,215,122,INK);TX('기다리는 시간이 웃음으로',540,325,70,'#C2410C');TX('사랑흐름',210,1015,58,'#fff');TX('그때 그 놀이',862,1015,58,'#fff')}
- else{x.fillStyle='rgba(255,246,224,.93)';x.beginPath();x.roundRect(-10,-60,W+20,640,70);x.fill();TX('다시 찾는',540,250,166,INK);TX('우리 가게',540,430,166,INK);TX('기다리는 시간이 웃음으로',540,535,74,'#C2410C');TX('사랑흐름',190,1830,70,'#fff');TX('그때 그 놀이',880,1830,70,'#fff')}}
+ else{x.fillStyle='rgba(255,246,224,.93)';x.beginPath();x.roundRect(-10,-60,W+20,640,70);x.fill();TX('다시 찾는',540,250,166,INK);TX('우리 가게',540,430,166,INK);TX('기다리는 시간이 웃음으로',540,535,74,'#C2410C');TX('사랑흐름',170,1830,62,'#fff');TX('그때 그 놀이',908,1830,62,'#fff')}}
 const load=async()=>{for(const [k,f] of Object.entries(SRC)){const i=new Image();i.src=f;await i.decode();IM[k]=i}const all=[...new Set((load.src||'')+document.querySelector('script[data-all]').textContent)].join('');await document.fonts.load('40px Jua',all);await document.fonts.ready;await document.fonts.load('500 27px "Noto Sans KR"','견본')};
 window.draw=(k,t,D)=>{H=k==='sq'?1080:1920;if(cv.height!==H)cv.height=H;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(k==='sq')poster(t,1);else S[k](t,D);mark()};
