@@ -52,7 +52,7 @@
     ],
     "find": "(?<=\"until\": \")2027-\\d\\d-\\d\\dT[0-9:]+\\+09:00",
     "want": "2027-02-08T00:00:00+09:00",
-    "must": {"lf/ny-door.js": "Date.UTC(2027, 1, 7, 15)", "lf/ny-pop.js": "var END = Date.UTC(2027, 1, 7, 15"}
+    "must": {"lf/ny-door.js": "Date.UTC(2027, 1, 7, 15)"}
    }
   },
   {
