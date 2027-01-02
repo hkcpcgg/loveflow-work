@@ -2,6 +2,7 @@
 <!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261226 · [총괄 · 대표 21:38 「본부 화면에서 확인할 수 있게」] ① 오늘 맨 위에 「✅ 검수 · 승인 · 게시 현황판」 링크 하나(대표에게만) · REC_VER 182 · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261219 · [총괄 · 대표 09:13 · 10:31 · D-08 · D-10] ③ 판매 · 발급 칩 「🎁 일곱 상품 발급」(시험판 give.html) → 「📋 발급 원장」(hq/issue.html · 서버 본부 v46 issue*) · [무손] 그 밖 전부 -->
 <!-- ★ 현재 버전 ▶ hq/index.html · 본부 · 261214 · [총괄 · 운영-1213-07 크로스 점검 ①] 본부 주소로 그냥 들어오면 늘 ?hq=1 본부 입구로(손님 모드 · 다복 이야기방이 뜨던 것 막음) · [무손] 그 밖 전부 -->
+<!-- ★ 고침 ▶ hq/index.html · 본부 · 270102 · [0번 총괄창 · 대표 1/2 12:27] ⑥ 운영 · 설정 「방문 통계」 → 「사랑흐름 화면 방문」 · 「시험 섞임」 표시(VIS_FROM 에 날짜를 적으면 이레 뒤 저절로 사라짐) · [무손] 그 밖 전부 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261206 · [총괄 · 대표 12월 6일 15시 49분 「무슨 말인지 모르겠어」] ④ 서비스 › 화면 목록 말 고침: 「게시물에 아직 안 넣은 화면」 › 「아직 묶음을 안 정한 새 화면」 · 「화면을 올리면 저절로 바뀝니다」 › 「누가 화면을 새로 올리면 이 목록이 저절로 다시 만들어져요」 · REC_VER 181 -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261205 · [총괄 · 대표 12월 5일 「공통 마케팅 틀 · 계획대로」] ③ 판매 · 발급 칩 줄에 「📣 홍보 꾸러미」(/hq/promo.html 을 본부 틀 안에서 엶 · 양식 lf/promo.js) · REC_VER 179 › 180. [무손] 그 밖 전부. -->
 <!-- (이전) ★ 현재 버전 ▶ hq/index.html · 본부 · 261203 · [총괄 · 대표 11시 52분 「본부에 경로를 만들어 줘야지」] ③ 판매 · 발급 칩 줄에 「🎁 일곱 상품 발급」(시험판 · /hq/give.html 을 본부 틀 안에서 엶 · 대표 · 총괄 키로 결제 없이 발급 · 불출 장부) · 여권 상품 「🎁 선물 발급」은 그대로 · REC_VER 178 › 179. [무손] 그 밖 전부. -->
@@ -6922,12 +6923,15 @@ function dkGuide(){ var M=$('dkB'); if(!M){ return; }
     Array.prototype.forEach.call(el.querySelectorAll('[data-kh]'),function(b){ b.onclick=function(){ b.disabled=true; slsCall({action:'hqDelSet',act:b.getAttribute('data-kh'),pp:b.getAttribute('data-pp')},function(r){ if(r.status!=='ok'){ alert(r.msg||'바꾸지 못했습니다.'); b.disabled=false; return; } dkGuide(); }); }; });
   });
 }
+/* ★270102 방문 숫자에 우리 시험이 섞였는지 — VIS_FROM = 시험을 빼기 시작한 다음 날('2027-01-04' 꼴 · 실제 사이트에 올라간 것을 본 뒤 적음). 비어 있으면 늘 「시험 섞임」. 표가 지난 7일이라 그날부터 이레가 지나면 섞인 날이 없음 */
+var VIS_FROM='';
+function visMix(){ var t=VIS_FROM?Date.parse(VIS_FROM+'T00:00:00+09:00'):NaN; return !(t&&Date.now()>=t+7*86400000); }
 function dkOps(){
   if(!HQD.me){ wait($('dkB'),'불러오는 중입니다'); hqApi({action:'recHq',act:'me'},function(m){ if(m.status==='ok'&&m.me){ HQD.me=m.me; dkOps(); } else { dkErr(m); } }); return; }   /* ★v88 대표 전용 단추는 대표에게만 */
   var h=dkHead('운영 · 설정','서버 · 속도 · 화면 기록 · 활동 기록 · 살펴보기')+
     '<div class="dk-act" style="margin-bottom:10px"><button type="button" class="sbtn" id="dkGd">운영 안내</button><button type="button" class="sbtn" id="dkSc">화면 목록</button><button type="button" class="sbtn" id="dkMs">살펴보기 설정</button><button type="button" class="sbtn" id="dkAc">감사 기록 사슬 확인</button>'+(HQD.me&&HQD.me.boss?'<button type="button" class="sbtn" id="dkBs">🔒 대표 전용</button>':'')+'</div>'+
     '<div class="dk-two"><div class="dk-grp"><h2>화면 기록 <small>지난 7일 · 오류 · 튕김 · 만들기 걸음</small></h2><pre class="dk-pre" id="dkLg">불러오는 중입니다</pre></div><div class="dk-grp"><h2>속도 <small>지난 7일 · 실제 손님 휴대폰</small></h2><pre class="dk-pre" id="dkSp">불러오는 중입니다</pre></div></div>'+
-    '<div class="dk-grp"><h2>방문 통계 <small>지난 7일 · 첫 화면 · 사랑흐름 여행 · 상품 진열 · 결제 화면</small></h2><pre class="dk-pre" id="dkVs">불러오는 중입니다</pre></div>'+
+    '<div class="dk-grp"><h2>사랑흐름 화면 방문 <small>지난 7일 · 첫 화면 · 사랑흐름 여행 · 상품 진열 · 결제 화면</small>'+(visMix()?' <span class="tag t-wait" id="dkVm">시험 섞임</span>':'')+'</h2>'+(visMix()?'<p class="note" style="margin:0 0 6px">우리가 시험으로 연 것이 섞인 숫자입니다. 손님 수로 보지 마세요.</p>':'')+'<pre class="dk-pre" id="dkVs">불러오는 중입니다</pre></div>'+
     '<div class="dk-grp"><h2>활동 기록 <small>누가 무엇을 바꿨나 · 관리자도 지울 수 없음</small></h2><form class="dk-find" id="dkAf"><input id="dkAq" type="search" placeholder="사람 · 방 번호 · 무엇을" value="'+esc(HQD.aq)+'"><button type="submit">찾기</button></form><div class="dk-au" id="dkAu"><p class="note">불러오는 중입니다</p></div></div>';
   $('dkB').innerHTML=h;
   function txt(id,act){ hqApi({action:'recHq',act:act},function(r){ var el=$(id); if(el){ el.textContent=r.status==='ok'?String(r.text||''):(r.msg||'볼 수 없습니다(대표 · 운영만).'); } }); }
