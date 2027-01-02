@@ -1,0 +1,7 @@
+// 공용: 로컬 저장소 파일로 사이트를 흉내(서버 · 바깥 막음)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const T={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/json'};
+const UA={kk:'Mozilla/5.0 (Linux; Android 14; SM-S911N) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/130.0 Mobile Safari/537.36 KAKAOTALK 10.9.0',m:'Mozilla/5.0 (Linux; Android 14; SM-S911N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36'};
+exports.start=async root=>{const b=await chromium.launch();return{b,open:async(u,w,h,ua='kk')=>{const c=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2.5,userAgent:UA[ua],hasTouch:true,isMobile:true,locale:'ko-KR',serviceWorkers:'block'});const p=await c.newPage();p.E=[];p.on('pageerror',e=>p.E.push(e.message));
+await c.route('**/*',r=>{const U=new URL(r.request().url());if(U.hostname!=='www.loveflow.ai.kr'||r.request().method()!=='GET')return r.abort();let f=path.join(root,decodeURIComponent(U.pathname));if(f.endsWith('/')||(!path.extname(f)))f=path.join(f,'index.html');if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:T[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
+await p.goto('https://www.loveflow.ai.kr'+u,{waitUntil:'load'});await p.waitForTimeout(1500);return p}}};
