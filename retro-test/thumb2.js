@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),path=require('path'),R=path.resolve(__dirname,'../retro');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const er=[];
+for(const [g,h,y] of [['hoop',700,284],['eraser',700,215],['tug',640,112]]){const p=await b.newPage({viewport:{width:400,height:h},deviceScaleFactor:1.5});p.on('pageerror',e=>er.push(g+e.message));await p.goto('file://'+R+'/'+g+'/index.html');await p.waitForTimeout(250);await p.evaluate("begin(false);$('pop').style.display='none';window.requestAnimationFrame=()=>0");
+ if(g==='hoop')await p.evaluate("G.cnt=0;G.at=1;G.px=SPOT[1];G.p[0].on=1;G.p[0].pw=.5;up(0);for(let i=0;i<26;i++)tick(1/60);G.p[0].cd=1;setTimeout(()=>GAME.draw(),60)");
+ if(g==='eraser')await p.evaluate("Object.assign(G.e[1],{x:.6,y:.36,a:-.2});Object.assign(G.e[0],{x:.42,y:.82,a:.15});G.drag={a:-1.2,pw:.6};setTimeout(()=>GAME.draw(),60)");
+ if(g==='tug')await p.evaluate("for(let i=0;i<110;i++)tick(1/60);G.pos=.1;G.v=0;G.lean=[.9,.4];setTimeout(()=>GAME.draw(),60)");
+ await p.waitForTimeout(160);await p.screenshot({path:R+'/'+g+'/thumb.jpg',type:'jpeg',quality:84,clip:{x:0,y,width:400,height:Math.min(400,h-y-(g==='eraser'?0:100))}});await p.close()}console.log(er);await b.close()})()
